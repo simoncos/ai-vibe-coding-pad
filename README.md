@@ -2,7 +2,7 @@
 
 用 **iPhone + 官方免费版 Touch Portal** 当 Mac 宏键盘，再配合 **Karabiner-Elements** 和 **ChatGPT / Codex** 的 `keybindings.json`。本仓库保存：用到的软件、完整配置流程、踩过的坑，以及可还原的配置文件。
 
-一套免费 4×2 主页 + 一页 Input 的键位已经实际测过（会话切换 Prev / Next Session 在 Grok Bot 与 Codex 上测试通过）。未购买 Touch Portal Pro。
+一套免费 4×2 单页键位已经实际测过（会话切换 Prev / Next Session 在 Grok Bot 与 Codex 上测试通过；Scroll Up / Down 在同一页上发 Page Up / Page Down）。未购买 Touch Portal Pro。
 
 配置流程的可复用版本见 [`skill.md`](skill.md)（之后可以再收成 Grok Bot skill）。导出文件说明见 [`configs/README.md`](configs/README.md)。
 
@@ -27,28 +27,26 @@
 
 ## 最终键位
 
-免费档只有 **4×2**，外加最多 **一页**。导航键 Input / Main 使用灰色（`#4B5563`），和功能键区分。
+免费档是 **4×2**。本方案只用 **一页** `(main)`，没有 Input 页，也没有 Input / Main 灰色导航键。
 
-### Main
+### (main)
 
-| 按钮 | 发送 |
-| --- | --- |
-| Mission Control | Control+Up |
-| Space Left | Control+Left |
-| Space Right | Control+Right |
-| Tab | Tab（无修饰键，不是 Command+Tab） |
-| Prev Session | Option+Up |
-| Next Session | Option+Down |
-| Input | 进入 Input 页（灰色） |
-| （空） | 不要用假功能键填上 |
+竖屏 4×2。布局：`KEY_COLUMNS=4`，`KEY_ROWS=2`，`MAX=false`，`kGB=true`，`BTN_MARGIN=6`，`kFM=2`，`PO=2`，`BiT=false`，`BiR=true`。
 
-### Input
+文字：`TS=18`，`FF=Fredoka One`，`TP=2`（居中），`TC=-1`，`TA=5`。双词标题在 `T` 里带换行（导出文件中是 JSON 的 `\n`），还原或再编辑时必须原样保留，不要压成一行。Tab 保持一行。
 
-| 按钮 | 发送 |
-| --- | --- |
-| Scroll Up | Page Up |
-| Scroll Down | Page Down |
-| Main | 返回 Main（灰色） |
+| 行 | 标题（`T`） | 发送 |
+| --- | --- | --- |
+| 1 | `Mission\nControl` | Control+Up |
+| 1 | `Space\nLeft` | Control+Left |
+| 1 | `Space\nRight` | Control+Right |
+| 1 | `Tab` | Tab（无修饰键，不是 Command+Tab） |
+| 2 | `Prev\nSession` | Option+Up |
+| 2 | `Next\nSession` | Option+Down |
+| 2 | `Scroll\nUp` | Page Up（紫色，键码 33） |
+| 2 | `Scroll\nDown` | Page Down（紫色，键码 34） |
+
+Scroll Up / Down 用的是原先 Input 页的同一组键码，现在放在 `(main)` 上。
 
 ### 会话切换为什么能两套应用共用一对键
 
@@ -67,7 +65,7 @@
    - `/Applications/TouchPortal.app`（列表里有时显示成 TouchPortal，中间没有空格）
    - `~/Documents/TouchPortal/exec/Touch Portal Services BG.app`（列表名常为 Touch Portal Services BG）
    加入输入监控后，系统可能弹出 **Quit & Reopen / Later**。要让权限生效，需要 Quit & Reopen（会退出对应进程再打开）。不要关掉 Services 状态窗口；可以最小化。
-5. 把 `configs/touch-portal/` 下的两个页面拷到 `~/Documents/TouchPortal/pages/`，重启 Touch Portal 桌面端加载，iPhone 刷新连接。
+5. 只把 `configs/touch-portal/(main).tml` 拷到 `~/Documents/TouchPortal/pages/`，重启 Touch Portal 桌面端加载，iPhone 刷新连接。若 pages 目录里还留着旧的 `Input.tml`，删掉后再启动。
 6. 把 `configs/codex/keybindings.json` 拷到 `~/.codex/keybindings.json`（先备份现有文件，保留你已经解除的绑定），然后重启 ChatGPT / Codex。
 7. 桌面端保持运行，Services 窗口保持打开；用 iPhone 连上同一网络后打开 Touch Portal 客户端。
 
@@ -94,7 +92,7 @@
 ## 如何还原
 
 1. **Karabiner**：按 [`configs/karabiner/README.md`](configs/karabiner/README.md) 导入或合并规则。应用版本为 17.0.0。
-2. **Touch Portal 页面**：把 [`configs/touch-portal/(main).tml`](configs/touch-portal/(main).tml) 和 [`configs/touch-portal/Input.tml`](configs/touch-portal/Input.tml) 拷到 `~/Documents/TouchPortal/pages/`，重启桌面端，手机刷新。细节见 [`configs/touch-portal/README.md`](configs/touch-portal/README.md)。
+2. **Touch Portal 页面**：只把 [`configs/touch-portal/(main).tml`](configs/touch-portal/(main).tml) 拷到 `~/Documents/TouchPortal/pages/`，重启桌面端，手机刷新。若本机还留着旧的 `Input.tml`，删掉它。细节见 [`configs/touch-portal/README.md`](configs/touch-portal/README.md)。
 3. **Helper**（若尚未安装）：下载官方 zip，校验 sha256 `d5833412a551c8e65615b86082110120214be1fa3d725fa18f5f5e1d5693527f`，安装到 `~/Documents/TouchPortal/exec/`。桌面端 DMG sha256 为 `8cb20a9068fe01682b7717cf11270fc1901b930ce6e0969497c4caa392467766`。不要把 `.app` 提交进本仓库。
 4. **权限**：辅助功能与输入监控都要包含桌面端和 helper。遇到 Quit & Reopen 对话框时，需要真正再开一次进程，权限才生效。
 5. **Codex**：先备份现有 `~/.codex/keybindings.json`，再合并 [`configs/codex/keybindings.json`](configs/codex/keybindings.json) 里的项（不要丢掉你已经设成 `null` 的解除绑定），然后重启 ChatGPT / Codex。
