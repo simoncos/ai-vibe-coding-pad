@@ -1,46 +1,72 @@
-# Touch Portal 页面
+**中文：** [README.zh.md](README.zh.md)
 
-- 来源：本机 `~/Documents/TouchPortal/pages/(main).tml`。免费方案只有这一页，仓库里不再保存 `Input.tml`。
-- 免费档：4×2 网格。不要改成 2×4：免费编辑器会在下四格叠「Pro Upgrade Required」。未购买 Pro。本方案不加第二页。
-- 布局：`KEY_COLUMNS=4`，`KEY_ROWS=2`，`MAX=false`，`kGB=true`，`BTN_MARGIN=6`，`kFM=2`，`PO=2`（竖屏），`BiT=false`（不透明底色），`BiR=true`（圆角，免费档只有开关没有半径数值）。
-- 文字：`TS=18`，`FF=Fredoka One`，`TP=2`（居中），`TC=-1`，`TA=5`。不再使用默认 / Auto（`TS=-1`、没有 `FF`）。
-- 按键动作：`KEY_PRESS_ACTION`，Java `KeyEvent` 整型键码。15×15 里看不见的空单元格必须是 `{}`，不能是 JSON `null`。
-- 双词标题的 `T` 里有换行，文件中写成 JSON `\n`。拷贝或编辑时要保留这些换行，不要 pretty-print 成一行，也不要把换行变成空格。`Tab` 没有换行。
+# Touch Portal pages
 
-## 页面内容
+Live free-tier export: two portrait 4×2 pages. This is the one extra page the free tier allows. Do not add a third page, and do not switch the grid to 2×4 (the free editor stamps “Pro Upgrade Required” on the bottom four buttons). Touch Portal Pro was not purchased.
 
-只有 **(main)**。没有 Input / Main 导航键，看得见的 4×2 也没有空功能格。
+These two pages are the iPhone half of setup 1 (Free3 + iPhone) and the whole of setup 3 (pure iPhone, no Free3).
 
-| 行 | `T` | 按键 |
+- `(main).tml` — in-app title `Main`. This is the desktop page.
+- `Edit.tml` — in-app title `Edit`.
+- This repo does not store `Input.tml`. If a leftover `Input.tml` is still in the pages folder, delete it on restore.
+
+Layout on both files: `KEY_COLUMNS=4`, `KEY_ROWS=2`, `MAX=false`, `kGB=true`, `BTN_MARGIN=6`, `kFM=2`, `PO=2` (portrait), `BiT=false` (opaque tiles), `BiR=true` (rounded corners; the free tier has a switch, not a radius).
+
+Type: `TS=18`, `FF=Fredoka One`, `TP=2` (centered), `TC=-1`, `TA=5`. Two-word titles keep a newline inside `T`, stored as a JSON `\n`. Keep those newlines. One-word titles stay one line.
+
+Actions are `KEY_PRESS_ACTION` with integer Java `KeyEvent` codes. The page switch is `GOTO_PAGE_ACTION`. Empty cells in the 15×15 grid are `{}`, never JSON `null`.
+
+Each page has one gray page-switch button (`#4B5563`) at the bottom-right.
+
+## Main (Desktop) — `(main).tml`
+
+| Row | `T` | Sends |
 | --- | --- | --- |
-| 1 | `Mission\nControl` | Control+Up |
-| 1 | `Space\nLeft` | Control+Left |
-| 1 | `Space\nRight` | Control+Right |
-| 1 | `Tab` | Tab（无修饰键） |
-| 2 | `Prev\nSession` | Option+Up |
-| 2 | `Next\nSession` | Option+Down |
-| 2 | `Scroll\nUp` | Page Up（紫色，键码 33） |
-| 2 | `Scroll\nDown` | Page Down（紫色，键码 34） |
+| 1 | `Mission\nControl` | Control+Up (17, 38) |
+| 1 | `App\nWindows` | Control+Down (17, 40) |
+| 1 | `Space\nLeft` | Control+Left (17, 37) |
+| 1 | `Space\nRight` | Control+Right (17, 39) |
+| 2 | `Scroll\nUp` | Page Up (33) |
+| 2 | `Scroll\nDown` | Page Down (34) |
+| 2 | `Tab` | Tab (9), no modifier |
+| 2 | `Edit` | `GOTO_PAGE_ACTION`, `KEY_PAGE_NAME` `/Edit.tml`. Gray |
 
-Scroll Up / Down 用的是原先 Input 页的同一组键码，现在放在 `(main)` 上。
+Scroll still works better when the chat composer is not focused.
 
-## 还原
+## Edit — `Edit.tml`
 
-1. 只把 `(main).tml` 拷回 `~/Documents/TouchPortal/pages/`（文件名必须是 `(main).tml`）。不要再拷第二页。
-2. 若该目录里还留着旧的 `Input.tml`，删掉它。
-3. 退出并重新打开 **Touch Portal** 桌面端，让编辑器加载外部改过的页面（只改文件通常不会自动刷新）。
-4. 不要关掉 **Touch Portal Services** 状态窗口（可以最小化）。
-5. 在 iPhone 上刷新 / 重新连接。桌面重启后出现 Device Not Connected 是正常的，直到手机重新连上。
+| Row | `T` | Sends |
+| --- | --- | --- |
+| 1 | `Prev\nSession` | Option+Up (18, 38) |
+| 1 | `Next\nSession` | Option+Down (18, 40) |
+| 1 | `Grok\nDictate` | Command+D (157, 68). The chord only. It does not open or foreground Grok Bot |
+| 1 | `Codex\nDictate` | Command+Shift+D (157, 16, 68). The chord only. It does not open or foreground Codex |
+| 2 | `Delete` | Backspace (8). One tap per press. Touch Portal is not set up for key repeat |
+| 2 | `Escape` | Escape (27) |
+| 2 | `Enter` | Return (13) |
+| 2 | `Main` | `GOTO_PAGE_ACTION`, `KEY_PAGE_NAME` `/(main).tml`. Gray |
 
-## Helper（不要把 .app 放进仓库）
+While Grok Bot (`com.anysphere.sand`) is frontmost, the unchanged Karabiner rule rewrites Command+Shift+D to Command+D, so Codex Dictate becomes Grok’s Command+D in that case. The phone never sends Command+Tab. In setup 1 that chord stays on HanLinYue Free3. In setup 3, switch apps with Mission Control. Free3’s own Dictate and Enter overlap the Edit page in setup 1; that redundancy is fine.
 
-4.7.1 Intel 桌面安装包 **不包含** 按键 helper。官方 helper 需要另外从 updater zip 安装：
+## Restore
 
-- 应用：Touch Portal 4.7.1（Intel DMG）
-- Helper：Touch Portal Services BG 1.1.0，路径 `~/Documents/TouchPortal/exec/Touch Portal Services BG.app`
-- 官方 DMG：<https://www.touch-portal.com/downloads/releases/mac/TouchPortalMacRelease.dmg>
-  - sha256：`8cb20a9068fe01682b7717cf11270fc1901b930ce6e0969497c4caa392467766`
-- 官方 helper zip：<https://www.touch-portal.com/updates/v2/data/release/tps_mac_update.zip>
-  - sha256：`d5833412a551c8e65615b86082110120214be1fa3d725fa18f5f5e1d5693527f`
+1. Copy both `(main).tml` and `Edit.tml` into `~/Documents/TouchPortal/pages/`. The filenames must stay `(main).tml` and `Edit.tml`.
+2. If an old `Input.tml` is still in that directory, delete it. Do not put `Input.tml` back.
+3. Quit and reopen the **Touch Portal** desktop app so it loads pages edited outside the app.
+4. Leave the **Touch Portal Services** status window open (minimizing is fine).
+5. Refresh or reconnect on the iPhone. “Device Not Connected” after a desktop relaunch is normal until the phone connects again.
 
-Helper 由官方 updater 安装，签名是 Apple Development，`spctl` 有可能拒绝，但仍是官方 zip 里的那份。启动成功时日志里 services start result 为 0。
+## Helper (do not put the .app in the repo)
+
+The 4.7.1 Intel desktop installer does **not** include the key helper. Install the official helper from the updater zip:
+
+- App: Touch Portal 4.7.1 (Intel DMG)
+- Helper: Touch Portal Services BG 1.1.0 at `~/Documents/TouchPortal/exec/Touch Portal Services BG.app`
+- Official DMG: <https://www.touch-portal.com/downloads/releases/mac/TouchPortalMacRelease.dmg>
+  - sha256: `8cb20a9068fe01682b7717cf11270fc1901b930ce6e0969497c4caa392467766`
+- Official helper zip: <https://www.touch-portal.com/updates/v2/data/release/tps_mac_update.zip>
+  - sha256: `d5833412a551c8e65615b86082110120214be1fa3d725fa18f5f5e1d5693527f`
+
+The official updater installs the helper. The signature is Apple Development, so `spctl` may reject it. It is still the payload from the official zip. A good start logs services start result 0.
+
+Do not install the desktop app with the Homebrew cask `touch-portal`. That download can stall. Use the official Intel DMG.

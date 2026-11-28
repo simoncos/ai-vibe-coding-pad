@@ -1,17 +1,31 @@
-# ChatGPT / Codex 桌面端键位
+**中文：** [README.zh.md](README.zh.md)
 
-- 应用 bundle id：`com.openai.codex`（macOS 上的 ChatGPT.app）
-- 文件还原到：`~/.codex/keybindings.json`
-- 改完后需要 **重启 ChatGPT / Codex** 才会生效。不要只为测试而在对话里乱发快捷键。
+# ChatGPT / Codex desktop keys
 
-本文件在保留原有解除绑定的前提下，把会话切换改成与 Grok Bot 相同的 Option+Up / Option+Down：
+- Bundle id: `com.openai.codex` (ChatGPT.app on macOS)
+- Restore to: `~/.codex/keybindings.json`
+- **Restart ChatGPT / Codex** after a change. Do not fire shortcuts into a live thread just to test.
 
-| command | key | 说明 |
+The exported file keeps the existing unbindings and rebinds session switching to the same Option+Up / Option+Down pair Grok Bot already uses. On disk the tokens are `Alt+Up` and `Alt+Down`: `Alt`, not `Option`, and `Up` / `Down`, not `ArrowUp` / `ArrowDown`.
+
+| command | key | Notes |
 | --- | --- | --- |
-| `focusSideChat` | `null` | 保持解除绑定 |
-| `navigateBack` | `null` | 保持解除绑定 |
-| `focusMainChat` | `Alt+L` | 已写入但实测不能可靠聚焦 Codex 输入框；语音输入不需要先聚焦。保留即可，不必再为聚焦做按钮。 |
-| `previousThread` | `Alt+Up` | 官方 command id（短名，与文件中其它项一致）。macOS 默认还包括 Command+Option+Left 与 Command+Option+[。 |
-| `nextThread` | `Alt+Down` | 对应 Next。键名写法与官方 registry / 本文件一致：用 `Alt` 和 `Up`/`Down`，不是 `Option+ArrowUp`。 |
+| `focusSideChat` | `null` | Left unbound |
+| `navigateBack` | `null` | Left unbound |
+| `focusMainChat` | `Alt+L` | Present, but it does not reliably focus the Codex composer. Voice input does not need that focus. Leave it. Do not add a Focus button for it. |
+| `previousThread` | `Alt+Up` | Short command id, same style as the other entries in this file. |
+| `nextThread` | `Alt+Down` | The Next command. |
 
-Grok Bot 原生已是 Option+Up / Option+Down 切换会话，无需改 Grok。Touch Portal 主页的 Prev Session / Next Session 只发 Option+Up / Option+Down，两套应用共用这一对键。
+## Official defaults and this remap
+
+| | Official default | Value in this file |
+| --- | --- | --- |
+| Dictate | Command+Shift+D | Not in this file. The app default is unchanged. Joy-Con X sends this chord directly. |
+| `previousThread` | Command+Option+Left. An earlier Touch Portal page sent this chord. In this file’s token style that is `Command+Alt+Left`. The current Edit page sends Option+Up. | `Alt+Up` |
+| `nextThread` | Command+Option+Right (`Command+Alt+Right` in the same token style) | `Alt+Down` |
+
+An older draft of this README also named Command+Option+[ next to Command+Option+Left for `previousThread`, and did not name a matching Command+Option+]. That bracket chord is not in `keybindings.json`. The root README and that earlier page record Left / Right, and `skill.md` cites `Command+Alt+Left` as the official token shape. This repo treats Left / Right as the official pair. The bracket chord is not a second default stored here.
+
+Grok Bot’s own session keys are already Option+Up / Option+Down, so Grok Bot is not edited. Official Grok Bot Dictate is Command+D and cannot be changed in that app. Official Grok Bot Focus prompt is Command+I. The Edit page’s Prev Session / Next Session buttons send only Option+Up / Option+Down, and both apps share that pair after this remap. Grok Dictate on that page sends Command+D and Codex Dictate sends Command+Shift+D. Those buttons do not open the app. While Grok Bot is frontmost, Karabiner still rewrites the Codex Dictate chord to Command+D.
+
+The full before/after table for the stack is in the [root README](../../README.md).

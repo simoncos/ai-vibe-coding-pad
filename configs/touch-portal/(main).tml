@@ -47,6 +47,38 @@
           {
             "KEY_KEYCODES": [
               17,
+              40
+            ],
+            "KEY_DURATION": 100,
+            "KEY_TYPE": "KEY_PRESS_ACTION"
+          }
+        ],
+        "BE": -14326860,
+        "BG": -14326860,
+        "BiR": true,
+        "BiT": false,
+        "COLS": 1,
+        "E": [],
+        "FF": "Fredoka One",
+        "I": "",
+        "ITS": false,
+        "IiS": false,
+        "ROWS": 1,
+        "T": "App\nWindows",
+        "TA": 5,
+        "TC": -1,
+        "TP": 2,
+        "TS": 18,
+        "id": "uappwindowsqk1",
+        "inB": false,
+        "inC": 0,
+        "inS": ""
+      },
+      {
+        "A": [
+          {
+            "KEY_KEYCODES": [
+              17,
               37
             ],
             "KEY_DURATION": 100,
@@ -106,37 +138,6 @@
         "inC": 0,
         "inS": ""
       },
-      {
-        "A": [
-          {
-            "KEY_KEYCODES": [
-              9
-            ],
-            "KEY_DURATION": 100,
-            "KEY_TYPE": "KEY_PRESS_ACTION"
-          }
-        ],
-        "BE": -4949996,
-        "BG": -4949996,
-        "BiR": true,
-        "BiT": false,
-        "COLS": 1,
-        "E": [],
-        "FF": "Fredoka One",
-        "I": "",
-        "ITS": false,
-        "IiS": false,
-        "ROWS": 1,
-        "T": "Tab",
-        "TA": 5,
-        "TC": -1,
-        "TP": 2,
-        "TS": 18,
-        "id": "ul1rscvtpuh7x1",
-        "inB": false,
-        "inC": 0,
-        "inS": ""
-      },
       {},
       {},
       {},
@@ -150,70 +151,6 @@
       {}
     ],
     [
-      {
-        "A": [
-          {
-            "KEY_KEYCODES": [
-              18,
-              38
-            ],
-            "KEY_DURATION": 100,
-            "KEY_TYPE": "KEY_PRESS_ACTION"
-          }
-        ],
-        "BE": -15763858,
-        "BG": -15763858,
-        "BiR": true,
-        "BiT": false,
-        "COLS": 1,
-        "E": [],
-        "FF": "Fredoka One",
-        "I": "",
-        "ITS": false,
-        "IiS": false,
-        "ROWS": 1,
-        "T": "Prev\nSession",
-        "TA": 5,
-        "TC": -1,
-        "TP": 2,
-        "TS": 18,
-        "id": "uepp1pdfgq7sva",
-        "inB": false,
-        "inC": 0,
-        "inS": ""
-      },
-      {
-        "A": [
-          {
-            "KEY_KEYCODES": [
-              18,
-              40
-            ],
-            "KEY_DURATION": 100,
-            "KEY_TYPE": "KEY_PRESS_ACTION"
-          }
-        ],
-        "BE": -15763858,
-        "BG": -15763858,
-        "BiR": true,
-        "BiT": false,
-        "COLS": 1,
-        "E": [],
-        "FF": "Fredoka One",
-        "I": "",
-        "ITS": false,
-        "IiS": false,
-        "ROWS": 1,
-        "T": "Next\nSession",
-        "TA": 5,
-        "TC": -1,
-        "TP": 2,
-        "TS": 18,
-        "id": "ulgpluvyurdkn6",
-        "inB": false,
-        "inC": 0,
-        "inS": ""
-      },
       {
         "A": [
           {
@@ -272,6 +209,65 @@
         "TP": 2,
         "TS": 18,
         "id": "u3xkocr9rlcb3h",
+        "inB": false,
+        "inC": 0,
+        "inS": ""
+      },
+      {
+        "A": [
+          {
+            "KEY_KEYCODES": [
+              9
+            ],
+            "KEY_DURATION": 100,
+            "KEY_TYPE": "KEY_PRESS_ACTION"
+          }
+        ],
+        "BE": -4949996,
+        "BG": -4949996,
+        "BiR": true,
+        "BiT": false,
+        "COLS": 1,
+        "E": [],
+        "FF": "Fredoka One",
+        "I": "",
+        "ITS": false,
+        "IiS": false,
+        "ROWS": 1,
+        "T": "Tab",
+        "TA": 5,
+        "TC": -1,
+        "TP": 2,
+        "TS": 18,
+        "id": "ul1rscvtpuh7x1",
+        "inB": false,
+        "inC": 0,
+        "inS": ""
+      },
+      {
+        "A": [
+          {
+            "KEY_TYPE": "GOTO_PAGE_ACTION",
+            "KEY_PAGE_NAME": "/Edit.tml"
+          }
+        ],
+        "BE": -11840157,
+        "BG": -11840157,
+        "BiR": true,
+        "BiT": false,
+        "COLS": 1,
+        "E": [],
+        "FF": "Fredoka One",
+        "I": "",
+        "ITS": false,
+        "IiS": false,
+        "ROWS": 1,
+        "T": "Edit",
+        "TA": 5,
+        "TC": -1,
+        "TP": 2,
+        "TS": 18,
+        "id": "ugotopageedit1",
         "inB": false,
         "inC": 0,
         "inS": ""

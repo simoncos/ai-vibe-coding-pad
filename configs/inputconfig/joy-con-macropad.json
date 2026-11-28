@@ -1,0 +1,440 @@
+{
+  "formatVersion": 4,
+  "id": "876899B1-B8BD-4B66-94ED-8883326EFD52",
+  "filename": "78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json",
+  "name": "Joy-Con Macropad",
+  "tag": "Two-handed Switch-style mapping for Grok Bot and Codex",
+  "notes": "Hold the pair like a Switch, not sideways. Left stick and D-pad: Control+Arrows (Mission Control, Application Windows, Spaces). Right stick up/down: Page Up/Down. Right stick left/right is unbound. L: Option+Up (Prev Session). R: Option+Down (Next Session). Y: Tab. B: Delete (Backspace), repeats while held. A: open Grok Bot, wait, then Command+D (Grok Bot Dictate). X: open ChatGPT, wait, then Command+Shift+D (Codex Dictate). Plus: Enter. Minus: Escape. ZL, ZR, Capture, Home and stick clicks are unbound. Deactivate from the menu bar InputConfig icon, or hold Minus and Plus for 3 seconds (works even if Minus is remapped).",
+  "groupID": "065AE52F-1D3C-46D4-9AFF-8409C4838971",
+  "sortOrder": 0,
+  "createdAt": 817571375.1960709,
+  "modifiedAt": 817574247.922045,
+  "isActive": false,
+  "buttonFamily": "nintendo",
+  "touchpadRegions": [],
+  "cursorRegions": [],
+  "stickRegions": {},
+  "automation": {
+    "launchAppPath": "",
+    "scrollMultiplier": 1,
+    "autoRecenterCursor": false,
+    "confineCursor": false,
+    "launchURL": "",
+    "confineBufferPx": 24,
+    "sensitivityMultiplier": 1,
+    "hideCursorWhileActive": false,
+    "autoRecenterIntervalMs": 500
+  },
+  "joysticks": [
+    {
+      "id": "B331A017-B379-454A-BD74-6B04044408DB",
+      "tag": "Joy-Con pair: left stick and D-pad for Spaces, right stick for scroll, face buttons for sessions",
+      "isExpanded": true,
+      "inputKind": "controller",
+      "customName": "Joy-Con (L/R)",
+      "controllerModel": "joycon-pair",
+      "bindings": [
+        {
+          "id": "E20E4384-1895-4B82-81DB-86597E8BAB06",
+          "section": "Left stick",
+          "note": "Mission Control (Control+Up)",
+          "input": {
+            "type": "axi",
+            "index": 1,
+            "axisDirection": "-"
+          },
+          "outputs": [
+            {
+              "id": "94C49931-8843-49FC-A01E-52C28D2FFA17",
+              "type": "key",
+              "keyCode": 224
+            },
+            {
+              "id": "6020C889-D334-4AC2-AB96-5968306F4890",
+              "type": "key",
+              "keyCode": 82
+            }
+          ],
+          "deadzone": 0.3
+        },
+        {
+          "id": "3A2EF55B-3857-4C71-9301-A757950394AA",
+          "section": "Left stick",
+          "note": "Application Windows (Control+Down)",
+          "input": {
+            "type": "axi",
+            "index": 1,
+            "axisDirection": "+"
+          },
+          "outputs": [
+            {
+              "id": "579D6C33-3408-486A-B7C7-977D34F3C763",
+              "type": "key",
+              "keyCode": 224
+            },
+            {
+              "id": "DA6ED3DD-9563-41E9-9D10-4A7D4C015FAB",
+              "type": "key",
+              "keyCode": 81
+            }
+          ],
+          "deadzone": 0.3
+        },
+        {
+          "id": "DDF2E0B1-9246-43BE-8AA0-CA93CC2A46E7",
+          "section": "Left stick",
+          "note": "Space Left (Control+Left)",
+          "input": {
+            "type": "axi",
+            "index": 0,
+            "axisDirection": "-"
+          },
+          "outputs": [
+            {
+              "id": "C8330E5A-7597-4360-B09F-47A6ED9D5ED0",
+              "type": "key",
+              "keyCode": 224
+            },
+            {
+              "id": "3ABABC4A-D687-4E9D-A8A4-15DA876D47CF",
+              "type": "key",
+              "keyCode": 80
+            }
+          ],
+          "deadzone": 0.3
+        },
+        {
+          "id": "B4AB1A72-98BD-45EB-906E-6853348ADD7E",
+          "section": "Left stick",
+          "note": "Space Right (Control+Right)",
+          "input": {
+            "type": "axi",
+            "index": 0,
+            "axisDirection": "+"
+          },
+          "outputs": [
+            {
+              "id": "EC631884-A78A-4332-96EA-140115A603AE",
+              "type": "key",
+              "keyCode": 224
+            },
+            {
+              "id": "9D4341E1-6A0E-45DF-8B00-7C1210EDD60B",
+              "type": "key",
+              "keyCode": 79
+            }
+          ],
+          "deadzone": 0.3
+        },
+        {
+          "id": "CE12111E-EA38-4B5F-80B2-E104019E2AD1",
+          "section": "Right stick",
+          "note": "Scroll Up (Page Up)",
+          "input": {
+            "type": "axi",
+            "index": 3,
+            "axisDirection": "-"
+          },
+          "outputs": [
+            {
+              "id": "C2FB4259-DE30-4C87-9F66-DAA543DE9D74",
+              "type": "key",
+              "keyCode": 75
+            }
+          ],
+          "deadzone": 0.3
+        },
+        {
+          "id": "6C26847C-5589-483F-9CF1-179C6DBB0F5A",
+          "section": "Right stick",
+          "note": "Scroll Down (Page Down)",
+          "input": {
+            "type": "axi",
+            "index": 3,
+            "axisDirection": "+"
+          },
+          "outputs": [
+            {
+              "id": "6F29F910-837D-4F44-B7BD-78F68CB7E820",
+              "type": "key",
+              "keyCode": 78
+            }
+          ],
+          "deadzone": 0.3
+        },
+        {
+          "id": "0C076933-27C7-424C-B766-645C972BF9C6",
+          "section": "D-pad",
+          "note": "Mission Control (Control+Up)",
+          "input": {
+            "type": "hat",
+            "index": 0,
+            "hatDirection": "U"
+          },
+          "outputs": [
+            {
+              "id": "9C82C713-1BB6-4853-A393-8074260540FD",
+              "type": "key",
+              "keyCode": 224
+            },
+            {
+              "id": "AA59E6E8-EA02-4ABB-AB02-B7C2FD203562",
+              "type": "key",
+              "keyCode": 82
+            }
+          ]
+        },
+        {
+          "id": "44A4BB38-D83D-4A4F-A773-9402BA8B2F0D",
+          "section": "D-pad",
+          "note": "Application Windows (Control+Down)",
+          "input": {
+            "type": "hat",
+            "index": 0,
+            "hatDirection": "D"
+          },
+          "outputs": [
+            {
+              "id": "769A9715-BB99-411D-8AA1-DCFC841018CA",
+              "type": "key",
+              "keyCode": 224
+            },
+            {
+              "id": "D2DEE4F3-548F-489E-A743-37A94CCD5237",
+              "type": "key",
+              "keyCode": 81
+            }
+          ]
+        },
+        {
+          "id": "DA3D795A-7D57-4185-95AF-AF746B826CDA",
+          "section": "D-pad",
+          "note": "Space Left (Control+Left)",
+          "input": {
+            "type": "hat",
+            "index": 0,
+            "hatDirection": "L"
+          },
+          "outputs": [
+            {
+              "id": "D700BF5F-CE8D-4CD3-8382-33B4D0B3AFFA",
+              "type": "key",
+              "keyCode": 224
+            },
+            {
+              "id": "43CCD44B-2186-4D00-8472-CF53408EE5E3",
+              "type": "key",
+              "keyCode": 80
+            }
+          ]
+        },
+        {
+          "id": "1E18DC4C-02DF-43B5-A7F4-AEB4889ACC78",
+          "section": "D-pad",
+          "note": "Space Right (Control+Right)",
+          "input": {
+            "type": "hat",
+            "index": 0,
+            "hatDirection": "R"
+          },
+          "outputs": [
+            {
+              "id": "C556F181-D415-4A6A-BA7C-608BCE4AFD57",
+              "type": "key",
+              "keyCode": 224
+            },
+            {
+              "id": "0E4885BA-E49C-4798-925B-9B0AC5FFF05B",
+              "type": "key",
+              "keyCode": 79
+            }
+          ]
+        },
+        {
+          "id": "A14AC9C4-8F36-482B-BD61-46B1E2B54E59",
+          "section": "Buttons",
+          "note": "Open Grok Bot, wait, then Command+D (Dictate)",
+          "input": {
+            "type": "btn",
+            "index": 1
+          },
+          "outputs": [],
+          "macroSteps": [
+            {
+              "id": "60F90033-95A0-4CE4-8FA8-BDA7C9DEE359",
+              "action": {
+                "id": "A12515A4-F1D4-4786-BFC8-7610AB385FFE",
+                "type": "sys",
+                "text": "/Applications/Grok Bot.app",
+                "systemActionKind": "opa"
+              },
+              "delayMs": 0,
+              "holdMs": 50,
+              "eventKind": "tap"
+            },
+            {
+              "id": "897A0BD9-507C-40CB-8947-B5B0E23CEFAF",
+              "action": {
+                "id": "2BDC9BDD-4016-4CD3-9576-2790EA757D27",
+                "type": "key",
+                "keyCode": 7
+              },
+              "delayMs": 400,
+              "holdMs": 50,
+              "eventKind": "tap",
+              "modifiers": [
+                227
+              ]
+            }
+          ]
+        },
+        {
+          "id": "F911ECBA-5FBB-4200-9E9E-BEB5DADFC471",
+          "section": "Buttons",
+          "note": "Tab",
+          "input": {
+            "type": "btn",
+            "index": 2
+          },
+          "outputs": [
+            {
+              "id": "0C9A34E6-C7A5-4EC0-806F-E40348FE790C",
+              "type": "key",
+              "keyCode": 43
+            }
+          ]
+        },
+        {
+          "id": "16C52893-30C4-44DB-B097-FE6331B46F89",
+          "section": "Menu buttons",
+          "note": "Enter (Return)",
+          "input": {
+            "type": "btn",
+            "index": 9
+          },
+          "outputs": [
+            {
+              "id": "BA13E75F-F15E-4957-97C8-FED7E6084222",
+              "type": "key",
+              "keyCode": 40
+            }
+          ]
+        },
+        {
+          "id": "32BC6EDC-5D57-45CC-BCC9-4EC68379517C",
+          "section": "Buttons",
+          "note": "Delete (Backspace), repeats while held",
+          "input": {
+            "type": "btn",
+            "index": 0
+          },
+          "outputs": [
+            {
+              "id": "5053D074-C3A4-485B-AF40-5B323E69952E",
+              "type": "key",
+              "keyCode": 42
+            }
+          ],
+          "keyRepeat": true
+        },
+        {
+          "id": "9903B34F-E910-489F-96FA-91BEEB168AF6",
+          "section": "Buttons",
+          "note": "Prev Session (Option+Up)",
+          "input": {
+            "type": "btn",
+            "index": 4
+          },
+          "outputs": [
+            {
+              "id": "B66C5CC0-8201-46A1-A33D-D65819D5AE2C",
+              "type": "key",
+              "keyCode": 226
+            },
+            {
+              "id": "2FDF18A2-FFAC-47A5-8F86-39B795B3D3F0",
+              "type": "key",
+              "keyCode": 82
+            }
+          ]
+        },
+        {
+          "id": "E52729F1-ACEF-4B2F-9E9A-73E12AE46AB5",
+          "section": "Buttons",
+          "note": "Next Session (Option+Down)",
+          "input": {
+            "type": "btn",
+            "index": 5
+          },
+          "outputs": [
+            {
+              "id": "75E0BB11-09C7-450C-9CDB-C5B9735E6D91",
+              "type": "key",
+              "keyCode": 226
+            },
+            {
+              "id": "0BB2EB9D-B2E6-4353-B9B1-80D68F58FE9F",
+              "type": "key",
+              "keyCode": 81
+            }
+          ]
+        },
+        {
+          "id": "17D0B087-7467-410C-93F4-F776842F0640",
+          "section": "Menu buttons",
+          "note": "Escape",
+          "input": {
+            "type": "btn",
+            "index": 8
+          },
+          "outputs": [
+            {
+              "id": "09CCB7F5-24B3-40B2-8B53-CA5C474AC98A",
+              "type": "key",
+              "keyCode": 41
+            }
+          ]
+        },
+        {
+          "id": "932DAB7A-D87C-44F6-A4B9-2AEA6E41ECB4",
+          "section": "Buttons",
+          "note": "Open Codex (ChatGPT), wait, then Command+Shift+D (Dictate)",
+          "input": {
+            "type": "btn",
+            "index": 3
+          },
+          "outputs": [],
+          "macroSteps": [
+            {
+              "id": "416B9726-5403-41F2-BEB5-9C759209E4DF",
+              "action": {
+                "id": "64171049-8E70-45B5-BDC2-B69C8083BDC9",
+                "type": "sys",
+                "text": "/Applications/ChatGPT.app",
+                "systemActionKind": "opa"
+              },
+              "delayMs": 0,
+              "holdMs": 50,
+              "eventKind": "tap"
+            },
+            {
+              "id": "2C9401CD-3FA6-4634-9DD8-5DFAF9A53913",
+              "action": {
+                "id": "27EE51F3-4938-4894-A85B-C13B5713D591",
+                "type": "key",
+                "keyCode": 7
+              },
+              "delayMs": 400,
+              "holdMs": 50,
+              "eventKind": "tap",
+              "modifiers": [
+                227,
+                225
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
