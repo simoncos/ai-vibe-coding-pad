@@ -1,0 +1,22 @@
+[
+  {
+    "command": "focusSideChat",
+    "key": null
+  },
+  {
+    "command": "navigateBack",
+    "key": null
+  },
+  {
+    "command": "focusMainChat",
+    "key": "Alt+L"
+  },
+  {
+    "command": "previousThread",
+    "key": "Alt+Up"
+  },
+  {
+    "command": "nextThread",
+    "key": "Alt+Down"
+  }
+]
