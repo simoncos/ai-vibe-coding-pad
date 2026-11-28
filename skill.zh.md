@@ -14,7 +14,7 @@ description: >
 
 本文件是可选的 agent skill，和给人读的 README 分开。人应该从 [README.zh.md](README.zh.md) 或 [README.md](README.md) 读起。
 
-配置、安装流程和这份 skill 使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。复制到别的项目之前，保留 README 里的署名：注明 Simon（GitHub: simoncos），链接到 https://github.com/simoncos/mac-control-pad，链接到许可协议，说明改了什么，并且不要暗示作者认可了你的用法。
+配置、安装流程和这份 skill 使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。署名适用于分享这些材料的时候，包括修改后的版本。注明 Simon（GitHub: simoncos），链接到 https://github.com/simoncos/mac-control-pad，链接到 https://creativecommons.org/licenses/by/4.0/，说明改了什么，并且不要暗示作者认可了你的用法。InputConfig 截图里的手柄画面是第三方界面；README 把它和这份许可分开说明。中文权利说明见 https://creativecommons.org/licenses/by/4.0/deed.zh 。
 
 配套配置在 `configs/` 下。
 
@@ -56,12 +56,12 @@ Joy-Con 的 A 总会打开 Grok Bot，所以 Codex 在前台时按 A 会先切�
 | Grok Bot Focus prompt | Command+I | 仍是 Command+I。三套方案都没有放这个键。 |
 | Grok Bot 会话切换 | Option+Up / Option+Down | 未改。Touch Portal 和 Joy-Con 的 L/R 发的就是这组键。 |
 | Codex Dictate | Command+Shift+D | 仍是 Command+Shift+D。Edit 页只发它，不打开应用。Joy-Con 的 X 在打开 ChatGPT.app 之后发送它。 |
-| Codex `previousThread` | Command+Option+Left（键位文件里写成 `Command+Alt+Left`）。更早的一版 Touch Portal 页面发的是这个键。当前 Edit 页发 Option+Up。 | `Alt+Up` |
-| Codex `nextThread` | Command+Option+Right（`Command+Alt+Right`） | `Alt+Down` |
+| Codex `previousThread` | 不在 `configs/codex/keybindings.json` 里。该文件对这条命令只存了 `Alt+Up`。本项目更早的一版 Touch Portal 页面发过 Command+Option+Left（上一页的例子）。Command+Option+[ 是 `configs/codex/README.md` 旧稿里的例子，不是应用的官方默认。 | `Alt+Up`。Edit 页和 Joy-Con 的 L 发 Option+Up。 |
+| Codex `nextThread` | 不在 `configs/codex/keybindings.json` 里。同一版更早的页面发过 Command+Option+Right（上一页的例子）。 | `Alt+Down`。Edit 页和 Joy-Con 的 R 发 Option+Down。 |
 | Karabiner 17.0.0 | 两个应用都不自带这条规则。 | 未改：仅当 `com.anysphere.sand` 在前台时，Command+Shift+D → Command+D。这会作用在键盘和 Edit 页的 Codex Dictate 上，不会作用在 Joy-Con 上。 |
 | Touch Portal 页面 | 不是应用自带的默认键。 | 免费两页 4×2：桌面页 Main 和 Edit。 |
 
-不要把 Command+Option+[ 记成 Codex 的官方默认。那个和弦只在旧版 `configs/codex/README.md` 里多写过一次，不在 `configs/codex/keybindings.json` 里。键位文件用 `Alt` 而不是 `Option`，用 `Up` / `Down` 而不是 `ArrowUp`。`focusMainChat` 可以仍是 `Alt+L`；它不能可靠聚焦 Codex。不要加 Focus 按钮。
+`configs/codex/keybindings.json` 对这两条命令只记录 `Alt+Up` 和 `Alt+Down`。Command+Option+Left / Right 是上一页的例子。Command+Option+[ 是草稿里的例子，不是应用的官方默认。旧文里的 `Command+Alt+Left` 只是在说明键名写法（用 `Alt` 不用 `Option`），不是文件里存着的绑定。文件用 `Up` / `Down`，不用 `ArrowUp`。`focusMainChat` 可以仍是 `Alt+L`；它不能可靠聚焦 Codex。不要加 Focus 按钮。三套方案都用 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不要用仓库里的文件替换用户自己的键位文件。
 
 ## 方案 1 — Free3 + iPhone
 
@@ -71,7 +71,7 @@ Joy-Con 的 A 总会打开 Grok Bot，所以 Codex 在前台时按 A 会先切�
 
 - Karabiner-Elements（文档中的可用版本：17.0.0）。只保留 Grok Bot 的键盘规则。不是 Joy-Con 的映射程序。
 - 官方**免费** Touch Portal 4.7.1 桌面端（Intel DMG）和 iPhone App Store 客户端。
-- 官方 **Touch Portal Services** helper 1.1.0。它**不在** 4.7.1 Intel `.app` 里。从官方 updater zip 安装。
+- 官方 **Touch Portal Services** helper 1.1.0。它**不在** 4.7.1 Intel `.app` 里。解开官方 zip，把 `Touch Portal Services BG.app` 放进 `~/Documents/TouchPortal/exec/`。如果这个目录还不存在，先建好。
 - 需要统一会话键时，才改 ChatGPT / Codex 桌面端（`com.openai.codex`）的 `~/.codex/keybindings.json`。
 - macOS Mission Control 的默认键（Control+Up / Down / Left / Right），原样使用。纯 iPhone 用 Mission Control 切换应用。
 - iPhone 通过 Wi-Fi 连 Mac。桌面端必须在运行。**Touch Portal Services** 状态窗口保持打开（可以最小化）。
@@ -117,7 +117,7 @@ Joy-Con 的 A 总会打开 Grok Bot，所以 Codex 在前台时按 A 会先切�
 
 ### 3. 安装官方 helper
 
-解开官方 updater zip，把 `Touch Portal Services BG.app` 装到 `~/Documents/TouchPortal/exec/`（桌面端会到这里找）。Helper 的签名可能是 “Apple Development”，所以 `spctl` 可能拒绝它，但它仍是官方 zip 里的那一份。启动成功后，桌面端日志里 services start result 为 0。
+解开官方 zip，把 `Touch Portal Services BG.app` 放进 `~/Documents/TouchPortal/exec/`（桌面端会到这里找）。如果这个目录还不存在，先建好。Helper 的签名可能是 “Apple Development”，所以 `spctl` 可能拒绝它，但它仍是官方 zip 里的那个应用。启动成功后，桌面端日志里 services start result 为 0。
 
 使用键盘时保持 **Touch Portal Services** 状态窗口打开。
 
@@ -142,8 +142,8 @@ Joy-Con 的 A 总会打开 Grok Bot，所以 Codex 在前台时按 A 会先切�
 
 - `KEY_COLUMNS` 4，`KEY_ROWS` 2，`PO=2`（竖屏）。保持 4×2。免费编辑器里，2×4 会在下面四个按钮上叠 “Pro Upgrade Required”。免费档多出来的那一页就是 Edit。不要加第三页，也不要加 `Input.tml`。灰色按钮只有右下角的翻页键。
 - 15×15 的 `BUTTONS` 数组。看得见的 4×2 以外必须是 `{}`，不能是 JSON `null`（`null` 会让页面加载失败）。
-- 用 `KEY_PRESS_ACTION` 加 Java `KeyEvent` 整数键码，不要用未经验证的 `KEY_PRESS_ACTION_V2` RawKeyInfo 字符串（那些点了没反应）。翻页用 `GOTO_PAGE_ACTION`，`KEY_PAGE_NAME` 为 `/Edit.tml` 或 `/(main).tml`。
-- 已知可用的键码：Control=17，Option=18，Command=157，Shift=16，Up=38，Down=40，Left=37，Right=39，Tab=9，Page Up=33，Page Down=34，D=68，Backspace=8，Escape=27，Enter=13。
+- 用 `KEY_PRESS_ACTION` 和 Touch Portal 官方编辑器导出的整数键码，不要用未经验证的 `KEY_PRESS_ACTION_V2` RawKeyInfo 字符串（那些点了没反应）。翻页用 `GOTO_PAGE_ACTION`，`KEY_PAGE_NAME` 为 `/Edit.tml` 或 `/(main).tml`。
+- 这套配置里已经用过的键码：Control=17，Option=18，Command=157，Shift=16，Up=38，Down=40，Left=37，Right=39，Tab=9，Page Up=33，Page Down=34，D=68，Backspace=8，Escape=27，Enter=13。Return 是 `KEY_KEYCODES` `[13]`，与官方编辑器的实时导出一致。它不是 Java `KeyEvent.VK_ENTER`（`10`）。
 - `BiT=false`（不透明色块）。`BiT=true` 不画背景。官方示例页用 `BiT=false`。
 - `BiR=true` 打开圆角（免费档只有开关）。
 - 标签字体是 Fredoka One，`TS=18`，并带 `TP=2`、`TC=-1`、`TA=5`。不要留在自动字号（`TS=-1` 且没有 `FF`）。
@@ -155,7 +155,7 @@ Joy-Con 的 A 总会打开 Grok Bot，所以 Codex 在前台时按 A 会先切�
 
 Touch Portal 通常要等桌面端重新打开，才会读到外部写入的文件。重新打开后，iPhone 一般需要刷新。重新连上之前，“Device Not Connected” 是正常的。退出时不要把页面文件 chmod 成只读，否则可能弹出 “could not be found / Create (main)”。
 
-还原时把 `configs/touch-portal/(main).tml` 和 `configs/touch-portal/Edit.tml` 都拷进 `~/Documents/TouchPortal/pages/`。如果还留着 `Input.tml`，删掉。然后重启 Touch Portal 桌面端，让 Touch Portal Services 状态窗口保持打开，并刷新 iPhone。
+方案 1 和方案 3 用同一套页面还原。按 [`configs/touch-portal/README.zh.md`](configs/touch-portal/README.zh.md#restore-pages)：先退出桌面端，先备份 `~/Documents/TouchPortal/pages/`，再把 `(main).tml` 和 `Edit.tml` 都拷进去。只有当你认得 `Input.tml` 是这套配置里已经过时的那一页时，才把它移走。然后重启桌面端，让 Touch Portal Services 状态窗口保持打开，并刷新 iPhone。
 
 ### 6. 连接 iPhone
 
@@ -163,9 +163,11 @@ Touch Portal 通常要等桌面端重新打开，才会读到外部写入的文�
 
 ### 7. 统一会话键（Codex + Grok Bot）
 
-1. Grok Bot 原生的会话切换是 Option+Up / Option+Down。
-2. 编辑 `~/.codex/keybindings.json`（先备份）。命令 id 是短名 `previousThread` 和 `nextThread`。写成 `Alt+Up` 和 `Alt+Down`，不要写成 `Option+ArrowUp`。
-3. 不要丢掉已有的 `"key": null` 解除绑定。用不到的 `focusMainChat` 可以留着。Command+I 只是 Grok Bot 的 “Focus prompt”。
+方案 1、2、3 都发 Option+Up / Option+Down。按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap) 这一套步骤：
+
+1. Grok Bot 原生的会话切换已经是 Option+Up / Option+Down。不要改 Grok Bot。
+2. 先备份 `~/.codex/keybindings.json`。只按 command id 改 `previousThread` 和 `nextThread`，写成 `Alt+Up` 和 `Alt+Down`。用 `Alt` 不用 `Option`，用 `Up` / `Down` 不用 `ArrowUp`。
+3. 其余每一项都保留，包括 `"key": null` 的解除绑定。不要用仓库里的文件替换用户自己的那份。Command+I 只是 Grok Bot 的 “Focus prompt”。
 4. 重启 ChatGPT / Codex，键位才会被读到。不要往正在进行的对话或审批里注入测试按键。
 
 ### 8. 不要自动化的事
@@ -199,21 +201,22 @@ Touch Portal 通常要等桌面端重新打开，才会读到外部写入的文�
 - 未绑定：ZL、ZR、Capture、Home、摇杆按下、右摇杆左右。macOS 不报告 SL 和 SR。这个预设不绑定体感。
 - 紧急停止：按住 Minus 和 Plus 3 秒（即使这两个键已经改绑，长按仍然有效），或从菜单栏图标选 Deactivate。
 
-还原：
+在新的 Mac 上，还原是一次 InputConfig 1.11 的全新导入。按 [`configs/inputconfig/README.zh.md`](configs/inputconfig/README.zh.md)：
 
-1. 替换预设文件之前先退出 InputConfig。
-2. 把 JSON 拷进 `~/Library/Containers/com.inputconfig.app/Data/Library/Application Support/InputConfig/presets/`。如果正在使用的文件仍是 `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`，就替换那个文件。不要改预设 `id`。
-3. 重新打开 InputConfig。
-4. 点击 Activate。InputConfig 每次启动都没有激活的预设（导出文件里 `isActive` 为 false）。
+1. 用蓝牙配对 Joy-Con (L) 和 Joy-Con (R)。两只都连上之后，macOS 13 或更新版本可能还会出现合体的 Joy-Con Pair。确认这个预设的设备是 Joy-Con (L/R)（`joycon-pair`），不是两只分开的手柄。做在合体设备上的绑定不会带到单只 Joy-Con。
+2. 导入 `configs/inputconfig/joy-con-macropad.json`（拖到 Dock 图标上，或选 Import Preset File）。导入会另给一个 `id` 和新的磁盘文件名，不会保留 `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`。`groupID` `065AE52F-1D3C-46D4-9AFF-8409C4838971` 是来源 Mac 上的文件夹；这里没有那个文件夹时，导入会清掉它。不要拷贝 `groups.json`。
+3. 在核对页上取消 **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text**。留着勾选时，A 和 X 会丢掉打开应用的那一步。
+4. 如果 Grok Bot 或 ChatGPT.app 不在 `/Applications/Grok Bot.app` 或 `/Applications/ChatGPT.app`，就改掉那些打开应用的路径。400 ms 的等待和和弦不要动。
+5. 点击 Activate。InputConfig 每次启动都没有激活的预设。
 
-不要提交 InputConfig 容器里的其它文件。不要只为了还原这个预设就去改 Karabiner 规则、这两页 Touch Portal 或 `keybindings.json`。
+L 和 R 仍要走 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap) 的 Codex 改键。不要提交 InputConfig 容器里的其它文件。不要只为了还原这个预设就去改 Karabiner 规则或这两页 Touch Portal。不要用仓库里的文件替换用户自己的 `keybindings.json`。
 
 ## 还原清单
 
 1. Karabiner：导入或合并 `configs/karabiner/grok-bot-dictation.json`（见 `configs/karabiner/README.zh.md`）。
-2. Touch Portal 页面：把 `(main).tml` 和 `Edit.tml` 都拷进 `~/Documents/TouchPortal/pages/`，如果还留着 `Input.tml` 就删掉，重启桌面端，让 Services 窗口保持打开，刷新 iPhone。
-3. Helper：如果缺少，把官方 zip 装到 `~/Documents/TouchPortal/exec/`；确认 services start result 为 0；Services 窗口保持打开。
+2. Touch Portal 页面（方案 1 和 3）：[`configs/touch-portal/README.zh.md`](configs/touch-portal/README.zh.md#restore-pages)。先退出桌面端，先备份 pages 目录，把 `(main).tml` 和 `Edit.tml` 都拷进去。只有当你认得 `Input.tml` 是这套配置里已经过时的那一页时，才把它移走。重启桌面端，让 Services 窗口保持打开，刷新 iPhone。
+3. Helper：解开官方 zip，把 `Touch Portal Services BG.app` 放进 `~/Documents/TouchPortal/exec/`。如果这个目录还不存在，先建好。确认 services start result 为 0。Services 窗口保持打开。
 4. 权限：两个应用都在辅助功能和输入监控里；出现 Quit & Reopen 时要真正再开一次。
-5. Codex：合并 `configs/codex/keybindings.json`，不要删掉已有的 null 解除绑定，然后重启 ChatGPT / Codex。
-6. Joy-Con：退出 InputConfig，替换预设，重新打开，点 Activate（`configs/inputconfig/README.zh.md`）。
+5. Codex（方案 1、2、3）：[`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。先备份 `~/.codex/keybindings.json`，只改 `previousThread` 和 `nextThread`，其余每一项（包括 null 解除绑定）都保留，然后重启 ChatGPT / Codex。不要用仓库里的文件替换用户自己的那份。
+6. Joy-Con：在 InputConfig 1.11 上全新导入（`configs/inputconfig/README.zh.md`）。配对两只手柄，确认是 Joy-Con (L/R)，保留 A 和 X 打开应用的步骤；如果应用不在 `/Applications`，就改那些路径。然后点 Activate。
 7. 不要还原 `config.properties` 或日志，也不要把 helper `.app` 提交进仓库。

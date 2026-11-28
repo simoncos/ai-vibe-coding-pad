@@ -11,28 +11,54 @@ This folder is the frozen preset from 28 November 2026, about 23:57 Asia/Shangha
 | | |
 | --- | --- |
 | Preset name | Joy-Con Macropad |
-| Preset id | `876899B1-B8BD-4B66-94ED-8883326EFD52` |
+| Preset id in the export | `876899B1-B8BD-4B66-94ED-8883326EFD52`. A fresh import assigns a new id and does not keep this one. |
 | Bindings | 18 |
 | `buttonFamily` | `nintendo` |
 | Device | Fused Joy-Con (L/R) pair. `controllerModel` is `joycon-pair`. Custom name is `Joy-Con (L/R)`. |
-| On-disk name recorded in the export | `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json` |
+| `filename` in the export | `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`. That is the name on the Mac that exported the file. A fresh import does not write this name. |
+| `groupID` in the export | `065AE52F-1D3C-46D4-9AFF-8409C4838971`. That is a folder id on the source Mac. If this Mac has no folder with that id, import clears it and the preset shows ungrouped. |
 | Repo file | [`joy-con-macropad.json`](joy-con-macropad.json) |
 
 Hold the pair like a Switch, not sideways. The keymap, caveats, and screenshot are in [`KEYMAP.md`](KEYMAP.md).
 
-## Restore
+L and R send Option+Up and Option+Down. Codex matches those chords only after the shared remap in [`../codex/README.md`](../codex/README.md#install-this-remap). Do not replace `~/.codex/keybindings.json` with the repo copy.
 
-InputConfig always starts with no preset active. This export has `"isActive": false`. Restoring the file does not turn the preset on.
+## Pair both controllers
 
-1. Quit InputConfig before replacing the preset file. If the app is still open, it can overwrite the file on the way out.
-2. Copy [`joy-con-macropad.json`](joy-con-macropad.json) into InputConfig’s presets folder:
+This preset is for the fused pair, not for one Joy-Con held sideways.
 
-   `~/Library/Containers/com.inputconfig.app/Data/Library/Application Support/InputConfig/presets/`
+1. Detach the Joy-Cons from the Switch.
+2. Hold the small Sync button on the rail (between SL and SR) until the LEDs run back and forth.
+3. Open System Settings → Bluetooth and click Connect on **Joy-Con (L)**. Repeat for **Joy-Con (R)**.
+4. With both connected, macOS 13 or later may also show a combined **Joy-Con Pair**. That combined device is what this preset is pinned to: `controllerModel` `joycon-pair`, custom name `Joy-Con (L/R)`.
+5. Bindings on the pair do not transfer to a single Joy-Con. In InputConfig, confirm the device for this preset is **Joy-Con (L/R)**, not two separate controllers. If only Joy-Con (L) and Joy-Con (R) appear as separate slots, this preset is not attached to them.
 
-   Settings → Advanced → Reveal Data Folder opens the parent of that folder. If this Mac already has the preset, replace `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json` (the `filename` field in the export). Leave the `id` inside the JSON as it is.
-3. Reopen InputConfig.
-4. Select **Joy-Con Macropad** and click **Activate**.
+## Fresh import on InputConfig 1.11
 
-To stop it: choose **Deactivate** on the menu-bar InputConfig icon, or hold **Minus and Plus for 3 seconds**. The hold works even when Minus and Plus are remapped.
+Use Import. Do not start by copying the JSON onto `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`.
+
+1. Install InputConfig 1.11 from the Mac App Store (id `6777759147`).
+2. Import [`joy-con-macropad.json`](joy-con-macropad.json). Open the preset file, drop it on the Dock icon, or choose **Import Preset File** from the menu next to any preset.
+3. The review sheet lists every action and macro. The checkbox **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text** is on by default. Turn it **off** so A and X keep their Open App steps. Left on, those macros keep only Command+D and Command+Shift+D. The sharer’s activate shortcut, if the file had one, is not imported.
+4. Import gives the preset a new `id` and a new on-disk name (`<new-uuid>.json`). It does not keep `876899B1-B8BD-4B66-94ED-8883326EFD52`, and it does not write `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`. A fresh import cannot overwrite a local preset that happens to share the exported id.
+5. `groupID` `065AE52F-1D3C-46D4-9AFF-8409C4838971` names a folder on the source Mac. If this Mac has no folder with that id, import sets `groupID` to null and the preset shows ungrouped. Do not create a folder just to match that UUID, and do not copy `groups.json`.
+6. Import leaves the preset inactive. The first start asks you to confirm what the preset does. Select **Joy-Con Macropad** and click **Activate**. InputConfig always starts with no preset active.
+
+## If Grok Bot or ChatGPT.app is not in /Applications
+
+The exported macros open these paths, wait 400 ms, then send the chord:
+
+| Button | Open | Then |
+| --- | --- | --- |
+| A | `/Applications/Grok Bot.app` | Command+D |
+| X | `/Applications/ChatGPT.app` | Command+Shift+D |
+
+If either app lives somewhere else, change that Open App path after import. Edit it in the preset, or quit InputConfig and edit the `text` of the open-app step in the imported JSON (the step whose `systemActionKind` is `opa`). Leave the 400 ms wait and the key chord as they are. Reopen InputConfig and click Activate. If the app is still open when you edit the file, it can overwrite the change on the way out.
+
+## Replacing a file that is already this export
+
+Only when this Mac already has the preset and the file on disk is still `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`: quit InputConfig, replace that file with [`joy-con-macropad.json`](joy-con-macropad.json), leave the `id` inside the JSON as it is, reopen, and click Activate. A new Mac should use the import above, not this filename.
+
+To stop the preset: choose **Deactivate** on the menu-bar InputConfig icon, or hold **Minus and Plus for 3 seconds**. The hold works even when Minus and Plus are remapped.
 
 Do not commit the rest of the InputConfig container (version history, `groups.json`, stats, calibration) or any machine-local backup.

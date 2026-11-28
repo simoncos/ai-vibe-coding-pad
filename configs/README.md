@@ -13,8 +13,8 @@ This directory holds configs that can be restored. It does not hold secrets, IP 
 | [`karabiner/grok-bot-dictation-rule-from-profile.json`](karabiner/grok-bot-dictation-rule-from-profile.json) | The same rule, extracted from the Default profile in `~/.config/karabiner/karabiner.json`. This is not a full Karabiner config. Do not use it to overwrite `karabiner.json`. |
 | [`touch-portal/(main).tml`](touch-portal/(main).tml) | Touch Portal page 1, in-app title Main (the desktop page). 4×2, portrait. Keep the newlines inside `T`. |
 | [`touch-portal/Edit.tml`](touch-portal/Edit.tml) | Touch Portal page 2, in-app title Edit. Gray Main button returns to `(main).tml`. |
-| [`codex/keybindings.json`](codex/keybindings.json) | ChatGPT / Codex desktop `~/.codex/keybindings.json`. |
+| [`codex/keybindings.json`](codex/keybindings.json) | Example of the two command ids this stack changes. Do not overwrite the user’s `~/.codex/keybindings.json` with this file. See [`codex/README.md`](codex/README.md#install-this-remap). |
 
-Do not commit or restore `~/Documents/TouchPortal/config.properties` (it can contain a network interface and an IP), `log.txt`, or the `Touch Portal Services BG.app` binary. Helper install notes are in the root README and in `skill.md`.
+Do not commit or restore `~/Documents/TouchPortal/config.properties` (it can contain a network interface and an IP), `log.txt`, or the `Touch Portal Services BG.app` binary. `.gitignore` lists `log.txt` because `*.log` does not match that name. Helper install notes are in the root README and in `skill.md`.
 
-The three setups and the official-defaults table are in the [root README](../README.md). Do not restore `Input.tml`.
+The three setups and the official-defaults table are in the [root README](../README.md). Move `Input.tml` aside only if you recognize it as this setup’s obsolete page.

@@ -105,18 +105,18 @@ Joy-Con 没有 Command+Tab。它只留在方案 1 的 Free3 上。纯 iPhone（�
 | Grok Bot Focus prompt | Command+I | 仍是 Command+I。三套方案都没有把这个键放到面板上。 |
 | Grok Bot 上一个 / 下一个会话 | Option+Up / Option+Down | 未改。Touch Portal 的 Prev/Next Session 和 Joy-Con 的 L/R 发的就是这组键。 |
 | Codex Dictate | Command+Shift+D | 仍是 Command+Shift+D。Edit 页只发这个和弦，不打开应用。Joy-Con 的 X 会先打开 ChatGPT.app 再发送。 |
-| Codex 上一个会话（`previousThread`） | Command+Option+Left。更早的一版 Touch Portal 页面发的是这个键。在 `keybindings.json` 里同一个和弦写成 `Command+Alt+Left`。当前 Edit 页发的是 Option+Up。 | `Alt+Up` |
-| Codex 下一个会话（`nextThread`） | Command+Option+Right。在 `keybindings.json` 里写成 `Command+Alt+Right`。 | `Alt+Down` |
+| Codex 上一个会话（`previousThread`） | 不在 `configs/codex/keybindings.json` 里。该文件对这条命令只存了 `Alt+Up`。本项目更早的一版 Touch Portal 页面发过 Command+Option+Left，那是上一页的例子。`configs/codex/README.md` 的旧稿还写过 Command+Option+[，那是草稿里的例子，不是应用的官方默认，任何配置文件里都没有它。 | `Alt+Up`。Edit 页和 Joy-Con 的 L 发 Option+Up。 |
+| Codex 下一个会话（`nextThread`） | 不在 `configs/codex/keybindings.json` 里。同一版更早的页面发过 Command+Option+Right（上一页的例子）。 | `Alt+Down`。Edit 页和 Joy-Con 的 R 发 Option+Down。 |
 | Karabiner 17.0.0 | 两个应用都不自带这条规则。 | 未改。仅当 Grok Bot（`com.anysphere.sand`）在前台时，把 Command+Shift+D 改写成 Command+D。这覆盖键盘和 Edit 页的 Codex Dictate，不覆盖 Joy-Con。 |
 | Touch Portal 页面 | 不是应用自带的默认键。 | 免费两页 4×2：桌面页 Main 和 Edit。 |
 
-`configs/codex/README.md` 的旧稿曾把 `previousThread` 的官方默认写成 Command+Option+Left 旁边再加一个 Command+Option+[。这个方括号和弦不在 `configs/codex/keybindings.json` 里。根目录 README 的旧措辞，以及那一版更早的 Touch Portal 页面，记的是 Left / Right。当前 Edit 页不发这些和弦。`skill.md` 把 `Command+Alt+Left` 当作官方键名的写法举例。因此本仓库把官方的会话切换记为 Left / Right。键位文件用 `Alt` 而不是 `Option`，用 `Up` / `Down` 而不是 `ArrowUp` / `ArrowDown`。改完 `keybindings.json` 之后必须重启 ChatGPT / Codex。
+`configs/codex/keybindings.json` 对这两条命令只记录 `Alt+Up` 和 `Alt+Down`。Command+Option+Left / Right 是上一页的例子。Command+Option+[ 是 `configs/codex/README.md` 旧稿里的例子，不是应用的官方默认。旧文里的 `Command+Alt+Left` 只是在说明键名写法（用 `Alt` 不用 `Option`），不是文件里存着的绑定。文件用 `Up` / `Down`，不用 `ArrowUp` / `ArrowDown`。三套方案都按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 安装这次改键。不要用仓库里的文件替换用户自己的键位文件。改完之后必须重启 ChatGPT / Codex。
 
 `focusMainChat` 在键位文件里仍是 `Alt+L`。它不能可靠地聚焦 Codex 的输入框。语音输入不需要先聚焦。不要再加 Focus 按钮。Command+I 只是 Grok Bot 的 Focus prompt。
 
 ## 示意图
 
-下面这张图用来补全截图里被截断的标签。上面的截图才是 Simon 导出的应用内布局。这张图把 Capture 和 Home 画在双手握持时的外侧上方。截图则把这两个未绑定的键画在底部。
+下面这张图用来补全截图里被截断的标签。上面的截图才是 Simon 导出的应用内布局。在这个布局上，Capture 在左侧方向键的下方，Home 在右侧摇杆的下方。截图把这两个未绑定的键画在画面底部。截图里的手柄画面是 InputConfig 自己的界面（第三方）。
 
 ![带完整动作名称的 Joy-Con 示意图](joy-con-macropad-diagram.svg)
 

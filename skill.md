@@ -16,7 +16,7 @@ description: >
 
 This file is an optional agent skill. It is separate from the human README. People should start at [README.md](README.md) or [README.zh.md](README.zh.md).
 
-The configs, the setup process, and this skill are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Before copying them into another project, keep the attribution in the README: credit Simon (GitHub: simoncos), link to https://github.com/simoncos/mac-control-pad, link to the license, say what changed, and do not imply endorsement.
+The configs, the setup process, and this skill are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribution applies when you share that material, including modified versions. Credit Simon (GitHub: simoncos), link to https://github.com/simoncos/mac-control-pad, link to https://creativecommons.org/licenses/by/4.0/, say what changed, and do not imply endorsement. The controller graphic in the InputConfig screenshot is third-party UI; the README identifies it separately from this license.
 
 Companion configs live under `configs/`.
 
@@ -59,12 +59,12 @@ Joy-Con A always opens Grok Bot, so pressing A while Codex is frontmost switches
 | Grok Bot Focus prompt | Command+I | Still Command+I. Not placed on any of the three setups. |
 | Grok Bot session switch | Option+Up / Option+Down | Unchanged. Touch Portal and Joy-Con L/R send these. |
 | Codex Dictate | Command+Shift+D | Still Command+Shift+D. The Edit page sends it and does not open the app. Joy-Con X sends it after opening ChatGPT.app. |
-| Codex `previousThread` | Command+Option+Left (`Command+Alt+Left` in the keybindings file). An earlier Touch Portal page sent this. The current Edit page sends Option+Up. | `Alt+Up` |
-| Codex `nextThread` | Command+Option+Right (`Command+Alt+Right`) | `Alt+Down` |
+| Codex `previousThread` | Not in `configs/codex/keybindings.json`. That file only stores `Alt+Up` for this command. An earlier Touch Portal page in this project sent Command+Option+Left (previous-page example). Command+Option+[ was a draft example in an older `configs/codex/README.md`, not an official app default. | `Alt+Up`. The Edit page and Joy-Con L send Option+Up. |
+| Codex `nextThread` | Not in `configs/codex/keybindings.json`. The same earlier page sent Command+Option+Right (previous-page example). | `Alt+Down`. The Edit page and Joy-Con R send Option+Down. |
 | Karabiner 17.0.0 | Neither app ships this rule. | Unchanged: only while `com.anysphere.sand` is frontmost, Command+Shift+D → Command+D. That hits the keyboard and the Edit page’s Codex Dictate button, not Joy-Con presses. |
 | Touch Portal pages | Not an application default. | Two free 4×2 pages: Main (desktop) and Edit. |
 
-Do not record Command+Option+[ as an official Codex default. That chord appeared only as an extra phrase in an older `configs/codex/README.md`. It is not in `configs/codex/keybindings.json`. The file uses `Alt`, not `Option`, and `Up` / `Down`, not `ArrowUp`. `focusMainChat` may remain `Alt+L`; it does not reliably focus Codex. Do not add a Focus button.
+`configs/codex/keybindings.json` records `Alt+Up` and `Alt+Down` for those two command ids. Command+Option+Left / Right are a previous-page example. Command+Option+[ is a draft example, not an official app default. Older wording that cites `Command+Alt+Left` was showing token style (`Alt`, not `Option`), not a stored binding. The file uses `Up` / `Down`, not `ArrowUp`. `focusMainChat` may remain `Alt+L`; it does not reliably focus Codex. Do not add a Focus button. All three setups use [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Do not replace the user’s keybindings file with the repo copy.
 
 ## Setup 1 — Free3 + iPhone
 
@@ -74,9 +74,9 @@ Leave HanLinYue Free3 unchanged (Command+Tab, Dictate, Enter) when restoring set
 
 - Karabiner-Elements (documented working version: 17.0.0). Grok Bot keyboard rule only. Not a Joy-Con mapper.
 - Official **free** Touch Portal 4.7.1 desktop (Intel DMG) plus the iPhone App Store client.
-- Official **Touch Portal Services** helper 1.1.0. It does **not** ship inside the 4.7.1 Intel `.app`. Install it from the official updater zip.
+- Official **Touch Portal Services** helper 1.1.0. It does **not** ship inside the 4.7.1 Intel `.app`. Extract the official zip and move `Touch Portal Services BG.app` into `~/Documents/TouchPortal/exec/`, creating that folder if needed.
 - ChatGPT / Codex desktop (`com.openai.codex`) when unified session keys are needed: `~/.codex/keybindings.json`.
-- macOS Mission Control defaults (Control+Up / Left / Right), used as-is.
+- macOS Mission Control defaults (Control+Up / Control+Down for Application Windows / Control+Left / Control+Right), used as-is.
 - The iPhone talks to the Mac over Wi-Fi. The desktop app must be running. Leave the **Touch Portal Services** status window open (minimizing is fine).
 
 Official downloads:
@@ -120,7 +120,7 @@ Install 4.7.1 from the official Intel DMG. This package does not include the key
 
 ### 3. Install the official helper
 
-Unpack the official updater zip and install `Touch Portal Services BG.app` to `~/Documents/TouchPortal/exec/` (the location the desktop looks for). The helper may be signed “Apple Development”, so `spctl` can reject it even though it is the official zip payload. After a good start, the desktop log reports services start result 0.
+Extract the official zip and move `Touch Portal Services BG.app` into `~/Documents/TouchPortal/exec/`, creating that folder if needed (the location the desktop looks for). The helper may be signed “Apple Development”, so `spctl` can reject it even though it is the app from the official zip. After a good start, the desktop log reports services start result 0.
 
 Keep the **Touch Portal Services** status window open while using the keypad.
 
@@ -145,8 +145,8 @@ Hard format rules:
 
 - `KEY_COLUMNS` 4, `KEY_ROWS` 2, `PO=2` (portrait). Stay 4×2. A 2×4 grid overlays “Pro Upgrade Required” on the bottom four buttons in the free editor. The one extra free page is Edit. Do not add a third page, and do not add `Input.tml`. The only gray buttons are the bottom-right page switches.
 - 15×15 `BUTTONS` array. Cells outside the visible 4×2 must be `{}`, never JSON `null` (`null` makes the page fail to load).
-- Use `KEY_PRESS_ACTION` with Java `KeyEvent` integer codes, not unproven `KEY_PRESS_ACTION_V2` RawKeyInfo strings (those produced dead taps). Page switches use `GOTO_PAGE_ACTION` with `KEY_PAGE_NAME` `/Edit.tml` or `/(main).tml`.
-- Known working codes: Control=17, Option=18, Command=157, Shift=16, Up=38, Down=40, Left=37, Right=39, Tab=9, Page Up=33, Page Down=34, D=68, Backspace=8, Escape=27, Enter=13.
+- Use `KEY_PRESS_ACTION` with the integer codes Touch Portal’s official editor exports, not unproven `KEY_PRESS_ACTION_V2` RawKeyInfo strings (those produced dead taps). Page switches use `GOTO_PAGE_ACTION` with `KEY_PAGE_NAME` `/Edit.tml` or `/(main).tml`.
+- Known working codes in this stack: Control=17, Option=18, Command=157, Shift=16, Up=38, Down=40, Left=37, Right=39, Tab=9, Page Up=33, Page Down=34, D=68, Backspace=8, Escape=27, Enter=13. Return is `KEY_KEYCODES` `[13]`, matching the live official-editor export. It is not Java `KeyEvent.VK_ENTER` (`10`).
 - `BiT=false` (opaque tiles). `BiT=true` paints no backgrounds. Official sample pages use `BiT=false`.
 - `BiR=true` for rounded corners (boolean only on the free tier).
 - Label font is Fredoka One at `TS=18`, with `TP=2`, `TC=-1`, `TA=5`. Do not leave size on Auto (`TS=-1` and no `FF`).
@@ -158,7 +158,7 @@ Hard format rules:
 
 Touch Portal does not reliably pick up an external file write until the desktop app is relaunched. After relaunch, the iPhone usually needs a refresh. “Device Not Connected” is normal until it reconnects. Do not chmod page files read-only during a quit — that can produce a “could not be found / Create (main)” dialog.
 
-Restore by copying both `configs/touch-portal/(main).tml` and `configs/touch-portal/Edit.tml` into `~/Documents/TouchPortal/pages/`, deleting a leftover `Input.tml` if one is still there, relaunching the Touch Portal desktop, leaving the Touch Portal Services status window open, and refreshing the iPhone.
+Setups 1 and 3 restore the pages the same way. Follow [`configs/touch-portal/README.md`](configs/touch-portal/README.md#restore-pages): quit the desktop app, back up `~/Documents/TouchPortal/pages/` first, copy both `(main).tml` and `Edit.tml` in, and move `Input.tml` aside only if you recognize it as the obsolete page from this setup. Then relaunch the desktop, leave the Touch Portal Services status window open, and refresh the iPhone.
 
 ### 6. Connect the iPhone
 
@@ -166,9 +166,11 @@ Install the official Touch Portal app from the App Store, join the same Wi-Fi as
 
 ### 7. Unified session keys (Codex + Grok Bot)
 
-1. Grok Bot’s native session switch is Option+Up / Option+Down.
-2. Edit `~/.codex/keybindings.json` (backup first). Command ids are the short names `previousThread` and `nextThread`. Write `Alt+Up` and `Alt+Down`, not `Option+ArrowUp`.
-3. Do not drop existing `"key": null` unbindings. An unused `focusMainChat` binding may remain. Command+I is Grok Bot “Focus prompt” only.
+Setups 1, 2, and 3 all send Option+Up / Option+Down. Follow the one procedure in [`configs/codex/README.md`](configs/codex/README.md#install-this-remap):
+
+1. Grok Bot’s native session switch is already Option+Up / Option+Down. Do not edit Grok Bot.
+2. Back up `~/.codex/keybindings.json`. Change only `previousThread` and `nextThread` by command id to `Alt+Up` and `Alt+Down`. Write `Alt`, not `Option`, and `Up` / `Down`, not `ArrowUp`.
+3. Keep every other entry, including `"key": null` unbindings. Do not replace the user’s file with the repo copy. Command+I is Grok Bot “Focus prompt” only.
 4. Restart ChatGPT / Codex so the keymap is picked up. Do not inject test keys into an open chat or approval.
 
 ### 8. What not to automate
@@ -202,21 +204,22 @@ Frozen preset: `configs/inputconfig/joy-con-macropad.json`.
 - Unbound: ZL, ZR, Capture, Home, stick clicks, right-stick left/right. macOS does not report SL or SR. This preset does not bind motion.
 - Emergency stop: hold Minus and Plus for 3 seconds (works even if those buttons are remapped), or Deactivate from the menu-bar icon.
 
-Restore:
+Restore on a new Mac is a fresh InputConfig 1.11 import. Follow [`configs/inputconfig/README.md`](configs/inputconfig/README.md):
 
-1. Quit InputConfig before replacing the preset file.
-2. Copy the JSON into `~/Library/Containers/com.inputconfig.app/Data/Library/Application Support/InputConfig/presets/`. If the live file is still `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`, replace that file. Do not change the preset `id`.
-3. Reopen InputConfig.
-4. Click Activate. InputConfig always starts with no preset active (`isActive` is false in the export).
+1. Pair Joy-Con (L) and Joy-Con (R) over Bluetooth. With both connected, macOS 13 or later may also show a combined Joy-Con Pair. Confirm the device for this preset is Joy-Con (L/R) (`joycon-pair`), not two separate controllers. Bindings on the pair do not transfer to a single Joy-Con.
+2. Import `configs/inputconfig/joy-con-macropad.json` (drop it on the Dock icon, or choose Import Preset File). Import assigns a new `id` and a new on-disk filename. It does not keep `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`. `groupID` `065AE52F-1D3C-46D4-9AFF-8409C4838971` is a folder on the source Mac; if that folder is not here, import clears it. Do not copy `groups.json`.
+3. On the review sheet, turn off **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text**, or A and X lose their Open App steps.
+4. If Grok Bot or ChatGPT.app is not at `/Applications/Grok Bot.app` or `/Applications/ChatGPT.app`, change those open-app paths. Leave the 400 ms wait and the chords.
+5. Click Activate. InputConfig always starts with no preset active.
 
-Do not commit the rest of the InputConfig container. Do not change the Karabiner rule, the Touch Portal pages, or `keybindings.json` merely to restore this preset.
+L and R still need the Codex remap in [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Do not commit the rest of the InputConfig container. Do not change the Karabiner rule or the Touch Portal pages merely to restore this preset. Do not replace the user’s `keybindings.json` with the repo copy.
 
 ## Restore checklist
 
 1. Karabiner: import or merge `configs/karabiner/grok-bot-dictation.json` (see `configs/karabiner/README.md`).
-2. Touch Portal pages: copy both `(main).tml` and `Edit.tml` into `~/Documents/TouchPortal/pages/`, delete a leftover `Input.tml` if one is still there, relaunch the desktop, leave the Services window open, and refresh the iPhone.
-3. Helper: official zip into `~/Documents/TouchPortal/exec/` if missing; confirm services start result 0; leave the Services window open.
+2. Touch Portal pages (setups 1 and 3): [`configs/touch-portal/README.md`](configs/touch-portal/README.md#restore-pages). Quit the desktop, back up the pages folder, copy both `(main).tml` and `Edit.tml`, and move `Input.tml` aside only if you recognize it as this setup’s obsolete page. Relaunch the desktop, leave the Services window open, and refresh the iPhone.
+3. Helper: extract the official zip and move `Touch Portal Services BG.app` into `~/Documents/TouchPortal/exec/`, creating that folder if needed; confirm services start result 0; leave the Services window open.
 4. Permissions: both apps in Accessibility and Input Monitoring; honor Quit & Reopen when it appears.
-5. Codex: merge `configs/codex/keybindings.json` without deleting existing null unbindings, then restart ChatGPT / Codex.
-6. Joy-Con: quit InputConfig, replace the preset, reopen, Activate (`configs/inputconfig/README.md`).
+5. Codex (setups 1, 2, and 3): [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Back up `~/.codex/keybindings.json`, change only `previousThread` and `nextThread`, keep every other entry including null unbindings, then restart ChatGPT / Codex. Do not replace the user’s file with the repo copy.
+6. Joy-Con: fresh InputConfig 1.11 import (`configs/inputconfig/README.md`). Pair both controllers, confirm Joy-Con (L/R), keep the A and X open-app steps, and retarget those paths if the apps are not in `/Applications`. Then Activate.
 7. Do not restore `config.properties` or logs, and do not commit the helper `.app`.

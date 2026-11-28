@@ -105,18 +105,18 @@ As of 29 November 2026, the Joy-Con was the better of the Joy-Con and Free3 + iP
 | Grok Bot Focus prompt | Command+I | Still Command+I. None of the three setups puts this on a pad button. |
 | Grok Bot previous / next session | Option+Up / Option+Down | Unchanged. The Touch Portal Prev/Next Session buttons and Joy-Con L/R send these chords. |
 | Codex Dictate | Command+Shift+D | Still Command+Shift+D. The Edit page sends that chord and does not open the app. Joy-Con X opens ChatGPT.app and then sends it. |
-| Codex previous session (`previousThread`) | Command+Option+Left. An earlier Touch Portal page sent this. In `keybindings.json` the same chord is written `Command+Alt+Left`. The current Edit page sends Option+Up. | `Alt+Up` |
-| Codex next session (`nextThread`) | Command+Option+Right. In `keybindings.json` that is written `Command+Alt+Right`. | `Alt+Down` |
+| Codex previous session (`previousThread`) | Not in `configs/codex/keybindings.json`. That file only stores `Alt+Up` for this command. An earlier Touch Portal page in this project sent Command+Option+Left. That is a previous-page example. A draft of `configs/codex/README.md` also named Command+Option+[. That was a draft example, not an official app default, and no config file contains it. | `Alt+Up`. The Edit page and Joy-Con L send Option+Up. |
+| Codex next session (`nextThread`) | Not in `configs/codex/keybindings.json`. The same earlier page sent Command+Option+Right (previous-page example). | `Alt+Down`. The Edit page and Joy-Con R send Option+Down. |
 | Karabiner 17.0.0 | Neither app ships this rule. | Unchanged. Only while Grok Bot (`com.anysphere.sand`) is frontmost, Command+Shift+D is rewritten to Command+D. That covers the keyboard and the Edit page’s Codex Dictate button, not Joy-Con presses. |
 | Touch Portal pages | Not an application default. | Two free 4×2 pages, Main (desktop) and Edit. |
 
-`configs/codex/README.md` used to name Command+Option+[ next to Command+Option+Left for `previousThread`. That bracket chord is not in `configs/codex/keybindings.json`. The root README’s older wording, and that earlier Touch Portal page, record Left / Right. The current Edit page does not send those chords. `skill.md` cites `Command+Alt+Left` as the shape of an official token. This repo therefore treats Left / Right as the official pair. The keybindings file uses `Alt`, not `Option`, and `Up` / `Down`, not `ArrowUp` / `ArrowDown`. ChatGPT / Codex must be restarted after that file changes.
+`configs/codex/keybindings.json` records `Alt+Up` and `Alt+Down` for those two command ids. Command+Option+Left / Right are a previous-page example. Command+Option+[ is a draft example from an older copy of `configs/codex/README.md`, not an official app default. Older wording that cites `Command+Alt+Left` was showing token style (`Alt`, not `Option`), not a binding stored in the file. The file uses `Up` / `Down`, not `ArrowUp` / `ArrowDown`. All three setups install that remap with [`../codex/README.md`](../codex/README.md#install-this-remap). Do not replace the user’s keybindings file with the repo copy. ChatGPT / Codex must be restarted after that file changes.
 
 `focusMainChat` remains `Alt+L` in the keybindings file. It does not reliably focus the Codex composer. Voice input does not need that focus. Do not add a Focus button. Command+I is Grok Bot’s Focus prompt only.
 
 ## Diagram
 
-The drawing below is a supplement so the truncated screenshot labels can be read in full. The screenshot above is the in-app layout Simon exported. This drawing puts Capture and Home where they sit on a pair held like a Switch (upper outer corners). The screenshot draws those two unbound buttons along the bottom.
+The drawing below is a supplement so the truncated screenshot labels can be read in full. The screenshot above is the in-app layout Simon exported. On this layout, Capture sits below the left directional buttons, and Home sits below the right stick. The screenshot draws those two unbound buttons along the bottom of its view. The controller graphic in the screenshot is InputConfig’s own UI (third-party).
 
 ![Labeled Joy-Con diagram with complete action names](joy-con-macropad-diagram.svg)
 
