@@ -1,11 +1,17 @@
+**中文：** [README.zh.md](README.zh.md)
+
 # Karabiner-Elements
 
-- 应用版本：Karabiner-Elements 17.0.0
-- 规则范围：仅当 Grok Bot（bundle id `com.anysphere.sand`）在前台时生效
-- 映射：Command+Shift+D → Command+D（Grok Bot 官方「Dictate into the composer」是 Command+D；这条规则是为了统一按键习惯）
+- App version: Karabiner-Elements 17.0.0
+- Scope: only while Grok Bot (bundle id `com.anysphere.sand`) is frontmost
+- Mapping: Command+Shift+D → Command+D. Grok Bot’s official “Dictate into the composer” shortcut is Command+D and cannot be changed in the app. This rule lets a Command+Shift+D keypress on the keyboard follow the same habit as Codex.
 
-## 还原
+This rule is unchanged. It covers a keyboard Command+Shift+D, and the Touch Portal Edit page’s Codex Dictate button, only while Grok Bot is frontmost. It is not a Joy-Con mapper. InputConfig’s synthetic key events may not be seen by Karabiner, so Joy-Con A sends Command+D directly and Joy-Con X sends Command+Shift+D directly. Do not edit this rule to chase that.
 
-1. 打开 Karabiner-Elements → Complex Modifications。
-2. 用 `grok-bot-dictation.json` 作为 complex modifications 资源导入（放到 `~/.config/karabiner/assets/complex_modifications/`，然后在界面里 Enable 该 rule）。
-3. 或者把 `grok-bot-dictation-rule-from-profile.json` 这条 rule **合并**进现有 profile 的 `complex_modifications.rules`，不要整文件覆盖，以免丢掉其它规则。
+The rule file is unchanged.
+
+## Restore
+
+1. Open Karabiner-Elements → Complex Modifications.
+2. Import `grok-bot-dictation.json` as a complex modification (place it in `~/.config/karabiner/assets/complex_modifications/`, then Enable the rule in the UI).
+3. Or merge the rule in `grok-bot-dictation-rule-from-profile.json` into the existing profile’s `complex_modifications.rules`. That file was extracted from the Default profile. Do not replace the whole `karabiner.json`, or other rules will be lost.

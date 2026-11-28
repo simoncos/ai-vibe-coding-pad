@@ -1,0 +1,64 @@
+**English:** [README.md](README.md)
+
+# Joy-Con 宏键盘：还原
+
+映射程序只用 Mac App Store 上的官方 **InputConfig 1.11**（id `6777759147`）。
+
+不要用 BetterJoy、AntiMicroX、JoyKeyMapper 或 Karabiner 来映射 Joy-Con。Karabiner 仍属于方案 1，而且只保留 Grok Bot 的键盘规则。它不是 Joy-Con 的映射程序。
+
+这个目录是 2026-11-28 约 23:57（Asia/Shanghai）冻结的预设。
+
+| | |
+| --- | --- |
+| 预设名称 | Joy-Con Macropad |
+| 导出文件里的预设 id | `876899B1-B8BD-4B66-94ED-8883326EFD52`。全新导入会另给一个 id，不保留这一个。 |
+| 绑定数 | 18 |
+| `buttonFamily` | `nintendo` |
+| 设备 | 合体的 Joy-Con (L/R)。`controllerModel` 为 `joycon-pair`，自定义名称是 `Joy-Con (L/R)`。 |
+| 导出文件里的 `filename` | `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`。这是导出那台 Mac 上的文件名。全新导入不会写成这个名字。 |
+| 导出文件里的 `groupID` | `065AE52F-1D3C-46D4-9AFF-8409C4838971`。这是来源 Mac 上的文件夹 id。这台 Mac 没有同 id 的文件夹时，导入会清掉它，预设显示为未分组。 |
+| 仓库中的文件 | [`joy-con-macropad.json`](joy-con-macropad.json) |
+
+双手拿法与 Switch 相同，不要横过来单手握。键位、注意项和截图见 [`KEYMAP.zh.md`](KEYMAP.zh.md)。
+
+L 和 R 发的是 Option+Up 和 Option+Down。Codex 要按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 里那一套共用步骤改过，才会跟上。不要用仓库里的副本替换 `~/.codex/keybindings.json`。
+
+## 配对两只手柄
+
+这个预设针对合体的一对，不是横握的单只 Joy-Con。
+
+1. 把 Joy-Con 从 Switch 上拆下来。
+2. 按住滑轨上的小 Sync 按钮（在 SL 和 SR 之间），直到灯来回跑。
+3. 打开系统设置 → 蓝牙，在 **Joy-Con (L)** 上点连接。对 **Joy-Con (R)** 再做一次。
+4. 两只都连上之后，macOS 13 或更新版本可能还会出现合体的 **Joy-Con Pair**。这个预设钉的就是那个合体设备：`controllerModel` 为 `joycon-pair`，自定义名称 `Joy-Con (L/R)`。
+5. 做在合体设备上的绑定不会带到单只 Joy-Con。在 InputConfig 里确认这个预设的设备是 **Joy-Con (L/R)**，不是两只分开的手柄。如果只看到分开的 Joy-Con (L) 和 Joy-Con (R)，这个预设并没有挂在它们上面。
+
+## 在 InputConfig 1.11 上全新导入
+
+用导入。不要一上来就把 JSON 拷到 `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`。
+
+1. 从 Mac App Store 安装 InputConfig 1.11（id `6777759147`）。
+2. 导入 [`joy-con-macropad.json`](joy-con-macropad.json)。打开这个预设文件，把它拖到 Dock 图标上，或在任意预设旁边的菜单里选 **Import Preset File**。
+3. 核对页会列出每一个动作和宏。复选框 **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text** 默认是勾上的。要让 A 和 X 仍会打开应用，就把它**取消**。留着勾选时，这两个宏只剩下 Command+D 和 Command+Shift+D。如果文件里带有分享者自己的激活快捷键，导入不会带上它。
+4. 导入会给预设一个新的 `id` 和新的磁盘文件名（`<新的 uuid>.json`）。它不保留 `876899B1-B8BD-4B66-94ED-8883326EFD52`，也不会写成 `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`。全新导入不会盖掉一台机器上碰巧 id 相同的本地预设。
+5. `groupID` `065AE52F-1D3C-46D4-9AFF-8409C4838971` 是来源 Mac 上的文件夹。这台 Mac 没有同 id 的文件夹时，导入把 `groupID` 设为 null，预设显示为未分组。不要为了凑这个 UUID 去建文件夹，也不要拷贝 `groups.json`。
+6. 导入之后预设是未激活的。第一次启动时，应用会列出它要做的事并请你确认。选中 **Joy-Con Macropad**，点击 **Activate**。InputConfig 每次启动都没有激活的预设。
+
+## Grok Bot 或 ChatGPT.app 不在 /Applications 时
+
+导出的宏先打开下面的路径，等 400 ms，再发和弦：
+
+| 按键 | 打开 | 然后 |
+| --- | --- | --- |
+| A | `/Applications/Grok Bot.app` | Command+D |
+| X | `/Applications/ChatGPT.app` | Command+Shift+D |
+
+如果应用装在别的地方，导入之后改掉那个打开应用的路径。可以在预设里改，也可以先退出 InputConfig，再改导入后 JSON 里打开应用那一步的 `text`（`systemActionKind` 为 `opa` 的那一步）。400 ms 的等待和后面的和弦不要动。重新打开 InputConfig，再点 Activate。改文件时如果应用还开着，退出过程可能把改动盖掉。
+
+## 磁盘上已经是这份导出时
+
+只有这台 Mac 上已经有该预设，而且磁盘文件仍是 `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json` 时：先退出 InputConfig，用 [`joy-con-macropad.json`](joy-con-macropad.json) 替换那个文件，不要改 JSON 里面的 `id`，重新打开，再点 Activate。新的 Mac 走上面的导入，不要用这个文件名。
+
+停用：在菜单栏 InputConfig 图标里选 **Deactivate**，或按住 **Minus 和 Plus 3 秒**。即使 Minus 和 Plus 已经绑成了别的键，这个长按仍然有效。
+
+不要把 InputConfig 容器里的其它内容（版本历史、`groups.json`、统计、校准）或只属于某一台机器的备份提交进仓库。

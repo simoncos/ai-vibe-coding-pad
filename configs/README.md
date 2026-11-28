@@ -1,12 +1,20 @@
-# 导出的配置文件
+**中文：** [README.zh.md](README.zh.md)
 
-本目录只存放可还原的配置，不含密钥、IP、日志或应用程序二进制。
+# Exported configs
 
-| 路径 | 是什么 |
+This directory holds configs that can be restored. It does not hold secrets, IP addresses, logs, or application binaries.
+
+| Path | What it is |
 | --- | --- |
-| `karabiner/grok-bot-dictation.json` | Karabiner-Elements **complex modifications** 导入文件。Grok Bot（`com.anysphere.sand`）在前台时，把 Command+Shift+D 映射为 Command+D（官方 Dictate）。 |
-| `karabiner/grok-bot-dictation-rule-from-profile.json` | 从本机 `~/.config/karabiner/karabiner.json` 的 Default profile 里抽出的同一条 rule。这不是完整的 Karabiner 配置，不要用它覆盖整个 `karabiner.json`。 |
-| `touch-portal/(main).tml` | Touch Portal 唯一页面（4×2，竖屏）。标题字段 `T` 里的换行要原样保留。 |
-| `codex/keybindings.json` | ChatGPT / Codex 桌面端 `~/.codex/keybindings.json`。 |
+| [`inputconfig/joy-con-macropad.json`](inputconfig/joy-con-macropad.json) | Frozen InputConfig 1.11 preset, Joy-Con Macropad, 18 bindings, pinned to the fused Joy-Con (L/R) pair. |
+| [`inputconfig/joy-con-macropad-layout.png`](inputconfig/joy-con-macropad-layout.png) | In-app InputConfig screenshot of that preset. Some labels are truncated. The written keymap is [`inputconfig/KEYMAP.md`](inputconfig/KEYMAP.md). |
+| [`inputconfig/joy-con-macropad-diagram.svg`](inputconfig/joy-con-macropad-diagram.svg) | Supplementary diagram with the full labels. The screenshot is the primary picture. |
+| [`karabiner/grok-bot-dictation.json`](karabiner/grok-bot-dictation.json) | Karabiner-Elements complex-modification import. While Grok Bot (`com.anysphere.sand`) is frontmost, Command+Shift+D becomes Command+D (official Dictate). Not a Joy-Con mapper. |
+| [`karabiner/grok-bot-dictation-rule-from-profile.json`](karabiner/grok-bot-dictation-rule-from-profile.json) | The same rule, extracted from the Default profile in `~/.config/karabiner/karabiner.json`. This is not a full Karabiner config. Do not use it to overwrite `karabiner.json`. |
+| [`touch-portal/(main).tml`](touch-portal/(main).tml) | Touch Portal page 1, in-app title Main (the desktop page). 4×2, portrait. Keep the newlines inside `T`. |
+| [`touch-portal/Edit.tml`](touch-portal/Edit.tml) | Touch Portal page 2, in-app title Edit. Gray Main button returns to `(main).tml`. |
+| [`codex/keybindings.json`](codex/keybindings.json) | Example of the two command ids this stack changes. Do not overwrite the user’s `~/.codex/keybindings.json` with this file. See [`codex/README.md`](codex/README.md#install-this-remap). |
 
-不要提交或还原 `~/Documents/TouchPortal/config.properties`（可能含网卡与 IP）、`log.txt`，也不要提交 `Touch Portal Services BG.app` 二进制。Helper 的安装说明见仓库根目录 README 与 `skill.md`。
+Do not commit or restore `~/Documents/TouchPortal/config.properties` (it can contain a network interface and an IP), `log.txt`, or the `Touch Portal Services BG.app` binary. `.gitignore` lists `log.txt` because `*.log` does not match that name. Helper install notes are in the root README and in `skill.md`.
+
+The three setups and the official-defaults table are in the [root README](../README.md). Move `Input.tml` aside only if you recognize it as this setup’s obsolete page.
