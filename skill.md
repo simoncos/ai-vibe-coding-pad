@@ -3,16 +3,17 @@ name: mac-control-pad
 description: >
   Set up or restore a free official Touch Portal iPhone macropad on a Mac,
   plus the Karabiner Grok Bot dictation remap and unified Codex/Grok session
-  keys. Use when the user wants an iPhone control pad, Touch Portal free-tier
-  pages, Karabiner Command+Shift+D dictation, or to rebuild this stack from
-  exported configs.
+  keys. Use when the user wants an iPhone control pad, the Touch Portal
+  free-tier page, Karabiner Command+Shift+D dictation, or to rebuild this
+  stack from exported configs.
 ---
 
 # Mac iPhone control pad (free Touch Portal)
 
 Build a small, reliable iPhone keypad that sends Mac shortcuts into fullscreen
-apps. Stay on official free Touch Portal (4×2 and at most one extra page).
-Do not buy Pro unless the user explicitly asks. Do not change unrelated apps
+apps. Stay on official free Touch Portal. This keypad is a single 4×2 page.
+The free tier allows at most one extra page; do not add one unless the user
+asks. Do not buy Pro unless the user explicitly asks. Do not change unrelated apps
 (for example a separate macro tool that already owns Command+Tab, Dictate, and
 Enter).
 
@@ -36,23 +37,29 @@ Official downloads:
 
 Prefer the official Intel DMG over Homebrew cask `touch-portal` if the cask download stalls. Verify hashes before installing.
 
-## Default keypad (free 4×2 + one page)
+## Default keypad (free 4×2, one page)
 
-Gray is only for page-navigation buttons (Input / Main), so they contrast with function keys.
+Only `(main)`. There is no Input page and no gray Input / Main navigation buttons. The visible 4×2 is full.
 
-**Main**
+Layout: `KEY_COLUMNS=4`, `KEY_ROWS=2`, `MAX=false`, `kGB=true`, `BTN_MARGIN=6`, `kFM=2`, `PO=2` (portrait), `BiT=false`, `BiR=true`.
 
-- Mission Control — Control+Up
-- Space Left / Space Right — Control+Left / Control+Right
-- Tab — Tab with no modifiers (not Command+Tab)
-- Prev Session / Next Session — Option+Up / Option+Down
-- Input — go to the Input page (gray)
-- Leave the unused cell empty. Do not invent a filler key.
+Typography on every label: `TS=18`, `FF=Fredoka One`, `TP=2`, `TC=-1`, `TA=5`. Two-word titles keep a newline inside `T` (the export stores it as a JSON `\n`). Do not flatten those titles. Tab stays one line.
 
-**Input**
+**Row 1**
 
-- Scroll Up / Scroll Down — Page Up / Page Down
-- Main — return to Main (gray)
+- `Mission\nControl` — Control+Up
+- `Space\nLeft` — Control+Left
+- `Space\nRight` — Control+Right
+- `Tab` — Tab with no modifiers (not Command+Tab)
+
+**Row 2**
+
+- `Prev\nSession` — Option+Up
+- `Next\nSession` — Option+Down
+- `Scroll\nUp` — Page Up (purple, keycode 33)
+- `Scroll\nDown` — Page Down (purple, keycode 34)
+
+Scroll Up / Down use the same keycodes as the old Input page, and now live on `(main)`.
 
 Session switching is unified: Grok Bot already uses Option+Up / Option+Down natively. Rebind Codex `previousThread` / `nextThread` to `Alt+Up` / `Alt+Down` so one Touch Portal pair works in both apps. Free Touch Portal cannot reliably send different chords from one button depending on the frontmost app.
 
@@ -87,18 +94,20 @@ Apps are often missing from the list until they request the permission or the us
 
 After adding an app to Input Monitoring, macOS may show a **Quit & Reopen** / Later sheet. The permission does not fully apply until that process is quit and reopened. Do not click through password / Touch ID sheets for the user; leave them visible and say what they need to do. Do not edit TCC.db.
 
-### 5. Write pages in the official format
+### 5. Write the page in the official format
 
-Live pages belong in `~/Documents/TouchPortal/pages/`. The home page filename is `(main).tml`.
+The only live page belongs in `~/Documents/TouchPortal/pages/(main).tml`.
 
 Hard format rules:
 
-- `KEY_COLUMNS` 4, `KEY_ROWS` 2, `PO=2` (portrait). Stay 4×2. A 2×4 grid overlays “Pro Upgrade Required” on the bottom four buttons in the free editor.
-- 15×15 `BUTTONS` array. Empty cells must be `{}`, never JSON `null` (null makes the page fail to load).
+- `KEY_COLUMNS` 4, `KEY_ROWS` 2, `PO=2` (portrait). Stay 4×2. A 2×4 grid overlays “Pro Upgrade Required” on the bottom four buttons in the free editor. Do not add an Input page or gray navigation buttons.
+- 15×15 `BUTTONS` array. Cells outside the visible 4×2 must be `{}`, never JSON `null` (null makes the page fail to load).
 - Use `KEY_PRESS_ACTION` with Java `KeyEvent` integer codes, not unproven `KEY_PRESS_ACTION_V2` RawKeyInfo strings (those produced dead taps).
 - Known working codes: Control=17, Option=18, Command=157, Up=38, Down=40, Left=37, Right=39, Tab=9, Page Up=33, Page Down=34.
 - `BiT=false` (opaque tile colors). `BiT=true` paints no backgrounds; only labels show on the dark page. Official sample pages use `BiT=false`.
-- `BiR=true` for rounded corners (boolean only on the free tier). Centered labels: `TP=2`.
+- `BiR=true` for rounded corners (boolean only on the free tier).
+- Label font is Fredoka One at `TS=18`, with `TP=2`, `TC=-1`, `TA=5`. Do not leave size on the old Auto default (`TS=-1` and no `FF`).
+- Two-word `T` values contain a real newline (`Mission\nControl`, `Space\nLeft`, `Space\nRight`, `Prev\nSession`, `Next\nSession`, `Scroll\nUp`, `Scroll\nDown`). Tab stays `Tab`. Keep that newline when copying or reformatting the file.
 - Layout flags that keep a tight cluster of squarer tiles: `MAX=false`, `kGB=true`, `BTN_MARGIN=6`, `kFM=2`.
   - `MAX=true` on portrait 4×2 stretches tiles into tall skinny bars.
   - `MAX=false` without grouping (`kGB=false`) pins the two rows to the top and bottom with a large mid-screen gap.
@@ -106,7 +115,7 @@ Hard format rules:
 
 Touch Portal does not reliably pick up external file writes until the desktop app is relaunched. After relaunch, the iPhone usually needs a refresh. “Device Not Connected” is normal until it reconnects. When relaunching, leave the Services window running if you can; if the helper exits with the desktop, start it again with the official helper and keep the status window open. Do not chmod page files read-only during a quit — that can produce a “could not be found / Create (main)” dialog.
 
-Restore from this repo by copying `configs/touch-portal/(main).tml` and `Input.tml` into the pages folder, then relaunch and refresh the phone.
+Restore from this repo by copying only `configs/touch-portal/(main).tml` into `~/Documents/TouchPortal/pages/`, then relaunch the desktop and refresh the iPhone. If an old `Input.tml` is still in that folder, delete it so the unused page does not come back.
 
 ### 6. Connect the iPhone
 
@@ -137,7 +146,7 @@ Do not send Mission Control, keypresses, or clicks into a live Grok Bot / ChatGP
 ## Restore checklist
 
 1. Karabiner: import or merge `configs/karabiner/grok-bot-dictation.json` (see `configs/karabiner/README.md`).
-2. Touch Portal pages: copy the two `.tml` files, relaunch the desktop, refresh the iPhone (`configs/touch-portal/README.md`).
+2. Touch Portal page: copy only `(main).tml` into `~/Documents/TouchPortal/pages/`, delete a leftover `Input.tml` if one is still there, relaunch the desktop, and refresh the iPhone (`configs/touch-portal/README.md`).
 3. Helper: official zip into `~/Documents/TouchPortal/exec/` if missing; confirm services start result 0; leave the Services window open.
 4. Permissions: both apps in Accessibility and Input Monitoring; honor Quit & Reopen when it appears.
 5. Codex: merge `configs/codex/keybindings.json` without deleting existing null unbindings, then restart ChatGPT / Codex.

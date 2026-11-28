@@ -1,36 +1,36 @@
 # Touch Portal 页面
 
-- 来源：`~/Documents/TouchPortal/pages/(main).tml` 与 `Input.tml`
-- 免费档：4×2 网格，最多两页（主页 + 一页）。不要改成 2×4：免费编辑器会在下四格叠「Pro Upgrade Required」。未购买 Pro。
-- 布局字段（两页相同）：`MAX=false`，`kGB=true`，`BTN_MARGIN=6`，`kFM=2`，`PO=2`（竖屏），`BiT=false`（不透明底色），`BiR=true`（圆角，免费档只有开关没有半径数值），文字居中 `TP=2`。
-- 按键动作：`KEY_PRESS_ACTION`，Java `KeyEvent` 整型键码。空单元格必须是 `{}`，不能是 JSON `null`。
+- 来源：本机 `~/Documents/TouchPortal/pages/(main).tml`。免费方案只有这一页，仓库里不再保存 `Input.tml`。
+- 免费档：4×2 网格。不要改成 2×4：免费编辑器会在下四格叠「Pro Upgrade Required」。未购买 Pro。本方案不加第二页。
+- 布局：`KEY_COLUMNS=4`，`KEY_ROWS=2`，`MAX=false`，`kGB=true`，`BTN_MARGIN=6`，`kFM=2`，`PO=2`（竖屏），`BiT=false`（不透明底色），`BiR=true`（圆角，免费档只有开关没有半径数值）。
+- 文字：`TS=18`，`FF=Fredoka One`，`TP=2`（居中），`TC=-1`，`TA=5`。不再使用默认 / Auto（`TS=-1`、没有 `FF`）。
+- 按键动作：`KEY_PRESS_ACTION`，Java `KeyEvent` 整型键码。15×15 里看不见的空单元格必须是 `{}`，不能是 JSON `null`。
+- 双词标题的 `T` 里有换行，文件中写成 JSON `\n`。拷贝或编辑时要保留这些换行，不要 pretty-print 成一行，也不要把换行变成空格。`Tab` 没有换行。
 
 ## 页面内容
 
-**Main**
+只有 **(main)**。没有 Input / Main 导航键，看得见的 4×2 也没有空功能格。
 
-| 按钮 | 按键 |
-| --- | --- |
-| Mission Control | Control+Up |
-| Space Left / Space Right | Control+Left / Control+Right |
-| Tab | Tab（无修饰键） |
-| Prev Session / Next Session | Option+Up / Option+Down |
-| Input | 跳到 `/Input.tml`（灰色导航键） |
-| （右下空格） | 空，不要用假功能键填上 |
+| 行 | `T` | 按键 |
+| --- | --- | --- |
+| 1 | `Mission\nControl` | Control+Up |
+| 1 | `Space\nLeft` | Control+Left |
+| 1 | `Space\nRight` | Control+Right |
+| 1 | `Tab` | Tab（无修饰键） |
+| 2 | `Prev\nSession` | Option+Up |
+| 2 | `Next\nSession` | Option+Down |
+| 2 | `Scroll\nUp` | Page Up（紫色，键码 33） |
+| 2 | `Scroll\nDown` | Page Down（紫色，键码 34） |
 
-**Input**
-
-| 按钮 | 按键 |
-| --- | --- |
-| Scroll Up / Scroll Down | Page Up / Page Down |
-| Main | 跳到 `/(main).tml`（灰色导航键） |
+Scroll Up / Down 用的是原先 Input 页的同一组键码，现在放在 `(main)` 上。
 
 ## 还原
 
-1. 把这两个 `.tml` 拷回 `~/Documents/TouchPortal/pages/`（主页文件名必须是 `(main).tml`）。
-2. 退出并重新打开 **Touch Portal** 桌面端，让编辑器加载外部改过的页面（只改文件通常不会自动刷新）。
-3. 不要关掉 **Touch Portal Services** 状态窗口（可以最小化）。
-4. 在 iPhone 上刷新 / 重新连接。桌面重启后出现 Device Not Connected 是正常的，直到手机重新连上。
+1. 只把 `(main).tml` 拷回 `~/Documents/TouchPortal/pages/`（文件名必须是 `(main).tml`）。不要再拷第二页。
+2. 若该目录里还留着旧的 `Input.tml`，删掉它。
+3. 退出并重新打开 **Touch Portal** 桌面端，让编辑器加载外部改过的页面（只改文件通常不会自动刷新）。
+4. 不要关掉 **Touch Portal Services** 状态窗口（可以最小化）。
+5. 在 iPhone 上刷新 / 重新连接。桌面重启后出现 Device Not Connected 是正常的，直到手机重新连上。
 
 ## Helper（不要把 .app 放进仓库）
 
