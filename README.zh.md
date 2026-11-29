@@ -39,7 +39,7 @@ Stream Deck 和 Touch Portal Pro 考虑过，没有购买。它们不是这里�
 - **Enter 和 Dictate** 在 Free3 和 Edit 页上都有。方案 1 里这是重复的，这样就可以。
 - **Delete**：Edit 页每次只发一下（Backspace，键码 8）。Touch Portal 没有设按键重复。Joy-Con 的 B 会重复，并跟随系统的重复延迟和间隔。
 - **Cursor Left 和 Cursor Right** 只在 Joy-Con 上。ZL 发 Left Arrow，ZR 发 Right Arrow，按住都会重复。方案 1 和方案 3 没有这两个键。官方免费 Touch Portal 已经是两页竖屏 4×2，也就是免费档允许的那一页额外页面。要在 iPhone 上加上它们，就得再加一页或把网格加大，这需要付费购买 Touch Portal Pro。付费买 Pro 也是一条可行的路。这次没有走。Pro 不是当前的方案，也没有购买。
-- **输入焦点的问题仍未解决。** 没有既安全又自动的失焦，三套方案都不加 Focus 或 Blur 按钮。聊天输入框没有焦点时，滚动更好用。当前的办法是退出全屏，点标题栏中间（避开红绿灯）。Escape 和 Shift+Esc 不安全，或做的是别的事：Escape 会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批；Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有这个键。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
+- **输入焦点的问题仍未解决，而且有两层。** 没有既安全又自动的失焦，三套方案都不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。这和输入框是两层：窗口没有焦点时，上滑下滑没有反应；窗口已经有焦点时，聊天输入框没有焦点，滚动更好用。当前的办法两层都管用：退出全屏，点标题栏中间（避开红绿灯）。这一下让窗口得到焦点，又不把焦点放进输入框。Escape 和 Shift+Esc 不安全，或做的是别的事：Escape 会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批；Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有这个键。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
 
 | | Free3 + iPhone | Joy-Con + InputConfig | 纯 iPhone（不用 Free3） |
 | --- | --- | --- | --- |
@@ -149,7 +149,7 @@ Joy-Con 的注意项保持原样：
 
 Grok Bot 原生就是用 Option+Up / Option+Down 切换会话。Codex 的 `previousThread` / `nextThread`（界面文案是 Previous / Next sidebar item）按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap) 的共用步骤改成 `Alt+Up` / `Alt+Down`。本项目更早的一版 Touch Portal 页面发过 Command+Option+Left / Right，那是上一页的例子，不在 `keybindings.json` 里。当前 Edit 页发的是 Option+Up / Option+Down。改完键位文件后必须重启 ChatGPT / Codex。免费版 Touch Portal 不能可靠地按前台应用给同一个按钮发两套不同的键，所以先把 Codex 改成和 Grok Bot 一样，Prev / Next Session 只发这一对。
 
-手机上的听写按钮不会把应用调到前台。Grok Bot 在前台时，Karabiner 仍会把 Codex Dictate 的 Command+Shift+D 改成 Command+D。这两页没有 Cursor Left 和 Cursor Right。聊天输入框没有焦点时，滚动更好用。这个输入焦点问题仍未解决：没有既安全又自动的失焦，这两页也不加 Focus 或 Blur 按钮。先退出全屏，点标题栏中间（避开红绿灯）。Escape 和 Shift+Esc 不安全，或做的是别的事。Command+I 只是 Grok Bot 的 Focus prompt，这两页上没有。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
+手机上的听写按钮不会把应用调到前台。Grok Bot 在前台时，Karabiner 仍会把 Codex Dictate 的 Command+Shift+D 改成 Command+D。这两页没有 Cursor Left 和 Cursor Right。输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦，这两页也不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。窗口已经有焦点时，聊天输入框没有焦点，滚动更好用。先退出全屏，点标题栏中间（避开红绿灯）：这一下让窗口得到焦点，又不把焦点放进输入框。Escape 和 Shift+Esc 不安全，或做的是别的事。Command+I 只是 Grok Bot 的 Focus prompt，这两页上没有。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
 
 细节：[`configs/touch-portal/README.zh.md`](configs/touch-portal/README.zh.md)、[`configs/karabiner/README.zh.md`](configs/karabiner/README.zh.md)、[`configs/codex/README.zh.md`](configs/codex/README.zh.md)。
 
@@ -178,7 +178,7 @@ Grok Bot 原生就是用 Option+Up / Option+Down 切换会话。Codex 的 `previ
 - **不要改成 2×4。** 免费编辑器会在下面四个按钮上叠「Pro Upgrade Required」。
 - **改完页面或重启桌面后，手机通常要刷新。** 重新连上之前，底部的 Device Not Connected 是正常的。
 - **辅助功能列表里经常看不到刚装的应用。** 需要应用自己请求权限，或用「+」手动添加。Helper 在打开对话框里可能落在按日期分组的位置。搜索「Touch Portal」。
-- **输入焦点的问题仍未解决。没有既安全又自动的失焦。** Escape 会关掉 Grok Bot 的菜单，也可能在 Codex 里拒绝一条审批。Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。这两条都不安全，或做的是别的事，不能拿来失焦。Control+F5 在这些 Electron 应用里经常没反应。聊天窗口是全屏大小时，按算出来的坐标去点标题栏不安全。需要滚动时，先手动退出全屏，点标题栏中间（避开红绿灯），再用 Scroll Up / Down。聊天输入框没有焦点时，滚动更好用。不要加 Focus 或 Blur 按钮。
+- **输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦。** 还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。窗口已经有焦点时，聊天输入框没有焦点，滚动更好用。Escape 会关掉 Grok Bot 的菜单，也可能在 Codex 里拒绝一条审批。Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。这两条都不安全，或做的是别的事，不能拿来失焦。Control+F5 在这些 Electron 应用里经常没反应。聊天窗口是全屏大小时，按算出来的坐标去点标题栏不安全。需要滚动时，先手动退出全屏，点标题栏中间（避开红绿灯），再用 Scroll Up / Down。这一下让窗口得到焦点，又不把焦点放进输入框。不要加 Focus 或 Blur 按钮。
 - **Command+I 只是 Grok Bot 的 Focus prompt，面板上没有这个键。** Codex 的 `focusMainChat` 不能可靠聚焦输入框。听写不需要先让输入框获得焦点。不要加 Focus 或 Blur 按钮。
 - **免费 Touch Portal 不能可靠地按前台应用给同一个按钮发不同的键。** 所以要先把会话键统一。
 - **Homebrew cask 的下载可能会停住。** 改用官方 Intel DMG。不要把 cask 当作安装来源。
@@ -209,7 +209,7 @@ Grok Bot 原生就是用 Option+Up / Option+Down 切换会话。Codex 的 `previ
 
 面板上没有 Command+Tab。这两页上也没有 Cursor Left 和 Cursor Right。切换应用用 Mission Control（Main 页上的 Control+Up）。Grok Dictate 和 Codex Dictate 只发 Command+D 和 Command+Shift+D，不会像 Joy-Con 的 A 和 X 那样打开或调到前台。Delete 是一次一下。要在这里加上 Cursor Left 和 Cursor Right，就得付费购买 Touch Portal Pro。那是一条可行的路，这次没有走。
 
-输入焦点的问题仍未解决。没有既安全又自动的失焦，这套方案也不加 Focus 或 Blur 按钮。聊天输入框没有焦点时，滚动更好用。当前的办法是退出全屏，点标题栏中间（避开红绿灯）。Escape 和 Shift+Esc 不安全，或做的是别的事。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
+输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦，这套方案也不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。窗口已经有焦点时，聊天输入框没有焦点，滚动更好用。当前的办法两层都管用：退出全屏，点标题栏中间（避开红绿灯）。这一下让窗口得到焦点，又不把焦点放进输入框。Escape 和 Shift+Esc 不安全，或做的是别的事。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
 
 需要运行的是：iPhone 在同一 Wi-Fi、Touch Portal 桌面端，以及 Services helper。页面还原与方案 1 相同：[`configs/touch-portal/README.zh.md`](configs/touch-portal/README.zh.md#restore-pages)。Codex 会话键与另外两套共用同一套改键：[`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不要装 Free3。
 

@@ -88,7 +88,7 @@ ZL 和 ZR 是数字扳机。InputConfig 也会把它们报成轴 4 和轴 5，�
 2. Codex（ChatGPT.app）在前台时按 A，会先切到 Grok Bot，再开始 Grok Bot 听写。这是有意的。Codex 听写用 X。映射保持原样。
 3. 即使 Grok Bot 已经在前台，A 仍会等大约 0.4 秒，因为宏总是先打开应用再等待。X 同样要等。
 4. InputConfig 合成的按键事件，Karabiner 可能看不到。因此只在 Grok Bot（`com.anysphere.sand`）前台时把 Command+Shift+D 改成 Command+D 的那条 Karabiner 规则，不会作用在 Joy-Con 上。所以 A 直接发 Command+D，X 直接发 Command+Shift+D。
-5. 输入焦点的问题仍未解决。没有既安全又自动的失焦，这份预设也不加 Focus 或 Blur 按钮。右摇杆的 Page Up / Page Down 在聊天输入框没有焦点时更好用。当前的办法是退出全屏，点标题栏中间（避开红绿灯）。Escape（Minus）和 Shift+Esc 不安全，或做的是别的事：Escape 会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批；Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。Command+I 只是 Grok Bot 的 Focus prompt，这个手柄上没有。Codex 的 `focusMainChat` 不可靠。A 和 X 的听写不需要先让输入框获得焦点。
+5. 输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦，这份预设也不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down，也就是右摇杆的 Page Up / Page Down）其实是不行的。窗口已经有焦点时，这些键在聊天输入框没有焦点时更好用。当前的办法两层都管用：退出全屏，点标题栏中间（避开红绿灯）。这一下让窗口得到焦点，又不把焦点放进输入框。Escape（Minus）和 Shift+Esc 不安全，或做的是别的事：Escape 会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批；Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。Command+I 只是 Grok Bot 的 Focus prompt，这个手柄上没有。Codex 的 `focusMainChat` 不可靠。A 和 X 的听写不需要先让输入框获得焦点。
 
 ## 和另外两套的差别
 
@@ -121,7 +121,7 @@ Joy-Con 没有 Command+Tab。它只留在方案 1 的 Free3 上。纯 iPhone（�
 
 `configs/codex/keybindings.json` 对这两条命令只记录 `Alt+Up` 和 `Alt+Down`。Command+Option+Left / Right 是上一页的例子。Command+Option+[ 是 `configs/codex/README.md` 旧稿里的例子，不是应用的官方默认。旧文里的 `Command+Alt+Left` 只是在说明键名写法（用 `Alt` 不用 `Option`），不是文件里存着的绑定。文件用 `Up` / `Down`，不用 `ArrowUp` / `ArrowDown`。三套方案都按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 安装这次改键。不要用仓库里的文件替换用户自己的键位文件。改完之后必须重启 ChatGPT / Codex。
 
-`focusMainChat` 在键位文件里仍是 `Alt+L`。它不能可靠地聚焦 Codex 的输入框。听写不需要先让输入框获得焦点。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有这个键。输入焦点的问题仍未解决：没有既安全又自动的失焦。不要加 Focus 或 Blur 按钮。
+`focusMainChat` 在键位文件里仍是 `Alt+L`。它不能可靠地聚焦 Codex 的输入框。那只是输入框这一层。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。听写不需要先让输入框获得焦点。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有这个键。输入焦点的问题仍未解决：没有既安全又自动的失焦。不要加 Focus 或 Blur 按钮。
 
 ## 示意图
 

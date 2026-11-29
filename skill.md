@@ -31,7 +31,7 @@ Setups 1 and 3 share `(main).tml` and `Edit.tml`. Setup 1 also keeps Free3.
 - Enter and Dictate on both Free3 and the Edit page are redundant in setup 1, and that is fine.
 - Edit-page Delete is tap-by-tap (Backspace, key code 8). Joy-Con B repeats.
 - Cursor Left and Cursor Right are Joy-Con only. ZL sends Left Arrow and ZR sends Right Arrow, both with key repeat. Setups 1 and 3 do not have these two keys. The free layout is already two portrait 4×2 pages, the one extra page the free tier allows. Adding them on the iPhone would take a third page or a larger grid, which means paying for Touch Portal Pro. That is a viable path. It was not taken. Do not add a third page, and do not buy Pro as a required step.
-- Input focus is still unsolved. There is no safe automatic blur, and none of the setups adds a Focus or Blur button. Scroll works better when the chat composer is not focused. The workaround is to leave full screen and click the middle of the title bar, away from the traffic lights. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on the pads. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
+- Input focus is still unsolved, and it has two layers. There is no safe automatic blur, and none of the setups adds a Focus or Blur button. There is another limitation tied to this input focus: it is really the focus of the whole window UI, not only the chat composer. If the window is not focused, scroll up / scroll down does not work. Once that window is focused, scroll still works better when the chat composer is not focused. The workaround for both layers is to leave full screen and click the middle of the title bar, away from the traffic lights: that focuses the window and does not focus the composer. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on the pads. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
 
 | | Free3 + iPhone | Joy-Con + InputConfig | Pure iPhone (no Free3) |
 | --- | --- | --- | --- |
@@ -178,7 +178,7 @@ Setups 1, 2, and 3 all send Option+Up / Option+Down. Follow the one procedure in
 
 ### 8. What not to automate
 
-Input focus is still unsolved. There is no safe automatic blur to ship as a keypad button. Do not add a Focus or Blur button.
+Input focus is still unsolved, and it has two layers. There is no safe automatic blur to ship as a keypad button. Do not add a Focus or Blur button. There is another limitation tied to this input focus: it is really the focus of the whole window UI, not only the chat composer. If the window is not focused, scroll up / scroll down does not work. Once that window is focused, scroll still works better when the chat composer is not focused.
 
 - Escape closes Grok Bot menus and can decline a Codex approval.
 - Shift+Esc is ChatGPT “Focus Input” and Codex “Clear all unread indicators”. Escape and Shift+Esc are unsafe or do the wrong thing.
@@ -187,7 +187,7 @@ Input focus is still unsolved. There is no safe automatic blur to ship as a keyp
 - Command+I is only Grok Bot’s Focus prompt, and it is not on the pads.
 - Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
 
-To scroll a transcript, the user can leave full screen, click the middle of the title bar (away from the traffic lights), then use Scroll Up / Down. Scroll still works better when the chat composer is not focused.
+To scroll a transcript, the window has to be focused or scroll up / scroll down does not work. Leave full screen, click the middle of the title bar (away from the traffic lights), then use Scroll Up / Down. That click focuses the window and does not focus the composer. Once the window is focused, scroll still works better when the chat composer is not focused.
 
 Do not send Mission Control, keypresses, or clicks into a live Grok Bot / ChatGPT / Codex conversation or an open approval just to test. Prefer a throwaway target.
 
@@ -208,7 +208,7 @@ Frozen preset: `configs/inputconfig/joy-con-macropad.json`.
 - ZL is Cursor Left: Left Arrow, HID keyCode 80, `keyRepeat` on, button index 6, section `Triggers`. ZR is Cursor Right: Right Arrow, HID keyCode 79, `keyRepeat` on, button index 7, section `Triggers`. These are digital triggers. Axes 4 and 5 are 0-or-1 copies of the same triggers and are not bound.
 - Stick-axis deadzone is 0.45 on all six stick-axis bindings. `sensitivityMultiplier` stays 1. At 0.3 a light touch could switch Spaces or scroll. D-pad bindings are hats, not axes, and they are unchanged.
 - Unbound: Capture, Home, stick clicks, right-stick left/right. macOS does not report SL or SR. This preset does not bind motion.
-- Input focus is still unsolved on this pad too. Do not add a Focus or Blur button. Page Up / Page Down work better when the chat composer is not focused. Workaround: leave full screen and click the middle of the title bar, away from the traffic lights. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on the pad. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
+- Input focus is still unsolved on this pad too, and it has two layers. Do not add a Focus or Blur button. There is another limitation tied to this input focus: it is really the focus of the whole window UI, not only the chat composer. If the window is not focused, scroll up / scroll down does not work. Once that window is focused, Page Up / Page Down still work better when the chat composer is not focused. Workaround for both layers: leave full screen and click the middle of the title bar, away from the traffic lights. That focuses the window and does not focus the composer. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on the pad. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
 - Emergency stop: hold Minus and Plus for 3 seconds (works even if those buttons are remapped), or Deactivate from the menu-bar icon.
 
 Restore on a new Mac is a fresh InputConfig 1.11 import. Follow [`configs/inputconfig/README.md`](configs/inputconfig/README.md):

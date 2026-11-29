@@ -33,7 +33,7 @@
 | 2 | `Tab` | Tab（9），无修饰键 |
 | 2 | `Edit` | `GOTO_PAGE_ACTION`，`KEY_PAGE_NAME` 为 `/Edit.tml`。灰色 |
 
-聊天输入框没有焦点时，滚动更好用。这个输入焦点问题仍未解决。没有既安全又自动的失焦，这两页也不加 Focus 或 Blur 按钮。当前的办法是退出全屏，点标题栏中间（避开红绿灯）。Edit 页上的 Escape，以及 Shift+Esc，不安全，或做的是别的事：Escape 会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批；Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。Command+I 只是 Grok Bot 的 Focus prompt，这两页上没有。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
+输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦，这两页也不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。窗口已经有焦点时，聊天输入框没有焦点，滚动更好用。当前的办法两层都管用：退出全屏，点标题栏中间（避开红绿灯）。这一下让窗口得到焦点，又不把焦点放进输入框。Edit 页上的 Escape，以及 Shift+Esc，不安全，或做的是别的事：Escape 会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批；Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。Command+I 只是 Grok Bot 的 Focus prompt，这两页上没有。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
 
 ## Edit — `Edit.tml`
 

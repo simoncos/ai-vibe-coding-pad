@@ -27,6 +27,8 @@ L and R send Option+Up and Option+Down. ZL (button index 6, section Triggers) se
 
 Codex matches the L and R chords only after the shared remap in [`../codex/README.md`](../codex/README.md#install-this-remap). Do not replace `~/.codex/keybindings.json` with the repo copy.
 
+Input focus is still unsolved, and it has two layers. There is no safe automatic blur, and this preset does not add a Focus or Blur button. There is another limitation tied to this input focus: it is really the focus of the whole window UI, not only the chat composer. If the window is not focused, scroll up / scroll down does not work. Once that window is focused, Page Up / Page Down still work better when the chat composer is not focused. Leave full screen and click the middle of the title bar, away from the traffic lights: that focuses the window and does not focus the composer. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on this pad. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first. The full caveat is in [`KEYMAP.md`](KEYMAP.md).
+
 ## Pair both controllers
 
 This preset is for the fused pair, not for one Joy-Con held sideways.
