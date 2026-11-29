@@ -1,12 +1,12 @@
-**中文：** [KEYMAP.zh.md](KEYMAP.zh.md)
+**中文版：** [KEYMAP.zh.md](KEYMAP.zh.md)
 
 # Joy-Con Macropad keymap
 
 Frozen preset. It matches the live Joy-Con mapping on the author’s Mac as of 29 November 2026 (Asia/Shanghai). Hold the fused Joy-Con (L/R) pair like a Switch, not sideways.
 
-The written table below is the authority. The InputConfig screenshot is the current in-app layout of this preset. ZL is Cursor Left and ZR is Cursor Right. InputConfig’s layout view clips some labels at this window size: ZR’s “repeats while held”, the Codex Command+Shift+D chord, and Space Right’s Control+Right. A supplementary diagram with those full wordings is at the bottom of this page.
+The written table below is the authority. The InputConfig screenshot is the current in-app layout of this preset. ZL is Cursor Left and ZR is Cursor Right. InputConfig’s layout view clips some labels at this window size: ZR’s “repeats while held”, the Codex Command+Shift+D shortcut, and Space Right’s Control+Right. A supplementary diagram with those full wordings is at the bottom of this page.
 
-Restore steps: [README.md](README.md). How this sits next to Free3 + iPhone: the comparison table in the [root README](../../README.md).
+Restore steps: [README.md](README.md). How this sits next to Free3 + iPhone: the comparison table in the [root README](../../README.md#three-setups).
 
 ## In-app layout
 
@@ -25,7 +25,7 @@ What the screenshot shows, including labels the UI truncates:
 | − — Escape | Minus sends Escape |
 | + — Enter (Return) | Plus sends Return |
 | Left stick — Mission Control (Control+Up) +3 | Up is Control+Up. The “+3” is the other three directions: Down is Control+Down (Application Windows), Left is Control+Left (Space Left), Right is Control+Right (Space Right) |
-| D-pad up / down / left, and “Right: Space Right (Co…” | Same four chords as the left stick. The cut-off line is Space Right (Control+Right) |
+| D-pad up / down / left, and “Right: Space Right (Co…” | Same four shortcuts as the left stick. The cut-off line is Space Right (Control+Right) |
 | Y — Tab | Y sends Tab |
 | B — Delete (Backspace), repeats while held | B sends Delete (Backspace). `keyRepeat` is on, so a hold follows the system key-repeat delay and interval |
 | X — “Open Codex (ChatGPT), wait, then Command+S…” | X opens `/Applications/ChatGPT.app`, waits 400 ms, then sends Command+Shift+D |
@@ -64,11 +64,11 @@ Stick clicks (L3 / R3) are unbound. They are not given an action label in the sc
 
 A used to be a tap/hold. The frozen preset replaces that with the open-app macro above. Leave it that way.
 
-There is no Command+Tab on this layout. In setup 1, Command+Tab stays on HanLinYue Free3.
+There is no Command+Tab on this layout. In Setup 1, Command+Tab stays on HanLinYue Free3.
 
 ### What A and X actually do
 
-Both are macros (`macroSteps`), not a single key chord.
+Both are macros (`macroSteps`), not a single shortcut.
 
 - **A.** Open `/Applications/Grok Bot.app` (`systemActionKind` `opa`), then after 400 ms tap D with Left Command. Each step is held 50 ms.
 - **X.** Open `/Applications/ChatGPT.app`, then after 400 ms tap D with Left Command and Left Shift. Each step is held 50 ms.
@@ -89,40 +89,39 @@ These are recorded on purpose. Do not “fix” them by editing this frozen pres
 2. Pressing A while Codex (ChatGPT.app) is frontmost switches to Grok Bot, then starts Grok Bot dictate. That is intentional. Use X for Codex dictate. Leave the mapping as it is.
 3. A waits about 0.4 seconds even when Grok Bot is already frontmost, because the macro always opens the app and then waits. X has the same wait.
 4. InputConfig’s synthetic key events may not be seen by Karabiner. The Grok Bot-only Karabiner rule (Command+Shift+D → Command+D while `com.anysphere.sand` is frontmost) therefore does not apply to Joy-Con presses. That is why A sends Command+D directly and X sends Command+Shift+D directly.
-5. Input focus is still unsolved, and it has two layers. There is no safe automatic blur, and this preset does not add a Focus or Blur button. There is another limitation tied to this input focus: it is really the focus of the whole window UI, not only the chat composer. If the window is not focused, scroll up / scroll down (right-stick Page Up / Page Down) does not work. Once that window is focused, those keys still work better when the chat composer is not focused. The workaround for both layers is to leave full screen and click the middle of the title bar, away from the traffic lights: that focuses the window and does not focus the composer. Escape (Minus) and Shift+Esc are unsafe or do the wrong thing: Escape closes Grok Bot menus and can decline a Codex approval, and Shift+Esc is ChatGPT “Focus Input” and Codex “Clear all unread indicators”. Command+I is only Grok Bot’s Focus prompt and is not on this pad. Codex `focusMainChat` is unreliable. Dictate on A and X does not need the composer focused first.
+5. Right-stick Page Up and Page Down need the window focused. Minus sends Escape and must not be used as a blur. Dictate on A and X does not need the composer focused. Window focus and composer focus are two layers. The shared explanation and the workaround are in [Known limitations](../../README.md#known-limitations).
 
 ## Compared with the other two setups
 
-Three setups are documented. This page is setup 2. The full table is in the [root README](../../README.md).
+Three setups are documented. This page is Setup 2. The full table is in the [root README](../../README.md#three-setups). How to choose is in [Pick a setup](../../README.md#pick-a-setup).
 
 The Touch Portal Main page and this preset both have Mission Control, Application Windows, Space Left, Space Right, and Scroll Up / Down. The Edit page and this preset both have Tab’s neighbor keys for sessions, plus Delete, Escape, Enter, and Dictate. Tab itself is on Main (the phone) and on Y (the Joy-Con).
 
-What the Joy-Con does that the phone does not: Delete repeats while held; A and X open Grok Bot or Codex, wait 400 ms, then send the dictate chord; ZL and ZR send Cursor Left and Cursor Right (Left Arrow and Right Arrow), and those repeat while held. The phone’s Grok Dictate and Codex Dictate send only the chord. Setups 1 and 3 do not have Cursor Left or Cursor Right.
+What the Joy-Con does that the phone does not: Delete repeats while held; A and X open Grok Bot or Codex, wait 400 ms, then send the dictate shortcut; ZL and ZR send Cursor Left and Cursor Right (Left Arrow and Right Arrow), and those repeat while held. The phone’s Grok Dictate and Codex Dictate send only the shortcut. Setups 1 and 3 do not have Cursor Left or Cursor Right.
 
-The official free Touch Portal layout is already two portrait 4×2 pages, which is the one extra page the free tier allows. Adding these two keys on the iPhone would take a third page or a larger grid, and that requires paying for Touch Portal Pro. Paying for Pro is a viable path. It was not taken. Pro is not a current setup, and it was not purchased. Stream Deck was considered and was not purchased either.
+This repository uses only the official free Touch Portal tier. The iPhone pages do not have cursor left or cursor right. Adding another page or a larger grid would need Touch Portal Pro, which is not a setup here and was not purchased. There is no Stream Deck setup.
 
-What the Joy-Con does not have: Command+Tab. That stays on Free3 in setup 1. The pure-iPhone setup (setup 3) also has no Command+Tab; it uses Mission Control.
+What the Joy-Con does not have: Command+Tab. That stays on Free3 in Setup 1. The iPhone-only setup (Setup 3) also has no Command+Tab; it uses Mission Control.
 
-As of 29 November 2026, the Joy-Con was the better of the Joy-Con and Free3 + iPhone setups. The pure-iPhone pages are documented too. All three stay in this repo.
+Setup 2 is the more complete option. ZL and ZR send cursor left and right with key repeat. A and X can bring the target app forward. It does not need the iPhone and the Mac on the same Wi-Fi.
 
 ## Official defaults and current remaps
 
-“Official” means the app’s own shortcut. “Current” means what this repo’s stack does after the changes below. The Touch Portal page and the Karabiner rule are unchanged. `configs/codex/keybindings.json` is unchanged by the Joy-Con work.
+The columns are the app’s default shortcut and what this repository sends. The Touch Portal pages and the Karabiner rule are unchanged by this Joy-Con preset. `configs/codex/keybindings.json` is unchanged by the Joy-Con work. The same table is in the [root README](../../README.md#official-defaults).
 
-| | Official default | Current in this stack |
+| | App default shortcut | What this repository sends |
 | --- | --- | --- |
-| Grok Bot Dictate | Command+D. It cannot be changed in the app. | Still Command+D. Joy-Con A opens Grok Bot and sends Command+D. |
-| Grok Bot Focus prompt | Command+I | Still Command+I. None of the three setups puts this on a pad button. |
-| Grok Bot previous / next session | Option+Up / Option+Down | Unchanged. The Touch Portal Prev/Next Session buttons and Joy-Con L/R send these chords. |
-| Codex Dictate | Command+Shift+D | Still Command+Shift+D. The Edit page sends that chord and does not open the app. Joy-Con X opens ChatGPT.app and then sends it. |
-| Codex previous session (`previousThread`) | Not in `configs/codex/keybindings.json`. That file only stores `Alt+Up` for this command. An earlier Touch Portal page in this project sent Command+Option+Left. That is a previous-page example. A draft of `configs/codex/README.md` also named Command+Option+[. That was a draft example, not an official app default, and no config file contains it. | `Alt+Up`. The Edit page and Joy-Con L send Option+Up. |
-| Codex next session (`nextThread`) | Not in `configs/codex/keybindings.json`. The same earlier page sent Command+Option+Right (previous-page example). | `Alt+Down`. The Edit page and Joy-Con R send Option+Down. |
-| Karabiner 17.0.0 | Neither app ships this rule. | Unchanged. Only while Grok Bot (`com.anysphere.sand`) is frontmost, Command+Shift+D is rewritten to Command+D. That covers the keyboard and the Edit page’s Codex Dictate button, not Joy-Con presses. |
-| Touch Portal pages | Not an application default. | Two free 4×2 pages, Main (desktop) and Edit. |
+| Grok Bot Dictate | Command+D. It cannot be changed in the app. | Command+D. Joy-Con A opens Grok Bot, waits 400 ms, then sends it. The iPhone button sends Command+D only. |
+| Grok Bot Focus prompt | Command+I | Not sent. See [Known limitations](../../README.md#known-limitations). |
+| Grok Bot previous / next session | Option+Up / Option+Down | The same shortcuts. Touch Portal Prev/Next Session and Joy-Con L/R send them. |
+| Codex Dictate | Command+Shift+D | Command+Shift+D. Joy-Con X opens ChatGPT.app, waits 400 ms, then sends it. The iPhone button sends the shortcut only. While Grok Bot (`com.anysphere.sand`) is frontmost, Karabiner rewrites a keyboard or Touch Portal Command+Shift+D to Command+D. It does not rewrite Joy-Con presses. |
+| Codex previous session (`previousThread`) | Not verified in this repository. | Option+Up, after [`../codex/README.md`](../codex/README.md#install-this-remap) sets that command to `Alt+Up`. The Edit page and Joy-Con L send Option+Up. |
+| Codex next session (`nextThread`) | Not verified in this repository. | Option+Down, after the same steps set that command to `Alt+Down`. The Edit page and Joy-Con R send Option+Down. |
+| Karabiner 17.0.0 | Neither app ships this rule. | Only while Grok Bot (`com.anysphere.sand`) is frontmost, Command+Shift+D is rewritten to Command+D. That covers the keyboard and the Edit page’s Codex Dictate button. It does not cover Joy-Con presses. |
 
-`configs/codex/keybindings.json` records `Alt+Up` and `Alt+Down` for those two command ids. Command+Option+Left / Right are a previous-page example. Command+Option+[ is a draft example from an older copy of `configs/codex/README.md`, not an official app default. Older wording that cites `Command+Alt+Left` was showing token style (`Alt`, not `Option`), not a binding stored in the file. The file uses `Up` / `Down`, not `ArrowUp` / `ArrowDown`. All three setups install that remap with [`../codex/README.md`](../codex/README.md#install-this-remap). Do not replace the user’s keybindings file with the repo copy. ChatGPT / Codex must be restarted after that file changes.
+On disk, the Codex file uses `Alt`, not `Option`, and `Up` / `Down`, not `ArrowUp` / `ArrowDown`. All three setups share [`../codex/README.md`](../codex/README.md#install-this-remap). Do not replace the user’s `~/.codex/keybindings.json` with the copy in this repository. If that file already has `focusMainChat` set to `Alt+L`, the entry does not reliably focus the Codex composer. See [Known limitations](../../README.md#known-limitations).
 
-`focusMainChat` remains `Alt+L` in the keybindings file. It does not reliably focus the Codex composer. That is the composer layer only. There is another limitation tied to this input focus: it is really the focus of the whole window UI, not only the chat composer. If the window is not focused, scroll up / scroll down does not work. Dictate does not need the composer focused first. Command+I is only Grok Bot’s Focus prompt and is not on the pads. Input focus is still unsolved: there is no safe automatic blur. Do not add a Focus or Blur button.
+The free Touch Portal pages cannot reliably send two different shortcuts from one button based on which app is in front. Codex is changed to match Grok Bot, and Prev Session / Next Session send one pair. Restart ChatGPT / Codex after editing the keybindings file.
 
 ## Diagram
 
