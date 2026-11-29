@@ -1,12 +1,12 @@
-**English:** [KEYMAP.md](KEYMAP.md)
+**英文版：** [KEYMAP.md](KEYMAP.md)
 
 # Joy-Con 宏键盘键位
 
 冻结预设。它与作者 Mac 上截至 2026-11-29（Asia/Shanghai）的实时 Joy-Con 映射一致。合体的 Joy-Con (L/R) 按 Switch 的方式双手握，不要横过来。
 
-下面的表是准的。InputConfig 截图是这份预设当前的应用内布局。ZL 是 Cursor Left，ZR 是 Cursor Right。在这个窗口大小下，InputConfig 的布局视图会截断一些标签：ZR 的 “repeats while held”、Codex 的 Command+Shift+D，以及 Space Right 的 Control+Right。文末的示意图把这些被截断的措辞补全。
+下面的表是准的。InputConfig 截图是这份预设当前的应用内布局。ZL 是 Cursor Left，ZR 是 Cursor Right。在这个窗口大小下，InputConfig 的布局视图会截断一些标签：ZR 的 “repeats while held”、Codex 的 Command+Shift+D 快捷键，以及 Space Right 的 Control+Right。文末的示意图把这些被截断的措辞补全。
 
-还原步骤见 [README.zh.md](README.zh.md)。它和 Free3 + iPhone 的差别见[根目录 README](../../README.zh.md) 里的对照表。
+还原步骤见 [README.zh.md](README.zh.md)。它和 Free3 + iPhone 的差别见[根目录 README](../../README.zh.md#three-setups) 里的对照表。
 
 ## 应用内布局
 
@@ -25,7 +25,7 @@
 | − — Escape | Minus 发送 Escape |
 | + — Enter (Return) | Plus 发送 Return |
 | 左摇杆 — Mission Control (Control+Up) +3 | 上是 Control+Up。「+3」是另外三个方向：下是 Control+Down（Application Windows），左是 Control+Left（Space Left），右是 Control+Right（Space Right） |
-| 方向键的上 / 下 / 左，以及被截成 “Right: Space Right (Co…” 的那一行 | 与左摇杆同一组四个和弦。截断的那一行是 Space Right（Control+Right） |
+| 方向键的上 / 下 / 左，以及被截成 “Right: Space Right (Co…” 的那一行 | 与左摇杆同一组四个快捷键。截断的那一行是 Space Right（Control+Right） |
 | Y — Tab | Y 发送 Tab |
 | B — Delete (Backspace), repeats while held | B 发送 Delete（Backspace）。`keyRepeat` 已打开，按住时跟随系统的按键重复延迟和间隔 |
 | X — “Open Codex (ChatGPT), wait, then Command+S…” | X 打开 `/Applications/ChatGPT.app`，等待 400 ms，再发送 Command+Shift+D |
@@ -68,7 +68,7 @@ A 以前是点按 / 长按。冻结后的预设改成了上面的「打开应用
 
 ### A 和 X 实际做的事
 
-两条都是宏（`macroSteps`），不是一个按键和弦。
+两条都是宏（`macroSteps`），不是一条快捷键。
 
 - **A。** 打开 `/Applications/Grok Bot.app`（`systemActionKind` 为 `opa`），400 ms 后再点一次带 Left Command 的 D。每一步按住 50 ms。
 - **X。** 打开 `/Applications/ChatGPT.app`，400 ms 后再点一次带 Left Command 和 Left Shift 的 D。每一步按住 50 ms。
@@ -89,40 +89,39 @@ ZL 和 ZR 是数字扳机。InputConfig 也会把它们报成轴 4 和轴 5，�
 2. Codex（ChatGPT.app）在前台时按 A，会先切到 Grok Bot，再开始 Grok Bot 听写。这是有意的。Codex 听写用 X。映射保持原样。
 3. 即使 Grok Bot 已经在前台，A 仍会等大约 0.4 秒，因为宏总是先打开应用再等待。X 同样要等。
 4. InputConfig 合成的按键事件，Karabiner 可能看不到。因此只在 Grok Bot（`com.anysphere.sand`）前台时把 Command+Shift+D 改成 Command+D 的那条 Karabiner 规则，不会作用在 Joy-Con 上。所以 A 直接发 Command+D，X 直接发 Command+Shift+D。
-5. 输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦，这份预设也不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down，也就是右摇杆的 Page Up / Page Down）其实是不行的。窗口已经有焦点时，这些键在聊天输入框没有焦点时更好用。当前的办法两层都管用：退出全屏，点标题栏中间（避开红绿灯）。这一下让窗口得到焦点，又不把焦点放进输入框。Escape（Minus）和 Shift+Esc 不安全，或做的是别的事：Escape 会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批；Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。Command+I 只是 Grok Bot 的 Focus prompt，这个手柄上没有。Codex 的 `focusMainChat` 不可靠。A 和 X 的听写不需要先让输入框获得焦点。
+5. 右摇杆的 Page Up 和 Page Down 需要窗口已获得焦点。Minus 发送的是 Escape，不要拿来失焦。A 和 X 的听写不需要先让输入框获得焦点。窗口焦点和输入框焦点是两层。共用的说明和办法在[已知限制](../../README.zh.md#known-limitations)。
 
 ## 和另外两套的差别
 
-文档里是三套方案。本页是方案 2。完整对照表在[根目录 README](../../README.zh.md)。
+文档里是三套方案。本页是方案 2。完整对照表在[根目录 README](../../README.zh.md#three-setups)。怎么选，见[先选一套](../../README.zh.md#pick-a-setup)。
 
 Touch Portal 的 Main 页和这份预设都有 Mission Control、Application Windows、Space Left、Space Right，以及 Scroll Up / Down。Edit 页和这份预设都有会话切换、Delete、Escape、Enter 和 Dictate。Tab 在手机的 Main 页上，在 Joy-Con 上是 Y。
 
-Joy-Con 有、手机没有的：Delete 按住会重复；A 和 X 会打开 Grok Bot 或 Codex，等 400 ms，再发听写和弦；ZL 和 ZR 发 Cursor Left 和 Cursor Right（Left Arrow 和 Right Arrow），按住也会重复。手机上的 Grok Dictate 和 Codex Dictate 只发和弦。方案 1 和方案 3 没有 Cursor Left，也没有 Cursor Right。
+Joy-Con 有、手机没有的：Delete 按住会重复；A 和 X 会打开 Grok Bot 或 Codex，等 400 ms，再发听写快捷键；ZL 和 ZR 发 Cursor Left 和 Cursor Right（Left Arrow 和 Right Arrow），按住也会重复。手机上的 Grok Dictate 和 Codex Dictate 只发快捷键。方案 1 和方案 3 没有 Cursor Left，也没有 Cursor Right。
 
-官方免费 Touch Portal 已经是两页竖屏 4×2，也就是免费档允许的那一页额外页面。要在 iPhone 上加上这两个键，就得再加一页或把网格加大，这需要付费购买 Touch Portal Pro。付费买 Pro 也是一条可行的路。这次没有走。Pro 不是当前的方案，也没有购买。Stream Deck 同样考虑过，没有购买。
+本仓库只用官方免费档的 Touch Portal。iPhone 上的页面没有光标左和光标右。再加一页或把网格加大，需要 Touch Portal Pro。Pro 不是这里的方案，也没有购买。没有 Stream Deck 方案。
 
-Joy-Con 没有 Command+Tab。它只留在方案 1 的 Free3 上。纯 iPhone（方案 3）也没有 Command+Tab，改用 Mission Control。
+Joy-Con 没有 Command+Tab。它只留在方案 1 的 Free3 上。只有 iPhone 的方案（方案 3）也没有 Command+Tab，用 Mission Control。
 
-截至 2026-11-29，Joy-Con 是 Joy-Con 和 Free3 + iPhone 这两套里当时更好的一套。纯 iPhone 的两页也写在文档里。三套都保留。
+方案 2 是更完整的一套。ZL 和 ZR 发送光标左、光标右，按住会重复。A 和 X 可以把目标应用调到前台。它不需要 iPhone 和 Mac 在同一个 Wi-Fi。
 
 ## 官方默认与当前改键
 
-「官方」指应用自己的快捷键。「当前」指本仓库这套配置改完之后的结果。Touch Portal 页面和 Karabiner 规则都没有因 Joy-Con 而改动。`configs/codex/keybindings.json` 也没有因这项工作而改动。
+两列分别是应用的默认快捷键，和本仓库发送的。Touch Portal 页面和 Karabiner 规则都没有因这份 Joy-Con 预设而改动。`configs/codex/keybindings.json` 也没有因这项工作而改动。同一张表在[根目录 README](../../README.zh.md#official-defaults)。
 
-| | 官方默认 | 本仓库里的当前值 |
+| | 应用的默认快捷键 | 本仓库发送的 |
 | --- | --- | --- |
-| Grok Bot Dictate | Command+D。应用内不能改。 | 仍是 Command+D。Joy-Con 的 A 会打开 Grok Bot 并发送 Command+D。 |
-| Grok Bot Focus prompt | Command+I | 仍是 Command+I。三套方案都没有把这个键放到面板上。 |
-| Grok Bot 上一个 / 下一个会话 | Option+Up / Option+Down | 未改。Touch Portal 的 Prev/Next Session 和 Joy-Con 的 L/R 发的就是这组键。 |
-| Codex Dictate | Command+Shift+D | 仍是 Command+Shift+D。Edit 页只发这个和弦，不打开应用。Joy-Con 的 X 会先打开 ChatGPT.app 再发送。 |
-| Codex 上一个会话（`previousThread`） | 不在 `configs/codex/keybindings.json` 里。该文件对这条命令只存了 `Alt+Up`。本项目更早的一版 Touch Portal 页面发过 Command+Option+Left，那是上一页的例子。`configs/codex/README.md` 的旧稿还写过 Command+Option+[，那是草稿里的例子，不是应用的官方默认，任何配置文件里都没有它。 | `Alt+Up`。Edit 页和 Joy-Con 的 L 发 Option+Up。 |
-| Codex 下一个会话（`nextThread`） | 不在 `configs/codex/keybindings.json` 里。同一版更早的页面发过 Command+Option+Right（上一页的例子）。 | `Alt+Down`。Edit 页和 Joy-Con 的 R 发 Option+Down。 |
-| Karabiner 17.0.0 | 两个应用都不自带这条规则。 | 未改。仅当 Grok Bot（`com.anysphere.sand`）在前台时，把 Command+Shift+D 改写成 Command+D。这覆盖键盘和 Edit 页的 Codex Dictate，不覆盖 Joy-Con。 |
-| Touch Portal 页面 | 不是应用自带的默认键。 | 免费两页 4×2：桌面页 Main 和 Edit。 |
+| Grok Bot Dictate | Command+D。应用内不能改。 | Command+D。Joy-Con 的 A 会打开 Grok Bot，等 400 ms，再发送。iPhone 上的按钮只发 Command+D。 |
+| Grok Bot Focus prompt | Command+I | 不发送。见[已知限制](../../README.zh.md#known-limitations)。 |
+| Grok Bot 上一个 / 下一个会话 | Option+Up / Option+Down | 同一组快捷键。Touch Portal 的 Prev/Next Session 和 Joy-Con 的 L/R 发的就是这组键。 |
+| Codex Dictate | Command+Shift+D | Command+Shift+D。Joy-Con 的 X 会打开 ChatGPT.app，等 400 ms，再发送。iPhone 上的按钮只发这个快捷键。Grok Bot（`com.anysphere.sand`）在前台时，Karabiner 会把键盘或 Touch Portal 的 Command+Shift+D 改成 Command+D。它不改写 Joy-Con 的按键。 |
+| Codex 上一个会话（`previousThread`） | 本仓库没有核实官方默认。 | Option+Up。按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 把这条命令设成 `Alt+Up` 之后，Edit 页和 Joy-Con 的 L 发 Option+Up。 |
+| Codex 下一个会话（`nextThread`） | 本仓库没有核实官方默认。 | Option+Down。同一步骤把这条命令设成 `Alt+Down` 之后，Edit 页和 Joy-Con 的 R 发 Option+Down。 |
+| Karabiner 17.0.0 | 两个应用都不自带这条规则。 | 仅当 Grok Bot（`com.anysphere.sand`）在前台时，把 Command+Shift+D 改写成 Command+D。这覆盖键盘，以及 Edit 页的 Codex Dictate 按钮。它不覆盖 Joy-Con。 |
 
-`configs/codex/keybindings.json` 对这两条命令只记录 `Alt+Up` 和 `Alt+Down`。Command+Option+Left / Right 是上一页的例子。Command+Option+[ 是 `configs/codex/README.md` 旧稿里的例子，不是应用的官方默认。旧文里的 `Command+Alt+Left` 只是在说明键名写法（用 `Alt` 不用 `Option`），不是文件里存着的绑定。文件用 `Up` / `Down`，不用 `ArrowUp` / `ArrowDown`。三套方案都按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 安装这次改键。不要用仓库里的文件替换用户自己的键位文件。改完之后必须重启 ChatGPT / Codex。
+写在 Codex 文件里的记号是 `Alt` 而不是 `Option`，是 `Up` / `Down` 而不是 `ArrowUp` / `ArrowDown`。三套方案共用 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap)。不要用本仓库里的副本替换用户自己的 `~/.codex/keybindings.json`。如果那个文件里已经有 `focusMainChat` 为 `Alt+L`，这一条也不能可靠地让 Codex 输入框获得焦点。见[已知限制](../../README.zh.md#known-limitations)。
 
-`focusMainChat` 在键位文件里仍是 `Alt+L`。它不能可靠地聚焦 Codex 的输入框。那只是输入框这一层。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。听写不需要先让输入框获得焦点。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有这个键。输入焦点的问题仍未解决：没有既安全又自动的失焦。不要加 Focus 或 Blur 按钮。
+免费版 Touch Portal 不能可靠地按前台应用，让同一个按钮发两套不同的快捷键。所以先把 Codex 改成和 Grok Bot 一样，Prev Session / Next Session 只发这一对。改完键位文件后要重启 ChatGPT / Codex。
 
 ## 示意图
 
