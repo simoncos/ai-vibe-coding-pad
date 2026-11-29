@@ -6,22 +6,28 @@ Mapper: official **InputConfig 1.11** from the Mac App Store only (id `677775914
 
 Do not map the Joy-Con with BetterJoy, AntiMicroX, JoyKeyMapper, or Karabiner. Karabiner stays in setup 1, and only as the Grok Bot keyboard rule. It is not the Joy-Con mapper.
 
-This folder is the frozen preset from 28 November 2026, about 23:57 Asia/Shanghai.
+This folder is the frozen preset. It matches the live Joy-Con mapping on the author’s Mac as of 29 November 2026 (Asia/Shanghai). The in-app screenshot is the current layout of this preset. ZL and ZR are labeled Cursor Left and Cursor Right. Some labels are clipped by InputConfig’s layout view.
 
 | | |
 | --- | --- |
 | Preset name | Joy-Con Macropad |
 | Preset id in the export | `876899B1-B8BD-4B66-94ED-8883326EFD52`. A fresh import assigns a new id and does not keep this one. |
-| Bindings | 18 |
+| Bindings | 20 |
 | `buttonFamily` | `nintendo` |
 | Device | Fused Joy-Con (L/R) pair. `controllerModel` is `joycon-pair`. Custom name is `Joy-Con (L/R)`. |
 | `filename` in the export | `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`. That is the name on the Mac that exported the file. A fresh import does not write this name. |
 | `groupID` in the export | `065AE52F-1D3C-46D4-9AFF-8409C4838971`. That is a folder id on the source Mac. If this Mac has no folder with that id, import clears it and the preset shows ungrouped. |
 | Repo file | [`joy-con-macropad.json`](joy-con-macropad.json) |
 
-Hold the pair like a Switch, not sideways. The keymap, caveats, and screenshot are in [`KEYMAP.md`](KEYMAP.md).
+Hold the pair like a Switch, not sideways. The keymap, caveats, and screenshot are in [`KEYMAP.md`](KEYMAP.md). The written keymap is authoritative where the UI truncates a label. The screenshot shows the current mapping: ZL is Cursor Left and ZR is Cursor Right.
 
-L and R send Option+Up and Option+Down. Codex matches those chords only after the shared remap in [`../codex/README.md`](../codex/README.md#install-this-remap). Do not replace `~/.codex/keybindings.json` with the repo copy.
+All six stick-axis bindings use deadzone 0.45. `sensitivityMultiplier` stays 1. A light touch at 0.3 could switch Spaces or scroll. D-pad bindings are hats, not axes, and they are unchanged.
+
+L and R send Option+Up and Option+Down. ZL (button index 6, section Triggers) sends Left Arrow, Cursor Left. ZR (button index 7, section Triggers) sends Right Arrow, Cursor Right. Both triggers use key repeat, the same flag as B Delete. InputConfig also reports ZL and ZR as axes 4 and 5 (0-or-1 copies). This preset binds the buttons, not those axes. Capture, Home, and stick clicks stay unbound.
+
+Codex matches the L and R chords only after the shared remap in [`../codex/README.md`](../codex/README.md#install-this-remap). Do not replace `~/.codex/keybindings.json` with the repo copy.
+
+Input focus is still unsolved, and it has two layers. There is no safe automatic blur, and this preset does not add a Focus or Blur button. There is another limitation tied to this input focus: it is really the focus of the whole window UI, not only the chat composer. If the window is not focused, scroll up / scroll down does not work. Once that window is focused, Page Up / Page Down still work better when the chat composer is not focused. Leave full screen and click the middle of the title bar, away from the traffic lights: that focuses the window and does not focus the composer. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on this pad. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first. The full caveat is in [`KEYMAP.md`](KEYMAP.md).
 
 ## Pair both controllers
 

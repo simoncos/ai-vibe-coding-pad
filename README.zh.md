@@ -38,7 +38,8 @@ Stream Deck 和 Touch Portal Pro 考虑过，没有购买。它们不是这里�
 - **Joy-Con 的 Dictate**（A / X）会打开应用，等 400 ms，再发和弦。手机上的 Grok Dictate 和 Codex Dictate 只发和弦，不会把应用调到前台。
 - **Enter 和 Dictate** 在 Free3 和 Edit 页上都有。方案 1 里这是重复的，这样就可以。
 - **Delete**：Edit 页每次只发一下（Backspace，键码 8）。Touch Portal 没有设按键重复。Joy-Con 的 B 会重复，并跟随系统的重复延迟和间隔。
-- **滚动**：手机上的 Scroll 在聊天输入框没有焦点时更好用。
+- **Cursor Left 和 Cursor Right** 只在 Joy-Con 上。ZL 发 Left Arrow，ZR 发 Right Arrow，按住都会重复。方案 1 和方案 3 没有这两个键。官方免费 Touch Portal 已经是两页竖屏 4×2，也就是免费档允许的那一页额外页面。要在 iPhone 上加上它们，就得再加一页或把网格加大，这需要付费购买 Touch Portal Pro。付费买 Pro 也是一条可行的路。这次没有走。Pro 不是当前的方案，也没有购买。
+- **输入焦点的问题仍未解决，而且有两层。** 没有既安全又自动的失焦，三套方案都不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。这和输入框是两层：窗口没有焦点时，上滑下滑没有反应；窗口已经有焦点时，聊天输入框没有焦点，滚动更好用。当前的办法两层都管用：退出全屏，点标题栏中间（避开红绿灯）。这一下让窗口得到焦点，又不把焦点放进输入框。Escape 和 Shift+Esc 不安全，或做的是别的事：Escape 会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批；Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有这个键。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
 
 | | Free3 + iPhone | Joy-Con + InputConfig | 纯 iPhone（不用 Free3） |
 | --- | --- | --- | --- |
@@ -51,6 +52,8 @@ Stream Deck 和 Touch Portal Pro 考虑过，没有购买。它们不是这里�
 | Tab | Main：Tab | Y：Tab | 同一个 Main 页 |
 | Prev Session | Edit：Option+Up | L：Option+Up | 同一个 Edit 页 |
 | Next Session | Edit：Option+Down | R：Option+Down | 同一个 Edit 页 |
+| Cursor Left | iPhone 页面上没有 | ZL：Left Arrow，按键重复打开 | iPhone 页面上没有 |
+| Cursor Right | iPhone 页面上没有 | ZR：Right Arrow，按键重复打开 | iPhone 页面上没有 |
 | Grok Dictate | Edit 只发 Command+D。Free3 自己的 Dictate 按钮不改。重复是可以的 | A 打开 Grok Bot，等 400 ms，发 Command+D | Edit 只发 Command+D。不会把 Grok Bot 调到前台 |
 | Codex Dictate | Edit 只发 Command+Shift+D。不会把 Codex 调到前台。若 Grok Bot 在前台，Karabiner 会把这个和弦改成 Command+D | X 打开 ChatGPT.app，等 400 ms，直接发 Command+Shift+D | 与方案 1 同一个 Edit 按钮。不会把 Codex 调到前台 |
 | Delete | Edit：Backspace，一次一下 | B：Backspace，按键重复打开 | 与 Edit 页相同，一次一下 |
@@ -84,13 +87,13 @@ Joy-Con 的注意项保持原样：
 
 [`configs/codex/keybindings.json`](configs/codex/keybindings.json) 对这两条命令只记录 `Alt+Up` 和 `Alt+Down`。Command+Option+Left / Right 是本项目更早一版 Touch Portal 页面上的例子。Command+Option+[ 是 `configs/codex/README.md` 旧稿里的例子，不是应用的官方默认。旧文里的 `Command+Alt+Left` 只是在说明键名写法（用 `Alt` 不用 `Option`），不是文件里存着的绑定。文件用 `Up` / `Down`，不用 `ArrowUp` / `ArrowDown`。三套方案共用的安装步骤：[`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。
 
-`focusMainChat` 在文件里仍是 `Alt+L`。它不能可靠地聚焦 Codex 输入框。不要加 Focus 按钮。
+`focusMainChat` 在文件里仍是 `Alt+L`。它不能可靠地聚焦 Codex 输入框。听写不需要先让输入框获得焦点。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有这个键。不要加 Focus 或 Blur 按钮。
 
 ## 方案 1 — Free3 + iPhone
 
 翰林阅 / HanLinYue Free3 没有改。它仍然只有 Command+Tab、Dictate 和 Enter。
 
-另一半是官方**免费** Touch Portal iPhone 键盘：两页 4×2，也就是免费档允许的那一页额外页面。没有购买 Touch Portal Pro。不要再加第三页。桌面端必须开着。手机和 Mac 在同一个 Wi-Fi。方案 3 用同样的两页，并且不用 Free3。
+另一半是官方**免费** Touch Portal iPhone 键盘：两页 4×2，也就是免费档允许的那一页额外页面。没有购买 Touch Portal Pro，它也不是这里的方案。这两页上没有 Cursor Left 和 Cursor Right。要加上它们，就得付费购买 Touch Portal Pro，因为那需要第三页或更大的网格。付费买 Pro 也是一条可行的路。这次没有走，买 Pro 也不是还原时的必做步骤。不要再加第三页。桌面端必须开着。手机和 Mac 在同一个 Wi-Fi。方案 3 用同样的两页，并且不用 Free3。
 
 | 工具 | 作用 |
 | --- | --- |
@@ -146,7 +149,7 @@ Joy-Con 的注意项保持原样：
 
 Grok Bot 原生就是用 Option+Up / Option+Down 切换会话。Codex 的 `previousThread` / `nextThread`（界面文案是 Previous / Next sidebar item）按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap) 的共用步骤改成 `Alt+Up` / `Alt+Down`。本项目更早的一版 Touch Portal 页面发过 Command+Option+Left / Right，那是上一页的例子，不在 `keybindings.json` 里。当前 Edit 页发的是 Option+Up / Option+Down。改完键位文件后必须重启 ChatGPT / Codex。免费版 Touch Portal 不能可靠地按前台应用给同一个按钮发两套不同的键，所以先把 Codex 改成和 Grok Bot 一样，Prev / Next Session 只发这一对。
 
-手机上的听写按钮不会把应用调到前台。Grok Bot 在前台时，Karabiner 仍会把 Codex Dictate 的 Command+Shift+D 改成 Command+D。聊天输入框没有焦点时，滚动更好用。
+手机上的听写按钮不会把应用调到前台。Grok Bot 在前台时，Karabiner 仍会把 Codex Dictate 的 Command+Shift+D 改成 Command+D。这两页没有 Cursor Left 和 Cursor Right。输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦，这两页也不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。窗口已经有焦点时，聊天输入框没有焦点，滚动更好用。先退出全屏，点标题栏中间（避开红绿灯）：这一下让窗口得到焦点，又不把焦点放进输入框。Escape 和 Shift+Esc 不安全，或做的是别的事。Command+I 只是 Grok Bot 的 Focus prompt，这两页上没有。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
 
 细节：[`configs/touch-portal/README.zh.md`](configs/touch-portal/README.zh.md)、[`configs/karabiner/README.zh.md`](configs/karabiner/README.zh.md)、[`configs/codex/README.zh.md`](configs/codex/README.zh.md)。
 
@@ -175,8 +178,8 @@ Grok Bot 原生就是用 Option+Up / Option+Down 切换会话。Codex 的 `previ
 - **不要改成 2×4。** 免费编辑器会在下面四个按钮上叠「Pro Upgrade Required」。
 - **改完页面或重启桌面后，手机通常要刷新。** 重新连上之前，底部的 Device Not Connected 是正常的。
 - **辅助功能列表里经常看不到刚装的应用。** 需要应用自己请求权限，或用「+」手动添加。Helper 在打开对话框里可能落在按日期分组的位置。搜索「Touch Portal」。
-- **没有既安全又自动的失焦。** Escape 会关掉 Grok Bot 的菜单，也可能在 Codex 里拒绝一条审批。Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。Control+F5 在这些 Electron 应用里经常没反应。聊天窗口是全屏大小时，按算出来的坐标去点标题栏不安全。需要滚动时，先手动退出全屏，点标题栏中间（避开红绿灯），再用 Scroll Up / Down。聊天输入框没有焦点时，滚动更好用。
-- **Command+I 只是 Grok Bot 的 Focus prompt。** Codex 的 `focusMainChat` 不能可靠聚焦输入框。听写不需要先聚焦。不要再做 Focus 按钮。
+- **输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦。** 还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。窗口已经有焦点时，聊天输入框没有焦点，滚动更好用。Escape 会关掉 Grok Bot 的菜单，也可能在 Codex 里拒绝一条审批。Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。这两条都不安全，或做的是别的事，不能拿来失焦。Control+F5 在这些 Electron 应用里经常没反应。聊天窗口是全屏大小时，按算出来的坐标去点标题栏不安全。需要滚动时，先手动退出全屏，点标题栏中间（避开红绿灯），再用 Scroll Up / Down。这一下让窗口得到焦点，又不把焦点放进输入框。不要加 Focus 或 Blur 按钮。
+- **Command+I 只是 Grok Bot 的 Focus prompt，面板上没有这个键。** Codex 的 `focusMainChat` 不能可靠聚焦输入框。听写不需要先让输入框获得焦点。不要加 Focus 或 Blur 按钮。
 - **免费 Touch Portal 不能可靠地按前台应用给同一个按钮发不同的键。** 所以要先把会话键统一。
 - **Homebrew cask 的下载可能会停住。** 改用官方 Intel DMG。不要把 cask 当作安装来源。
 
@@ -184,11 +187,13 @@ Grok Bot 原生就是用 Option+Up / Option+Down 切换会话。Codex 的 `previ
 
 自成一套的宏键盘。合体手柄按 Switch 的方式双手握，不要横过来。映射程序只用 Mac App Store 上的官方 **InputConfig 1.11**（id `6777759147`）。不要用 BetterJoy、AntiMicroX、JoyKeyMapper 或 Karabiner 来映射 Joy-Con。
 
-预设名 **Joy-Con Macropad**，id `876899B1-B8BD-4B66-94ED-8883326EFD52`，18 条绑定，`buttonFamily` 为 `nintendo`，钉在 Joy-Con (L/R) 上。导出时间是 2026-11-28 约 23:57（Asia/Shanghai）。
+预设名 **Joy-Con Macropad**，id `876899B1-B8BD-4B66-94ED-8883326EFD52`，20 条绑定，`buttonFamily` 为 `nintendo`，钉在 Joy-Con (L/R) 上。文件与截至 2026-11-29（Asia/Shanghai）的实时映射一致：摇杆轴死区 0.45，ZL / ZR 发 Left Arrow / Right Arrow，按住重复。`sensitivityMultiplier` 仍是 1。方向键绑定没有改。
 
-应用内截图是主要图片。有的标签被截断；完整的表在 [`configs/inputconfig/KEYMAP.zh.md`](configs/inputconfig/KEYMAP.zh.md)。
+界面把标签截断的地方，以 [`configs/inputconfig/KEYMAP.zh.md`](configs/inputconfig/KEYMAP.zh.md) 里的表为准。截图是当前的应用内布局：ZL 是 Cursor Left，ZR 是 Cursor Right。InputConfig 会截断 ZR 的 “repeats while held”、Codex 的 Command+Shift+D，以及 Space Right 的 Control+Right。
 
 ![InputConfig 里 Joy-Con Macropad 预设的布局](configs/inputconfig/joy-con-macropad-layout.png)
+
+上面这张截图是当前映射。ZL 显示 Cursor Left（Left Arrow），repeats while held。ZR 显示 Cursor Right；“repeats while held” 的后半被截掉。被截断的标签以书面键位为准。下面的示意图把这些标签补全。
 
 这张截图里的手柄画面是 InputConfig 自己的界面（第三方）。本仓库的 CC BY 4.0 覆盖安装说明和预设文件，并不把那个界面重新许可为 CC BY 4.0。
 
@@ -202,7 +207,9 @@ Grok Bot 原生就是用 Option+Up / Option+Down 切换会话。Codex 的 `previ
 
 与方案 1 相同的两页 Touch Portal，并且不用翰林阅 Free3。
 
-面板上没有 Command+Tab。切换应用用 Mission Control（Main 页上的 Control+Up）。Grok Dictate 和 Codex Dictate 只发 Command+D 和 Command+Shift+D，不会像 Joy-Con 的 A 和 X 那样打开或调到前台。Delete 是一次一下。聊天输入框没有焦点时，滚动更好用。
+面板上没有 Command+Tab。这两页上也没有 Cursor Left 和 Cursor Right。切换应用用 Mission Control（Main 页上的 Control+Up）。Grok Dictate 和 Codex Dictate 只发 Command+D 和 Command+Shift+D，不会像 Joy-Con 的 A 和 X 那样打开或调到前台。Delete 是一次一下。要在这里加上 Cursor Left 和 Cursor Right，就得付费购买 Touch Portal Pro。那是一条可行的路，这次没有走。
+
+输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦，这套方案也不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。窗口已经有焦点时，聊天输入框没有焦点，滚动更好用。当前的办法两层都管用：退出全屏，点标题栏中间（避开红绿灯）。这一下让窗口得到焦点，又不把焦点放进输入框。Escape 和 Shift+Esc 不安全，或做的是别的事。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
 
 需要运行的是：iPhone 在同一 Wi-Fi、Touch Portal 桌面端，以及 Services helper。页面还原与方案 1 相同：[`configs/touch-portal/README.zh.md`](configs/touch-portal/README.zh.md#restore-pages)。Codex 会话键与另外两套共用同一套改键：[`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不要装 Free3。
 

@@ -6,22 +6,28 @@
 
 不要用 BetterJoy、AntiMicroX、JoyKeyMapper 或 Karabiner 来映射 Joy-Con。Karabiner 仍属于方案 1，而且只保留 Grok Bot 的键盘规则。它不是 Joy-Con 的映射程序。
 
-这个目录是 2026-11-28 约 23:57（Asia/Shanghai）冻结的预设。
+这个目录是冻结的预设。它与作者 Mac 上截至 2026-11-29（Asia/Shanghai）的实时 Joy-Con 映射一致。应用内截图是这份预设的当前布局。ZL 和 ZR 标成 Cursor Left 和 Cursor Right。InputConfig 的布局视图会截断一部分标签。
 
 | | |
 | --- | --- |
 | 预设名称 | Joy-Con Macropad |
 | 导出文件里的预设 id | `876899B1-B8BD-4B66-94ED-8883326EFD52`。全新导入会另给一个 id，不保留这一个。 |
-| 绑定数 | 18 |
+| 绑定数 | 20 |
 | `buttonFamily` | `nintendo` |
 | 设备 | 合体的 Joy-Con (L/R)。`controllerModel` 为 `joycon-pair`，自定义名称是 `Joy-Con (L/R)`。 |
 | 导出文件里的 `filename` | `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`。这是导出那台 Mac 上的文件名。全新导入不会写成这个名字。 |
 | 导出文件里的 `groupID` | `065AE52F-1D3C-46D4-9AFF-8409C4838971`。这是来源 Mac 上的文件夹 id。这台 Mac 没有同 id 的文件夹时，导入会清掉它，预设显示为未分组。 |
 | 仓库中的文件 | [`joy-con-macropad.json`](joy-con-macropad.json) |
 
-双手拿法与 Switch 相同，不要横过来单手握。键位、注意项和截图见 [`KEYMAP.zh.md`](KEYMAP.zh.md)。
+双手拿法与 Switch 相同，不要横过来单手握。键位、注意项和截图见 [`KEYMAP.zh.md`](KEYMAP.zh.md)。界面把标签截断的地方，以书面键位为准。截图是当前映射：ZL 是 Cursor Left，ZR 是 Cursor Right。
 
-L 和 R 发的是 Option+Up 和 Option+Down。Codex 要按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 里那一套共用步骤改过，才会跟上。不要用仓库里的副本替换 `~/.codex/keybindings.json`。
+六条摇杆轴绑定的死区都是 0.45。`sensitivityMultiplier` 仍是 1。死区在 0.3 时，轻触就会切换 Space 或滚动。方向键是 hat，不是轴，没有改。
+
+L 和 R 发的是 Option+Up 和 Option+Down。ZL（按钮序号 6，分组 Triggers）发 Left Arrow，也就是 Cursor Left。ZR（按钮序号 7，分组 Triggers）发 Right Arrow，也就是 Cursor Right。两个扳机都打开了按键重复，和 B（Delete）同一个标志。InputConfig 也会把 ZL 和 ZR 报成轴 4 和轴 5（0 或 1 的副本）。这份预设绑的是按钮，不是那两条轴。Capture、Home 和摇杆按下仍未绑定。
+
+Codex 要按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 里那一套共用步骤改过，才会跟上 L 和 R 的和弦。不要用仓库里的副本替换 `~/.codex/keybindings.json`。
+
+输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦，这份预设也不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。窗口已经有焦点时，Page Up / Page Down 在聊天输入框没有焦点时更好用。退出全屏，点标题栏中间（避开红绿灯）：这一下让窗口得到焦点，又不把焦点放进输入框。Escape 和 Shift+Esc 不安全，或做的是别的事。Command+I 只是 Grok Bot 的 Focus prompt，这个手柄上没有。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。完整注意项在 [`KEYMAP.zh.md`](KEYMAP.zh.md)。
 
 ## 配对两只手柄
 

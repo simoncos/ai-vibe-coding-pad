@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | `focusSideChat` | `null` | 某一台机器上已有的 null 解除绑定，示例而已。不是必需的。用户文件里原来是什么就留什么。 |
 | `navigateBack` | `null` | 同上。 |
-| `focusMainChat` | `Alt+L` | 那台机器上有这一条，但不能可靠聚焦 Codex 输入框。语音输入不需要先聚焦。不要为它做 Focus 按钮，文件里原来没有就不要抄进去。 |
+| `focusMainChat` | `Alt+L` | 那台机器上有这一条，但不能可靠聚焦 Codex 输入框。这个输入焦点问题仍未解决。听写不需要先让输入框获得焦点。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有这个键。不要为它做 Focus 或 Blur 按钮，文件里原来没有就不要抄进去。 |
 | `previousThread` | `Alt+Up` | 本套配置要改的一条 command id。短 id，和文件里其它项同一风格。 |
 | `nextThread` | `Alt+Down` | 本套配置要改的另一条 command id。 |
 
