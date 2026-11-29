@@ -38,7 +38,8 @@ Setups 1 and 3 share the same two Touch Portal pages. Setup 1 also keeps HanLinY
 - **Joy-Con Dictate** (A / X) opens the app, waits 400 ms, then sends the chord. The phone’s Grok Dictate and Codex Dictate send only the chord. They do not bring the app to the front.
 - **Enter and Dictate** exist both on Free3 and on the Edit page. In setup 1 that overlap is redundant and fine.
 - **Delete** on the Edit page is one tap per press (Backspace, key code 8). Touch Portal is not set up for key repeat. Joy-Con B repeats, following the system key-repeat delay and interval.
-- **Scroll** on the phone still works better when the chat composer is not focused.
+- **Cursor Left and Cursor Right** are on the Joy-Con only. ZL sends Left Arrow and ZR sends Right Arrow, both with key repeat. Setups 1 and 3 do not have these two keys. The official free Touch Portal layout is already two portrait 4×2 pages, which is the one extra page the free tier allows. Adding them on the iPhone would take a third page or a larger grid, and that requires paying for Touch Portal Pro. Paying for Pro is a viable path. It was not taken. Pro is not a current setup, and it was not purchased.
+- **Input focus is still unsolved.** There is no safe automatic blur, and none of the three setups adds a Focus or Blur button. Scroll works better when the chat composer is not focused. The workaround is to leave full screen and click the middle of the title bar, away from the traffic lights. Escape and Shift+Esc are unsafe or do the wrong thing: Escape closes Grok Bot menus and can decline a Codex approval, and Shift+Esc is ChatGPT “Focus Input” and Codex “Clear all unread indicators”. Command+I is only Grok Bot’s Focus prompt and is not on the pads. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
 
 | | Free3 + iPhone | Joy-Con + InputConfig | Pure iPhone (no Free3) |
 | --- | --- | --- | --- |
@@ -51,6 +52,8 @@ Setups 1 and 3 share the same two Touch Portal pages. Setup 1 also keeps HanLinY
 | Tab | Main: Tab | Y: Tab | Same Main page |
 | Prev Session | Edit: Option+Up | L: Option+Up | Same Edit page |
 | Next Session | Edit: Option+Down | R: Option+Down | Same Edit page |
+| Cursor Left | Not on the iPhone pages | ZL: Left Arrow, key repeat on | Not on the iPhone pages |
+| Cursor Right | Not on the iPhone pages | ZR: Right Arrow, key repeat on | Not on the iPhone pages |
 | Grok Dictate | Edit sends Command+D only. Free3’s Dictate button is unchanged. The overlap is fine | A opens Grok Bot, waits 400 ms, sends Command+D | Edit sends Command+D only. It does not foreground Grok Bot |
 | Codex Dictate | Edit sends Command+Shift+D only. It does not foreground Codex. If Grok Bot is frontmost, Karabiner turns that chord into Command+D | X opens ChatGPT.app, waits 400 ms, sends Command+Shift+D directly | Same Edit button. It does not foreground Codex |
 | Delete | Edit: Backspace, tap by tap | B: Backspace, key repeat on | Same tap-by-tap Edit button |
@@ -84,13 +87,13 @@ As of 29 November 2026, the Joy-Con was the better of the Joy-Con and Free3 + iP
 
 [`configs/codex/keybindings.json`](configs/codex/keybindings.json) records `Alt+Up` and `Alt+Down` for those two command ids. Command+Option+Left / Right are a previous-page example from an earlier Touch Portal page in this project. Command+Option+[ is a draft example from an older copy of `configs/codex/README.md`, not an official app default. Older wording that cites `Command+Alt+Left` was showing token style (`Alt`, not `Option`), not a binding stored in the file. The file uses `Up` / `Down`, not `ArrowUp` / `ArrowDown`. Install steps, shared by all three setups: [`configs/codex/README.md`](configs/codex/README.md#install-this-remap).
 
-`focusMainChat` remains `Alt+L` in the file. It does not reliably focus the Codex composer. Do not add a Focus button.
+`focusMainChat` remains `Alt+L` in the file. It does not reliably focus the Codex composer. Dictate does not need the composer focused first. Command+I is only Grok Bot’s Focus prompt and is not on the pads. Do not add a Focus or Blur button.
 
 ## Setup 1 — Free3 + iPhone
 
 HanLinYue / 翰林阅 Free3 is unchanged. It still has only Command+Tab, Dictate, and Enter.
 
-The other half is the official **free** Touch Portal iPhone keypad: two 4×2 pages, which is the free tier’s one extra page. Touch Portal Pro was not purchased. Do not add a third page. The desktop app has to be running. The phone and the Mac share a Wi-Fi network. Setup 3 uses these same two pages and leaves Free3 out.
+The other half is the official **free** Touch Portal iPhone keypad: two 4×2 pages, which is the free tier’s one extra page. Touch Portal Pro was not purchased, and it is not a setup here. Cursor Left and Cursor Right are not on these pages. Adding them would require paying for Touch Portal Pro, because that takes a third page or a larger grid. Paying for Pro is a viable path. It was not taken, and buying Pro is not a required step. Do not add a third page. The desktop app has to be running. The phone and the Mac share a Wi-Fi network. Setup 3 uses these same two pages and leaves Free3 out.
 
 | Tool | Role |
 | --- | --- |
@@ -146,7 +149,7 @@ These pages use the integer codes Touch Portal’s official editor exports. Retu
 
 Grok Bot already switches sessions with Option+Up / Option+Down. Codex `previousThread` / `nextThread` (the UI says Previous / Next sidebar item) are set to `Alt+Up` / `Alt+Down` by the shared procedure in [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). An earlier Touch Portal page in this project sent Command+Option+Left / Right. That is a previous-page example, and those chords are not in `keybindings.json`. The current Edit page sends Option+Up / Option+Down. Restart ChatGPT / Codex after editing the keybindings file. Free Touch Portal cannot reliably send two different chords from one button based on which app is frontmost, so Codex is changed to match Grok Bot, and Prev / Next Session send one pair.
 
-The phone’s dictate buttons do not foreground an app. While Grok Bot is frontmost, Karabiner still rewrites the Codex Dictate chord (Command+Shift+D) to Command+D. Scroll still works better when the chat composer is not focused.
+The phone’s dictate buttons do not foreground an app. While Grok Bot is frontmost, Karabiner still rewrites the Codex Dictate chord (Command+Shift+D) to Command+D. These pages do not include Cursor Left or Cursor Right. Scroll still works better when the chat composer is not focused. That input-focus problem is still unsolved: there is no safe automatic blur, and these pages do not add a Focus or Blur button. Leave full screen and click the middle of the title bar, away from the traffic lights. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on these pages. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
 
 Details: [`configs/touch-portal/README.md`](configs/touch-portal/README.md), [`configs/karabiner/README.md`](configs/karabiner/README.md), [`configs/codex/README.md`](configs/codex/README.md).
 
@@ -175,8 +178,8 @@ Leave Free3 alone.
 - **Do not switch the grid to 2×4.** The free editor stamps “Pro Upgrade Required” on the bottom four buttons.
 - **After a page edit or a desktop relaunch, the phone usually needs a refresh.** “Device Not Connected” is normal until it reconnects.
 - **New apps are often missing from the Accessibility list** until they ask, or until they are added with +. The helper can land under a date group in the Open dialog. Search for “Touch Portal”.
-- **There is no safe automatic blur.** Escape closes Grok Bot menus and can decline a Codex approval. Shift+Esc is ChatGPT “Focus Input” and Codex “Clear all unread indicators”. Control+F5 often does nothing in these Electron apps. A computed title-bar click is unsafe when the window is fullscreen-sized. To scroll, leave full screen by hand, click the middle of the title bar (away from the traffic lights), then use Scroll Up / Down. Scroll still works better when the chat composer is not focused.
-- **Command+I is only Grok Bot’s Focus prompt.** Codex `focusMainChat` does not reliably focus the composer. Dictate does not need that focus. Do not add a Focus button.
+- **Input focus is still unsolved. There is no safe automatic blur.** Escape closes Grok Bot menus and can decline a Codex approval. Shift+Esc is ChatGPT “Focus Input” and Codex “Clear all unread indicators”. Both are unsafe or do the wrong thing, so they are not a blur. Control+F5 often does nothing in these Electron apps. A computed title-bar click is unsafe when the window is fullscreen-sized. To scroll, leave full screen by hand, click the middle of the title bar (away from the traffic lights), then use Scroll Up / Down. Scroll still works better when the chat composer is not focused. Do not add a Focus or Blur button.
+- **Command+I is only Grok Bot’s Focus prompt, and it is not on the pads.** Codex `focusMainChat` does not reliably focus the composer. Dictate does not need the composer focused first. Do not add a Focus or Blur button.
 - **Free Touch Portal cannot fan one button out to different chords per front app.** Session keys are unified first.
 - **The Homebrew cask download can stall.** Use the official Intel DMG. Do not treat the cask as the install source.
 
@@ -184,11 +187,13 @@ Leave Free3 alone.
 
 Self-contained macropad. Hold the fused pair like a Switch, not sideways. Mapper: official **InputConfig 1.11** from the Mac App Store only (id `6777759147`). Do not use BetterJoy, AntiMicroX, JoyKeyMapper, or Karabiner as the Joy-Con mapper.
 
-Preset **Joy-Con Macropad**, id `876899B1-B8BD-4B66-94ED-8883326EFD52`, 18 bindings, `buttonFamily` `nintendo`, pinned to the Joy-Con (L/R) pair. Exported 28 November 2026, about 23:57 Asia/Shanghai.
+Preset **Joy-Con Macropad**, id `876899B1-B8BD-4B66-94ED-8883326EFD52`, 20 bindings, `buttonFamily` `nintendo`, pinned to the Joy-Con (L/R) pair. The file matches the live mapping as of 29 November 2026 (Asia/Shanghai): stick-axis deadzone 0.45, and ZL / ZR send Left Arrow / Right Arrow with key repeat. `sensitivityMultiplier` stays 1. D-pad bindings are unchanged.
 
-The in-app screenshot is the primary picture. Some labels are truncated; the table in [`configs/inputconfig/KEYMAP.md`](configs/inputconfig/KEYMAP.md) is complete.
+The written table in [`configs/inputconfig/KEYMAP.md`](configs/inputconfig/KEYMAP.md) is authoritative. Some labels in the screenshot are truncated. The screenshot itself is the 28 November 2026 export (about 23:57 Asia/Shanghai) and predates the trigger mapping, so ZL and ZR have no action in that picture.
 
 ![InputConfig layout of the Joy-Con Macropad preset](configs/inputconfig/joy-con-macropad-layout.png)
+
+The screenshot above predates the 29 November 2026 trigger mapping. ZL and ZR are unbound in the picture. The written keymap is authoritative, and the diagram below shows the current ZL and ZR labels.
 
 The controller graphic in that screenshot is InputConfig’s own UI (third-party). This repository’s CC BY 4.0 text covers the setup documentation and the preset files, and it does not relicense that UI.
 
@@ -202,7 +207,9 @@ Restore on a new Mac is a fresh InputConfig 1.11 import: pair both controllers a
 
 The same two Touch Portal pages as setup 1, and no HanLinYue Free3.
 
-Command+Tab is not on the pad. Switch apps with Mission Control (Control+Up on Main). Grok Dictate and Codex Dictate send only Command+D and Command+Shift+D. They do not open or foreground the app the way Joy-Con A and X do. Delete is tap-by-tap. Scroll still works better when the chat composer is not focused.
+Command+Tab is not on the pad. Cursor Left and Cursor Right are not on these pages either. Switch apps with Mission Control (Control+Up on Main). Grok Dictate and Codex Dictate send only Command+D and Command+Shift+D. They do not open or foreground the app the way Joy-Con A and X do. Delete is tap-by-tap. Adding Cursor Left and Cursor Right here would require paying for Touch Portal Pro, which is a viable path and was not taken.
+
+Input focus is still unsolved. There is no safe automatic blur, and this setup does not add a Focus or Blur button. Scroll works better when the chat composer is not focused. The workaround is to leave full screen and click the middle of the title bar, away from the traffic lights. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on the pad. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
 
 What has to be running: the iPhone on the same Wi-Fi, the Touch Portal desktop, and the Services helper. Restore the pages with the same procedure as setup 1: [`configs/touch-portal/README.md`](configs/touch-portal/README.md#restore-pages). Codex session keys use the same remap as the other setups: [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Leave Free3 out.
 

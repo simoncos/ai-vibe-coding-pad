@@ -2,7 +2,9 @@
 
 # Touch Portal 页面
 
-当前的免费档导出是两页竖屏 4×2。这就是免费档允许的那一页额外页面。不要再加第三页，也不要把网格改成 2×4（免费编辑器会在下面四个按钮上叠「Pro Upgrade Required」）。没有购买 Touch Portal Pro。
+当前的免费档导出是两页竖屏 4×2。这就是免费档允许的那一页额外页面。不要再加第三页，也不要把网格改成 2×4（免费编辑器会在下面四个按钮上叠「Pro Upgrade Required」）。没有购买 Touch Portal Pro，它也不是这里的方案。
+
+这两页没有 Cursor Left 和 Cursor Right。Joy-Con 用 ZL 和 ZR 发这两个键。要在这里加上这两个按钮，就得付费购买 Touch Portal Pro，因为免费档已经用掉了那一页额外页面（再加一页，或把网格加大）。付费买 Pro 也是一条可行的路。这次没有走，买 Pro 也不是还原时的必做步骤。
 
 这两页是方案 1（Free3 + iPhone）的手机一半，也是方案 3（纯 iPhone，不用 Free3）的全部。
 
@@ -31,7 +33,7 @@
 | 2 | `Tab` | Tab（9），无修饰键 |
 | 2 | `Edit` | `GOTO_PAGE_ACTION`，`KEY_PAGE_NAME` 为 `/Edit.tml`。灰色 |
 
-聊天输入框没有焦点时，滚动更好用。
+聊天输入框没有焦点时，滚动更好用。这个输入焦点问题仍未解决。没有既安全又自动的失焦，这两页也不加 Focus 或 Blur 按钮。当前的办法是退出全屏，点标题栏中间（避开红绿灯）。Edit 页上的 Escape，以及 Shift+Esc，不安全，或做的是别的事：Escape 会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批；Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。Command+I 只是 Grok Bot 的 Focus prompt，这两页上没有。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
 
 ## Edit — `Edit.tml`
 

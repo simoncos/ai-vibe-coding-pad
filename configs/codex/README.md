@@ -14,7 +14,7 @@ On disk the tokens are `Alt+Up` and `Alt+Down`: `Alt`, not `Option`, and `Up` / 
 | --- | --- | --- |
 | `focusSideChat` | `null` | Example of a null unbinding already on one machine. Not required. Leave whatever the user’s file already has. |
 | `navigateBack` | `null` | Same. |
-| `focusMainChat` | `Alt+L` | Present on that machine, but it does not reliably focus the Codex composer. Voice input does not need that focus. Do not add a Focus button for it, and do not copy this row in unless it is already there. |
+| `focusMainChat` | `Alt+L` | Present on that machine, but it does not reliably focus the Codex composer. This input-focus problem is still unsolved. Dictate does not need the composer focused first. Command+I is only Grok Bot’s Focus prompt and is not on the pads. Do not add a Focus or Blur button, and do not copy this row in unless it is already there. |
 | `previousThread` | `Alt+Up` | The one command id this stack sets. Short command id, same style as the other entries. |
 | `nextThread` | `Alt+Down` | The other command id this stack sets. |
 

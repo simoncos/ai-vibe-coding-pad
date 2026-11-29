@@ -2,7 +2,9 @@
 
 # Touch Portal pages
 
-Live free-tier export: two portrait 4×2 pages. This is the one extra page the free tier allows. Do not add a third page, and do not switch the grid to 2×4 (the free editor stamps “Pro Upgrade Required” on the bottom four buttons). Touch Portal Pro was not purchased.
+Live free-tier export: two portrait 4×2 pages. This is the one extra page the free tier allows. Do not add a third page, and do not switch the grid to 2×4 (the free editor stamps “Pro Upgrade Required” on the bottom four buttons). Touch Portal Pro was not purchased, and it is not a setup here.
+
+These pages do not include Cursor Left or Cursor Right. The Joy-Con sends those on ZL and ZR. Adding the two buttons here would require paying for Touch Portal Pro, because the free tier is already using its one extra page (a third page or a larger grid). Paying for Pro is a viable path. It was not taken, and buying Pro is not a required step.
 
 These two pages are the iPhone half of setup 1 (Free3 + iPhone) and the whole of setup 3 (pure iPhone, no Free3).
 
@@ -31,7 +33,7 @@ Each page has one gray page-switch button (`#4B5563`) at the bottom-right.
 | 2 | `Tab` | Tab (9), no modifier |
 | 2 | `Edit` | `GOTO_PAGE_ACTION`, `KEY_PAGE_NAME` `/Edit.tml`. Gray |
 
-Scroll still works better when the chat composer is not focused.
+Scroll still works better when the chat composer is not focused. That input-focus problem is still unsolved. There is no safe automatic blur, and these pages do not add a Focus or Blur button. The workaround is to leave full screen and click the middle of the title bar, away from the traffic lights. Escape on the Edit page, and Shift+Esc, are unsafe or do the wrong thing: Escape closes Grok Bot menus and can decline a Codex approval, and Shift+Esc is ChatGPT “Focus Input” and Codex “Clear all unread indicators”. Command+I is only Grok Bot’s Focus prompt and is not on these pages. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
 
 ## Edit — `Edit.tml`
 

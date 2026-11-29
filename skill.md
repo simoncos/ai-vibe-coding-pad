@@ -20,7 +20,7 @@ The configs, the setup process, and this skill are under [CC BY 4.0](https://cre
 
 Companion configs live under `configs/`.
 
-As of 29 November 2026 the Joy-Con was the better of the Joy-Con and Free3 + iPhone setups. A third setup, pure iPhone with no Free3, uses the same two Touch Portal pages. All three stay documented. Do not add Stream Deck or Touch Portal Pro; they were considered and were not purchased.
+As of 29 November 2026 the Joy-Con was the better of the Joy-Con and Free3 + iPhone setups. A third setup, pure iPhone with no Free3, uses the same two Touch Portal pages. All three stay documented. Stream Deck and Touch Portal Pro were considered and were not purchased. They are not setups in this repo. Paying for Touch Portal Pro is a viable way to add Cursor Left and Cursor Right on the iPhone. That was not done, and buying Pro is not a required restore step.
 
 ## Three setups
 
@@ -30,7 +30,8 @@ Setups 1 and 3 share `(main).tml` and `Edit.tml`. Setup 1 also keeps Free3.
 - Joy-Con A/X open the app, wait 400 ms, then send the chord. Phone Grok/Codex Dictate buttons send only the chord and do not foreground the app.
 - Enter and Dictate on both Free3 and the Edit page are redundant in setup 1, and that is fine.
 - Edit-page Delete is tap-by-tap (Backspace, key code 8). Joy-Con B repeats.
-- Phone scroll still works better when the chat composer is not focused.
+- Cursor Left and Cursor Right are Joy-Con only. ZL sends Left Arrow and ZR sends Right Arrow, both with key repeat. Setups 1 and 3 do not have these two keys. The free layout is already two portrait 4×2 pages, the one extra page the free tier allows. Adding them on the iPhone would take a third page or a larger grid, which means paying for Touch Portal Pro. That is a viable path. It was not taken. Do not add a third page, and do not buy Pro as a required step.
+- Input focus is still unsolved. There is no safe automatic blur, and none of the setups adds a Focus or Blur button. Scroll works better when the chat composer is not focused. The workaround is to leave full screen and click the middle of the title bar, away from the traffic lights. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on the pads. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
 
 | | Free3 + iPhone | Joy-Con + InputConfig | Pure iPhone (no Free3) |
 | --- | --- | --- | --- |
@@ -41,6 +42,8 @@ Setups 1 and 3 share `(main).tml` and `Edit.tml`. Setup 1 also keeps Free3.
 | Scroll Up / Down | Main: Page Up / Page Down | Right stick up / down. Left and right unbound | Same Main page |
 | Tab | Main: Tab | Y: Tab | Same Main page |
 | Prev / Next Session | Edit: Option+Up / Option+Down | L / R: Option+Up / Option+Down | Same Edit page |
+| Cursor Left | Not on the iPhone pages | ZL: Left Arrow, key repeat on | Not on the iPhone pages |
+| Cursor Right | Not on the iPhone pages | ZR: Right Arrow, key repeat on | Not on the iPhone pages |
 | Grok Dictate | Edit sends Command+D only. Free3’s Dictate button stays. Overlap is fine | A opens Grok Bot, waits 400 ms, sends Command+D | Command+D only. Does not foreground |
 | Codex Dictate | Edit sends Command+Shift+D only. Karabiner rewrites it to Command+D while Grok Bot is frontmost | X opens ChatGPT.app, waits 400 ms, sends Command+Shift+D directly | Same Edit button. Does not foreground |
 | Delete | Edit: Backspace, tap by tap | B, key repeat on | Same tap-by-tap button |
@@ -64,11 +67,11 @@ Joy-Con A always opens Grok Bot, so pressing A while Codex is frontmost switches
 | Karabiner 17.0.0 | Neither app ships this rule. | Unchanged: only while `com.anysphere.sand` is frontmost, Command+Shift+D → Command+D. That hits the keyboard and the Edit page’s Codex Dictate button, not Joy-Con presses. |
 | Touch Portal pages | Not an application default. | Two free 4×2 pages: Main (desktop) and Edit. |
 
-`configs/codex/keybindings.json` records `Alt+Up` and `Alt+Down` for those two command ids. Command+Option+Left / Right are a previous-page example. Command+Option+[ is a draft example, not an official app default. Older wording that cites `Command+Alt+Left` was showing token style (`Alt`, not `Option`), not a stored binding. The file uses `Up` / `Down`, not `ArrowUp`. `focusMainChat` may remain `Alt+L`; it does not reliably focus Codex. Do not add a Focus button. All three setups use [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Do not replace the user’s keybindings file with the repo copy.
+`configs/codex/keybindings.json` records `Alt+Up` and `Alt+Down` for those two command ids. Command+Option+Left / Right are a previous-page example. Command+Option+[ is a draft example, not an official app default. Older wording that cites `Command+Alt+Left` was showing token style (`Alt`, not `Option`), not a stored binding. The file uses `Up` / `Down`, not `ArrowUp`. `focusMainChat` may remain `Alt+L`; it does not reliably focus Codex. Dictate does not need the composer focused first. Command+I is only Grok Bot’s Focus prompt and is not on the pads. Do not add a Focus or Blur button. All three setups use [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Do not replace the user’s keybindings file with the repo copy.
 
 ## Setup 1 — Free3 + iPhone
 
-Leave HanLinYue Free3 unchanged (Command+Tab, Dictate, Enter) when restoring setup 1. Setup 3 is the same phone pages with no Free3. The free tier is a 4×2 grid plus one extra page, and that extra page is `Edit.tml`. Do not add a third page. Do not buy Pro unless the user explicitly asks.
+Leave HanLinYue Free3 unchanged (Command+Tab, Dictate, Enter) when restoring setup 1. Setup 3 is the same phone pages with no Free3. The free tier is a 4×2 grid plus one extra page, and that extra page is `Edit.tml`. Do not add a third page. Cursor Left and Cursor Right are not on these pages. Adding them would require paying for Touch Portal Pro. That is a viable path, and it was not taken. Do not buy Pro as a required restore step.
 
 ### Tools
 
@@ -175,12 +178,14 @@ Setups 1, 2, and 3 all send Option+Up / Option+Down. Follow the one procedure in
 
 ### 8. What not to automate
 
-There is no safe automatic blur to ship as a keypad button:
+Input focus is still unsolved. There is no safe automatic blur to ship as a keypad button. Do not add a Focus or Blur button.
 
 - Escape closes Grok Bot menus and can decline a Codex approval.
-- Shift+Esc is ChatGPT “Focus Input” and Codex “Clear all unread indicators”.
+- Shift+Esc is ChatGPT “Focus Input” and Codex “Clear all unread indicators”. Escape and Shift+Esc are unsafe or do the wrong thing.
 - Control+F5 often does nothing in these Electron apps, and leaving that mode may require Escape.
 - A computed title-bar click is unsafe or a no-op when the chat window is fullscreen-sized (for example 1920×1080 at (0, 0)).
+- Command+I is only Grok Bot’s Focus prompt, and it is not on the pads.
+- Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
 
 To scroll a transcript, the user can leave full screen, click the middle of the title bar (away from the traffic lights), then use Scroll Up / Down. Scroll still works better when the chat composer is not focused.
 
@@ -194,14 +199,16 @@ Frozen preset: `configs/inputconfig/joy-con-macropad.json`.
 
 - Name: Joy-Con Macropad
 - Id: `876899B1-B8BD-4B66-94ED-8883326EFD52`
-- 18 bindings, `buttonFamily` `nintendo`, pinned to `joycon-pair` / `Joy-Con (L/R)`
-- Exported 28 November 2026, about 23:57 Asia/Shanghai
-- The in-app picture is `configs/inputconfig/joy-con-macropad-layout.png`. Labels there can be truncated. The written keymap in `configs/inputconfig/KEYMAP.md` wins.
+- 20 bindings, `buttonFamily` `nintendo`, pinned to `joycon-pair` / `Joy-Con (L/R)`
+- Matches the live mapping as of 29 November 2026 (Asia/Shanghai). The in-app picture `configs/inputconfig/joy-con-macropad-layout.png` is the 28 November 2026 export (about 23:57 Asia/Shanghai) and predates the trigger mapping: ZL and ZR have no action in that picture. Labels there can be truncated. The written keymap in `configs/inputconfig/KEYMAP.md` wins.
 - A opens `/Applications/Grok Bot.app`, waits 400 ms, sends Command+D. This replaced an earlier tap/hold. Do not put the tap/hold back.
 - X opens `/Applications/ChatGPT.app`, waits 400 ms, sends Command+Shift+D.
 - B is Delete (Backspace) with `keyRepeat` on.
 - Plus is Return. Minus is Escape. L / R are Option+Up / Option+Down.
-- Unbound: ZL, ZR, Capture, Home, stick clicks, right-stick left/right. macOS does not report SL or SR. This preset does not bind motion.
+- ZL is Cursor Left: Left Arrow, HID keyCode 80, `keyRepeat` on, button index 6, section `Triggers`. ZR is Cursor Right: Right Arrow, HID keyCode 79, `keyRepeat` on, button index 7, section `Triggers`. These are digital triggers. Axes 4 and 5 are 0-or-1 copies of the same triggers and are not bound.
+- Stick-axis deadzone is 0.45 on all six stick-axis bindings. `sensitivityMultiplier` stays 1. At 0.3 a light touch could switch Spaces or scroll. D-pad bindings are hats, not axes, and they are unchanged.
+- Unbound: Capture, Home, stick clicks, right-stick left/right. macOS does not report SL or SR. This preset does not bind motion.
+- Input focus is still unsolved on this pad too. Do not add a Focus or Blur button. Page Up / Page Down work better when the chat composer is not focused. Workaround: leave full screen and click the middle of the title bar, away from the traffic lights. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on the pad. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
 - Emergency stop: hold Minus and Plus for 3 seconds (works even if those buttons are remapped), or Deactivate from the menu-bar icon.
 
 Restore on a new Mac is a fresh InputConfig 1.11 import. Follow [`configs/inputconfig/README.md`](configs/inputconfig/README.md):

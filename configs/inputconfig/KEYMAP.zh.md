@@ -2,15 +2,17 @@
 
 # Joy-Con 宏键盘键位
 
-冻结预设，2026-11-28 约 23:57（Asia/Shanghai）从官方 InputConfig 1.11 导出。合体的 Joy-Con (L/R) 按 Switch 的方式双手握，不要横过来。
+冻结预设。它与作者 Mac 上截至 2026-11-29（Asia/Shanghai）的实时 Joy-Con 映射一致。合体的 Joy-Con (L/R) 按 Switch 的方式双手握，不要横过来。
 
-下面的表是准的。InputConfig 截图是应用内布局的主要图片，界面会把一部分标签截断。文末有一张补全措辞的示意图。
+下面的表是准的。InputConfig 截图来自更早的一次导出，2026-11-28 约 23:57（Asia/Shanghai）。那张图早于扳机映射：图里的 ZL 和 ZR 画出来了，没有动作。文末的示意图是当前的完整措辞，包括 ZL 和 ZR。
 
 还原步骤见 [README.zh.md](README.zh.md)。它和 Free3 + iPhone 的差别见[根目录 README](../../README.zh.md) 里的对照表。
 
 ## 应用内布局
 
 ![InputConfig 里 Joy-Con Macropad 预设的布局](joy-con-macropad-layout.png)
+
+这张截图早于 2026-11-29 的扳机映射。图里的 ZL 和 ZR 没有动作。下面的书面键位才是准的。
 
 截图上能看到的内容，包括被界面截断的标签：
 
@@ -27,7 +29,7 @@
 | X — “Open Codex (ChatGPT), wait, then Command+S…” | X 打开 `/Applications/ChatGPT.app`，等待 400 ms，再发送 Command+Shift+D |
 | A — “Open Grok Bot, wait, then Command+D (Dict…” | A 打开 `/Applications/Grok Bot.app`，等待 400 ms，再发送 Command+D |
 | 右摇杆 — Scroll Up (Page Up) +1 | 上是 Page Up。「+1」是 Page Down。左右没有绑定 |
-| ZL、ZR | 画出来了，没有动作。未绑定 |
+| ZL、ZR | 画出来了，没有动作。这是 11 月 28 日的图。实时预设已经绑定它们，见下面的表 |
 | Capture、Home | 在这个视图的底部画出来，没有动作。未绑定 |
 
 截图页脚是 InputConfig 的说明：macOS 不会报告 SL 和 SR；Joy-Con 的体感只在 macOS 报告它时才会被读到。这个预设没有绑定 SL、SR 或体感。
@@ -36,7 +38,7 @@
 
 ## 准键位
 
-18 条绑定。`buttonFamily` 为 `nintendo`。预设钉在合体手柄上（`controllerModel` 为 `joycon-pair`，自定义名称 `Joy-Con (L/R)`）。
+20 条绑定。`buttonFamily` 为 `nintendo`。预设钉在合体手柄上（`controllerModel` 为 `joycon-pair`，自定义名称 `Joy-Con (L/R)`）。
 
 | 控件 | 发送 |
 | --- | --- |
@@ -49,13 +51,15 @@
 | 右摇杆左、右摇杆右 | 未绑定 |
 | L | Option+Up — Prev Session |
 | R | Option+Down — Next Session |
+| ZL | Left Arrow — Cursor Left。按键重复已打开 |
+| ZR | Right Arrow — Cursor Right。按键重复已打开 |
 | Y | Tab |
 | B | Delete（Backspace）。按键重复已打开 |
 | A | 打开 `/Applications/Grok Bot.app`，等待 400 ms，再发送 Command+D（Grok Bot Dictate） |
 | X | 打开 `/Applications/ChatGPT.app`，等待 400 ms，再发送 Command+Shift+D（Codex Dictate） |
 | Plus | Enter（Return） |
 | Minus | Escape |
-| ZL、ZR、Capture、Home、L3、R3 | 未绑定 |
+| Capture、Home、L3、R3 | 未绑定 |
 
 A 以前是点按 / 长按。冻结后的预设改成了上面的「打开应用」宏。保持这样，不要改回去。
 
@@ -68,7 +72,9 @@ A 以前是点按 / 长按。冻结后的预设改成了上面的「打开应用
 - **A。** 打开 `/Applications/Grok Bot.app`（`systemActionKind` 为 `opa`），400 ms 后再点一次带 Left Command 的 D。每一步按住 50 ms。
 - **X。** 打开 `/Applications/ChatGPT.app`，400 ms 后再点一次带 Left Command 和 Left Shift 的 D。每一步按住 50 ms。
 
-导出文件里的摇杆轴：左摇杆 X 是轴 0，左摇杆 Y 是轴 1，右摇杆 Y 是轴 3。方向 `-` 是上或左，`+` 是下或右。死区 0.3。右摇杆 X（轴 2）没有绑定。这些动作旁边存的 USB HID usage id 列在文末，用来对照 JSON。
+ZL 和 ZR 是数字扳机。InputConfig 也会把它们报成轴 4 和轴 5，各是扳机的 0 或 1 副本。实时预设把它们绑成按钮，而不是那两条轴：按钮序号 6（ZL）和按钮序号 7（ZR），分组是 `Triggers`。两条都打开了 `keyRepeat`，和 B（Delete）同一个标志。
+
+导出文件里的摇杆轴：左摇杆 X 是轴 0，左摇杆 Y 是轴 1，右摇杆 Y 是轴 3。方向 `-` 是上或左，`+` 是下或右。六条摇杆轴绑定的死区都是 0.45。`sensitivityMultiplier` 仍是 1。死区在 0.3 时，轻触就会切换 Space 或滚动，所以实时预设用 0.45。方向键是 hat，不是轴，没有改：它们没有死区。右摇杆 X（轴 2）没有绑定。这些动作旁边存的 USB HID usage id 列在文末，用来对照 JSON。
 
 ## 紧急停止
 
@@ -82,6 +88,7 @@ A 以前是点按 / 长按。冻结后的预设改成了上面的「打开应用
 2. Codex（ChatGPT.app）在前台时按 A，会先切到 Grok Bot，再开始 Grok Bot 听写。这是有意的。Codex 听写用 X。映射保持原样。
 3. 即使 Grok Bot 已经在前台，A 仍会等大约 0.4 秒，因为宏总是先打开应用再等待。X 同样要等。
 4. InputConfig 合成的按键事件，Karabiner 可能看不到。因此只在 Grok Bot（`com.anysphere.sand`）前台时把 Command+Shift+D 改成 Command+D 的那条 Karabiner 规则，不会作用在 Joy-Con 上。所以 A 直接发 Command+D，X 直接发 Command+Shift+D。
+5. 输入焦点的问题仍未解决。没有既安全又自动的失焦，这份预设也不加 Focus 或 Blur 按钮。右摇杆的 Page Up / Page Down 在聊天输入框没有焦点时更好用。当前的办法是退出全屏，点标题栏中间（避开红绿灯）。Escape（Minus）和 Shift+Esc 不安全，或做的是别的事：Escape 会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批；Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。Command+I 只是 Grok Bot 的 Focus prompt，这个手柄上没有。Codex 的 `focusMainChat` 不可靠。A 和 X 的听写不需要先让输入框获得焦点。
 
 ## 和另外两套的差别
 
@@ -89,7 +96,9 @@ A 以前是点按 / 长按。冻结后的预设改成了上面的「打开应用
 
 Touch Portal 的 Main 页和这份预设都有 Mission Control、Application Windows、Space Left、Space Right，以及 Scroll Up / Down。Edit 页和这份预设都有会话切换、Delete、Escape、Enter 和 Dictate。Tab 在手机的 Main 页上，在 Joy-Con 上是 Y。
 
-Joy-Con 有、手机没有的：Delete 按住会重复；A 和 X 会打开 Grok Bot 或 Codex，等 400 ms，再发听写和弦。手机上的 Grok Dictate 和 Codex Dictate 只发和弦。
+Joy-Con 有、手机没有的：Delete 按住会重复；A 和 X 会打开 Grok Bot 或 Codex，等 400 ms，再发听写和弦；ZL 和 ZR 发 Cursor Left 和 Cursor Right（Left Arrow 和 Right Arrow），按住也会重复。手机上的 Grok Dictate 和 Codex Dictate 只发和弦。方案 1 和方案 3 没有 Cursor Left，也没有 Cursor Right。
+
+官方免费 Touch Portal 已经是两页竖屏 4×2，也就是免费档允许的那一页额外页面。要在 iPhone 上加上这两个键，就得再加一页或把网格加大，这需要付费购买 Touch Portal Pro。付费买 Pro 也是一条可行的路。这次没有走。Pro 不是当前的方案，也没有购买。Stream Deck 同样考虑过，没有购买。
 
 Joy-Con 没有 Command+Tab。它只留在方案 1 的 Free3 上。纯 iPhone（方案 3）也没有 Command+Tab，改用 Mission Control。
 
@@ -112,11 +121,11 @@ Joy-Con 没有 Command+Tab。它只留在方案 1 的 Free3 上。纯 iPhone（�
 
 `configs/codex/keybindings.json` 对这两条命令只记录 `Alt+Up` 和 `Alt+Down`。Command+Option+Left / Right 是上一页的例子。Command+Option+[ 是 `configs/codex/README.md` 旧稿里的例子，不是应用的官方默认。旧文里的 `Command+Alt+Left` 只是在说明键名写法（用 `Alt` 不用 `Option`），不是文件里存着的绑定。文件用 `Up` / `Down`，不用 `ArrowUp` / `ArrowDown`。三套方案都按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 安装这次改键。不要用仓库里的文件替换用户自己的键位文件。改完之后必须重启 ChatGPT / Codex。
 
-`focusMainChat` 在键位文件里仍是 `Alt+L`。它不能可靠地聚焦 Codex 的输入框。语音输入不需要先聚焦。不要再加 Focus 按钮。Command+I 只是 Grok Bot 的 Focus prompt。
+`focusMainChat` 在键位文件里仍是 `Alt+L`。它不能可靠地聚焦 Codex 的输入框。听写不需要先让输入框获得焦点。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有这个键。输入焦点的问题仍未解决：没有既安全又自动的失焦。不要加 Focus 或 Blur 按钮。
 
 ## 示意图
 
-下面这张图用来补全截图里被截断的标签。上面的截图才是 Simon 导出的应用内布局。在这个布局上，Capture 在左侧方向键的下方，Home 在右侧摇杆的下方。截图把这两个未绑定的键画在画面底部。截图里的手柄画面是 InputConfig 自己的界面（第三方）。
+下面这张图是当前的标注，包括 ZL（Cursor Left）和 ZR（Cursor Right）。上面的截图是 Simon 在 11 月 28 日导出的应用内布局，早于这次扳机映射。在这个布局上，Capture 在左侧方向键的下方，Home 在右侧摇杆的下方。截图把这两个未绑定的键画在画面底部。截图里的手柄画面是 InputConfig 自己的界面（第三方）。
 
 ![带完整动作名称的 Joy-Con 示意图](joy-con-macropad-diagram.svg)
 
@@ -132,6 +141,8 @@ Joy-Con 没有 Command+Tab。它只留在方案 1 的 Free3 上。纯 iPhone（�
 | 3 | X |
 | 4 | L |
 | 5 | R |
+| 6 | ZL（Cursor Left，Left Arrow，按键重复） |
+| 7 | ZR（Cursor Right，Right Arrow，按键重复） |
 | 8 | Minus |
 | 9 | Plus |
 
