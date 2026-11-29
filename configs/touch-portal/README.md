@@ -4,7 +4,7 @@
 
 Live free-tier export: two portrait 4×2 pages. This is the one extra page the free tier allows. Do not add a third page, and do not switch the grid to 2×4 (the free editor stamps “Pro Upgrade Required” on the bottom four buttons). Touch Portal Pro was not purchased, and it is not a setup here.
 
-These pages do not include Cursor Left or Cursor Right. The Joy-Con sends those on ZL and ZR. Adding the two buttons here would require paying for Touch Portal Pro, because the free tier is already using its one extra page (a third page or a larger grid). Paying for Pro is a viable path. It was not taken, and buying Pro is not a required step.
+These pages do not include Cursor Left or Cursor Right. The Joy-Con sends those on ZL and ZR. The free tier is already using its one extra page, so another page or a larger grid would need Touch Portal Pro. Pro is not a setup in this repository, and it was not purchased.
 
 These two pages are the iPhone half of setup 1 (Free3 + iPhone) and the whole of setup 3 (pure iPhone, no Free3).
 
@@ -33,7 +33,7 @@ Each page has one gray page-switch button (`#4B5563`) at the bottom-right.
 | 2 | `Tab` | Tab (9), no modifier |
 | 2 | `Edit` | `GOTO_PAGE_ACTION`, `KEY_PAGE_NAME` `/Edit.tml`. Gray |
 
-Input focus is still unsolved, and it has two layers. There is no safe automatic blur, and these pages do not add a Focus or Blur button. There is another limitation tied to this input focus: it is really the focus of the whole window UI, not only the chat composer. If the window is not focused, scroll up / scroll down does not work. Once that window is focused, scroll still works better when the chat composer is not focused. The workaround for both layers is to leave full screen and click the middle of the title bar, away from the traffic lights: that focuses the window and does not focus the composer. Escape on the Edit page, and Shift+Esc, are unsafe or do the wrong thing: Escape closes Grok Bot menus and can decline a Codex approval, and Shift+Esc is ChatGPT “Focus Input” and Codex “Clear all unread indicators”. Command+I is only Grok Bot’s Focus prompt and is not on these pages. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
+Scroll Up and Scroll Down need the window focused, and they work better when the chat composer is not focused. See [Known limitations](../../README.md#known-limitations) in the root README.
 
 ## Edit — `Edit.tml`
 
@@ -48,7 +48,18 @@ Input focus is still unsolved, and it has two layers. There is no safe automatic
 | 2 | `Enter` | Return (13) |
 | 2 | `Main` | `GOTO_PAGE_ACTION`, `KEY_PAGE_NAME` `/(main).tml`. Gray |
 
-While Grok Bot (`com.anysphere.sand`) is frontmost, the unchanged Karabiner rule rewrites Command+Shift+D to Command+D, so Codex Dictate becomes Grok’s Command+D in that case. The phone never sends Command+Tab. In setup 1 that chord stays on HanLinYue Free3. In setup 3, switch apps with Mission Control. Free3’s own Dictate and Enter overlap the Edit page in setup 1; that redundancy is fine.
+While Grok Bot (`com.anysphere.sand`) is frontmost, the unchanged Karabiner rule rewrites Command+Shift+D to Command+D, so Codex Dictate becomes Grok’s Command+D in that case. The phone never sends Command+Tab. In setup 1 that shortcut stays on HanLinYue Free3. In setup 3, switch apps with Mission Control. Free3’s own Dictate and Enter overlap the Edit page in setup 1; that redundancy is fine.
+
+## Before you edit a page
+
+The root README lists button names and the shortcuts they send. These files are the export. Read this section before changing them.
+
+- Use `KEY_PRESS_ACTION` and the integer codes the official Touch Portal editor exports. Codes in these pages: Control=17, Option=18, Command=157, Shift=16, Up=38, Down=40, Left=37, Right=39, Tab=9, Page Up=33, Page Down=34, D=68, Backspace=8, Escape=27, Return=13. Return is `KEY_KEYCODES` `[13]`, not Java `KeyEvent.VK_ENTER` (`10`). `KEY_PRESS_ACTION_V2` with RawKeyInfo strings was tried and did not fire.
+- Empty cells in the 15×15 `BUTTONS` array must be `{}`, not JSON `null`. `null` makes the page fail to load.
+- `BiT=true` means a transparent background. Colors in the file are not painted. These pages, and the official sample pages, use `BiT=false`.
+- Shape comes from `MAX` and `kGB`, not from margin alone. `MAX=true` on a portrait 4×2 stretches each cell into a tall bar. `MAX=false` with `kGB=false` pins the rows to the top and bottom with a large gap. `MAX=false` with `kGB=true` groups square buttons in the middle. `BTN_MARGIN=6` and `kFM=2` leave a visible gap. Free-tier corners are only the `BiR` switch.
+- Do not switch the grid to 2×4. The free editor stamps “Pro Upgrade Required” on the bottom four buttons. Do not add a third page.
+- Two-word titles keep a newline inside `T` (a JSON `\n` in the export). Keep that newline.
 
 <a id="restore-pages"></a>
 
@@ -70,6 +81,7 @@ The 4.7.1 Intel desktop installer does **not** include the key helper. Extract t
 
 - App: Touch Portal 4.7.1 (Intel DMG)
 - Helper: Touch Portal Services BG 1.1.0 at `~/Documents/TouchPortal/exec/Touch Portal Services BG.app`
+- iPhone client: <https://apps.apple.com/us/app/touch-portal/id1410172542>
 - Official DMG: <https://www.touch-portal.com/downloads/releases/mac/TouchPortalMacRelease.dmg>
   - sha256: `8cb20a9068fe01682b7717cf11270fc1901b930ce6e0969497c4caa392467766`
 - Official helper zip: <https://www.touch-portal.com/updates/v2/data/release/tps_mac_update.zip>

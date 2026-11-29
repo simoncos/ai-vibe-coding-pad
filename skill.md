@@ -20,7 +20,7 @@ The configs, the setup process, and this skill are under the MIT License. Copyri
 
 Companion configs live under `configs/`.
 
-As of 29 November 2026 the Joy-Con was the better of the Joy-Con and Free3 + iPhone setups. A third setup, pure iPhone with no Free3, uses the same two Touch Portal pages. All three stay documented. Stream Deck and Touch Portal Pro were considered and were not purchased. They are not setups in this repo. Paying for Touch Portal Pro is a viable way to add Cursor Left and Cursor Right on the iPhone. That was not done, and buying Pro is not a required restore step.
+How to pick a setup, and why Setup 2 is the more complete option, is in [README.md](README.md#pick-a-setup). All three setups stay documented. This repository uses only the official free Touch Portal tier. Touch Portal Pro is not a setup here and was not purchased. Do not add a third page, and do not add buying Pro or a Stream Deck as a step. Long explanations stay in the README.
 
 ## Three setups
 
@@ -30,7 +30,7 @@ Setups 1 and 3 share `(main).tml` and `Edit.tml`. Setup 1 also keeps Free3.
 - Joy-Con A/X open the app, wait 400 ms, then send the chord. Phone Grok/Codex Dictate buttons send only the chord and do not foreground the app.
 - Enter and Dictate on both Free3 and the Edit page are redundant in setup 1, and that is fine.
 - Edit-page Delete is tap-by-tap (Backspace, key code 8). Joy-Con B repeats.
-- Cursor Left and Cursor Right are Joy-Con only. ZL sends Left Arrow and ZR sends Right Arrow, both with key repeat. Setups 1 and 3 do not have these two keys. The free layout is already two portrait 4×2 pages, the one extra page the free tier allows. Adding them on the iPhone would take a third page or a larger grid, which means paying for Touch Portal Pro. That is a viable path. It was not taken. Do not add a third page, and do not buy Pro as a required step.
+- Cursor Left and Cursor Right are Joy-Con only. ZL sends Left Arrow and ZR sends Right Arrow, both with key repeat. Setups 1 and 3 do not have these two keys. The free layout is already two portrait 4×2 pages, the one extra page the free tier allows. Do not add a third page or a larger grid. The free-tier limit is in the README.
 - Input focus is still unsolved, and it has two layers. There is no safe automatic blur, and none of the setups adds a Focus or Blur button. There is another limitation tied to this input focus: it is really the focus of the whole window UI, not only the chat composer. If the window is not focused, scroll up / scroll down does not work. Once that window is focused, scroll still works better when the chat composer is not focused. The workaround for both layers is to leave full screen and click the middle of the title bar, away from the traffic lights: that focuses the window and does not focus the composer. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on the pads. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
 
 | | Free3 + iPhone | Joy-Con + InputConfig | Pure iPhone (no Free3) |
@@ -71,7 +71,7 @@ Joy-Con A always opens Grok Bot, so pressing A while Codex is frontmost switches
 
 ## Setup 1 — Free3 + iPhone
 
-Leave HanLinYue Free3 unchanged (Command+Tab, Dictate, Enter) when restoring setup 1. Setup 3 is the same phone pages with no Free3. The free tier is a 4×2 grid plus one extra page, and that extra page is `Edit.tml`. Do not add a third page. Cursor Left and Cursor Right are not on these pages. Adding them would require paying for Touch Portal Pro. That is a viable path, and it was not taken. Do not buy Pro as a required restore step.
+Leave HanLinYue Free3 unchanged (Command+Tab, Dictate, Enter) when restoring setup 1. This repository does not include Free3 programming or firmware steps; if Free3 is not already set up that way, use setup 2 or 3. Setup 3 is the same phone pages with no Free3. The free tier is a 4×2 grid plus one extra page, and that extra page is `Edit.tml`. Do not add a third page. Cursor Left and Cursor Right are not on these pages.
 
 ### Tools
 

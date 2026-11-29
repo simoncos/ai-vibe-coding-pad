@@ -27,7 +27,7 @@ L 和 R 发的是 Option+Up 和 Option+Down。ZL（按钮序号 6，分组 Trigg
 
 Codex 要按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 里那一套共用步骤改过，才会跟上 L 和 R 的和弦。不要用仓库里的副本替换 `~/.codex/keybindings.json`。
 
-输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦，这份预设也不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。窗口已经有焦点时，Page Up / Page Down 在聊天输入框没有焦点时更好用。退出全屏，点标题栏中间（避开红绿灯）：这一下让窗口得到焦点，又不把焦点放进输入框。Escape 和 Shift+Esc 不安全，或做的是别的事。Command+I 只是 Grok Bot 的 Focus prompt，这个手柄上没有。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。完整注意项在 [`KEYMAP.zh.md`](KEYMAP.zh.md)。
+Page Up 和 Page Down 需要窗口已获得焦点，聊天输入框没有焦点时更好用。见根目录 README 的[已知限制](../../README.zh.md#known-limitations)。这份预设的 Joy-Con 注意项在 [`KEYMAP.zh.md`](KEYMAP.zh.md)。
 
 ## 配对两只手柄
 

@@ -18,7 +18,7 @@ description: >
 
 配套配置在 `configs/` 下。
 
-截至 2026-11-29，Joy-Con 是 Joy-Con 和 Free3 + iPhone 这两套里当时更好的一套。第三套是纯 iPhone、不用 Free3，用的是同样的两页 Touch Portal。三套都保留。Stream Deck 和 Touch Portal Pro 考虑过，没有购买。它们不是本仓库里的方案。付费购买 Touch Portal Pro，是在 iPhone 上增加 Cursor Left 和 Cursor Right 的一条可行的路。这次没有走，买 Pro 也不是还原时的必做步骤。
+怎么选一套，以及为什么方案 2 更完整，写在 [README.zh.md](README.zh.md#pick-a-setup)。三套都保留。本仓库的 iPhone 布局只用官方免费档 Touch Portal。Touch Portal Pro 不是这里的方案，也没有购买。不要加第三页，也不要把购买 Pro 或 Stream Deck 写成步骤。长说明留在 README。
 
 ## 三套方案
 
@@ -28,7 +28,7 @@ description: >
 - Joy-Con 的 A/X 会打开应用，等 400 ms，再发和弦。手机上的 Grok/Codex Dictate 只发和弦，不会把应用调到前台。
 - Free3 和 Edit 页上都有 Enter 和 Dictate。方案 1 里这是重复的，这样就可以。
 - Edit 页的 Delete 是一次一下（Backspace，键码 8）。Joy-Con 的 B 会重复。
-- Cursor Left 和 Cursor Right 只在 Joy-Con 上。ZL 发 Left Arrow，ZR 发 Right Arrow，按住都会重复。方案 1 和方案 3 没有这两个键。免费布局已经是两页竖屏 4×2，也就是免费档允许的那一页额外页面。要在 iPhone 上加上它们，就得再加一页或把网格加大，这就是付费购买 Touch Portal Pro。那是一条可行的路。这次没有走。不要加第三页，也不要把买 Pro 当成还原的必做步骤。
+- Cursor Left 和 Cursor Right 只在 Joy-Con 上。ZL 发 Left Arrow，ZR 发 Right Arrow，按住都会重复。方案 1 和方案 3 没有这两个键。免费布局已经是两页竖屏 4×2，也就是免费档允许的那一页额外页面。不要加第三页，也不要加大网格。免费档的限制写在 README 里。
 - 输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦，三套方案都不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。窗口已经有焦点时，聊天输入框没有焦点，滚动更好用。当前的办法两层都管用：退出全屏，点标题栏中间（避开红绿灯）。这一下让窗口得到焦点，又不把焦点放进输入框。Escape 和 Shift+Esc 不安全，或做的是别的事。Command+I 只是 Grok Bot 的 Focus prompt，面板上没有这个键。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
 
 | | Free3 + iPhone | Joy-Con + InputConfig | 纯 iPhone（不用 Free3） |
@@ -68,7 +68,7 @@ Joy-Con 的 A 总会打开 Grok Bot，所以 Codex 在前台时按 A 会先切�
 
 ## 方案 1 — Free3 + iPhone
 
-还原方案 1 时不要改翰林阅 Free3（Command+Tab、Dictate、Enter）。方案 3 是同样的手机页面，不用 Free3。免费档是 4×2 再加一页，那一页就是 `Edit.tml`。不要加第三页。这两页上没有 Cursor Left 和 Cursor Right。要加上它们，就得付费购买 Touch Portal Pro。那是一条可行的路，这次没有走。不要把买 Pro 当成还原的必做步骤。
+还原方案 1 时不要改翰林阅 Free3（Command+Tab、Dictate、Enter）。本仓库不包含 Free3 的编程或固件步骤；如果 Free3 还不是这样，用方案 2 或方案 3。方案 3 是同样的手机页面，不用 Free3。免费档是 4×2 再加一页，那一页就是 `Edit.tml`。不要加第三页。这两页上没有 Cursor Left 和 Cursor Right。
 
 ### 工具
 

@@ -4,7 +4,7 @@
 
 当前的免费档导出是两页竖屏 4×2。这就是免费档允许的那一页额外页面。不要再加第三页，也不要把网格改成 2×4（免费编辑器会在下面四个按钮上叠「Pro Upgrade Required」）。没有购买 Touch Portal Pro，它也不是这里的方案。
 
-这两页没有 Cursor Left 和 Cursor Right。Joy-Con 用 ZL 和 ZR 发这两个键。要在这里加上这两个按钮，就得付费购买 Touch Portal Pro，因为免费档已经用掉了那一页额外页面（再加一页，或把网格加大）。付费买 Pro 也是一条可行的路。这次没有走，买 Pro 也不是还原时的必做步骤。
+这两页没有 Cursor Left 和 Cursor Right。Joy-Con 用 ZL 和 ZR 发这两个键。免费档已经用掉了那一页额外页面，所以再加一页或把网格加大，需要 Touch Portal Pro。Pro 不是本仓库里的方案，也没有购买。
 
 这两页是方案 1（Free3 + iPhone）的手机一半，也是方案 3（纯 iPhone，不用 Free3）的全部。
 
@@ -33,7 +33,7 @@
 | 2 | `Tab` | Tab（9），无修饰键 |
 | 2 | `Edit` | `GOTO_PAGE_ACTION`，`KEY_PAGE_NAME` 为 `/Edit.tml`。灰色 |
 
-输入焦点的问题仍未解决，而且有两层。没有既安全又自动的失焦，这两页也不加 Focus 或 Blur 按钮。还有一个局限性跟这个输入焦点有关：其实是整个窗口界面的焦点问题。如果窗口没有 focus，上滑下滑（scroll up / scroll down）其实是不行的。窗口已经有焦点时，聊天输入框没有焦点，滚动更好用。当前的办法两层都管用：退出全屏，点标题栏中间（避开红绿灯）。这一下让窗口得到焦点，又不把焦点放进输入框。Edit 页上的 Escape，以及 Shift+Esc，不安全，或做的是别的事：Escape 会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批；Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators。Command+I 只是 Grok Bot 的 Focus prompt，这两页上没有。Codex 的 `focusMainChat` 不可靠。听写不需要先让输入框获得焦点。
+Scroll Up 和 Scroll Down 需要窗口已获得焦点，聊天输入框没有焦点时更好用。见根目录 README 的[已知限制](../../README.zh.md#known-limitations)。
 
 ## Edit — `Edit.tml`
 
@@ -41,14 +41,25 @@
 | --- | --- | --- |
 | 1 | `Prev\nSession` | Option+Up（18, 38） |
 | 1 | `Next\nSession` | Option+Down（18, 40） |
-| 1 | `Grok\nDictate` | Command+D（157, 68）。只发和弦。不打开、也不把 Grok Bot 调到前台 |
-| 1 | `Codex\nDictate` | Command+Shift+D（157, 16, 68）。只发和弦。不打开、也不把 Codex 调到前台 |
+| 1 | `Grok\nDictate` | Command+D（157, 68）。只发快捷键。不打开、也不把 Grok Bot 调到前台 |
+| 1 | `Codex\nDictate` | Command+Shift+D（157, 16, 68）。只发快捷键。不打开、也不把 Codex 调到前台 |
 | 2 | `Delete` | Backspace（8）。一次按一下。Touch Portal 没有设按键重复 |
 | 2 | `Escape` | Escape（27） |
 | 2 | `Enter` | Return（13） |
 | 2 | `Main` | `GOTO_PAGE_ACTION`，`KEY_PAGE_NAME` 为 `/(main).tml`。灰色 |
 
-Grok Bot（`com.anysphere.sand`）在前台时，未改动的 Karabiner 规则会把 Command+Shift+D 改成 Command+D，所以这时 Codex Dictate 会变成 Grok 的 Command+D。手机从不发送 Command+Tab。方案 1 里这个和弦留在翰林阅 Free3。方案 3 用 Mission Control 切换应用。方案 1 里，Free3 自己的 Dictate 和 Enter 与 Edit 页重复，这样就可以。
+Grok Bot（`com.anysphere.sand`）在前台时，未改动的 Karabiner 规则会把 Command+Shift+D 改成 Command+D，所以这时 Codex Dictate 会变成 Grok 的 Command+D。手机从不发送 Command+Tab。方案 1 里这个快捷键留在翰林阅 Free3。方案 3 用 Mission Control 切换应用。方案 1 里，Free3 自己的 Dictate 和 Enter 与 Edit 页重复，这样就可以。
+
+## 改页面文件之前
+
+根目录 README 写的是按钮名称和它们发送的快捷键。这两个文件是导出结果。改它们之前先读这一节。
+
+- 要用 `KEY_PRESS_ACTION`，以及 Touch Portal 官方编辑器导出的整数键码。这两页里的键码：Control=17，Option=18，Command=157，Shift=16，Up=38，Down=40，Left=37，Right=39，Tab=9，Page Up=33，Page Down=34，D=68，Backspace=8，Escape=27，Return=13。Return 是 `KEY_KEYCODES` `[13]`，不是 Java `KeyEvent.VK_ENTER`（`10`）。`KEY_PRESS_ACTION_V2` 加 RawKeyInfo 字符串试过，按了没反应。
+- 15×15 的 `BUTTONS` 空格必须是 `{}`，不能是 JSON `null`。写成 `null` 会导致页面加载失败。
+- `BiT=true` 表示背景透明。文件里写了颜色也不会画出来。这两页和官方示例页都是 `BiT=false`。
+- 按钮形状由 `MAX` 和 `kGB` 决定，不是只改间距。竖屏 4×2 上 `MAX=true` 会把每格拉成又高又瘦的长条。`MAX=false` 且 `kGB=false` 会把两行钉在屏幕顶和底，中间一条大缝。`MAX=false` 且 `kGB=true` 会把方形按钮收成一簇放在中间。`BTN_MARGIN=6`、`kFM=2` 能看出缝。免费档的圆角只有 `BiR` 开关。
+- 不要改成 2×4。免费编辑器会在下面四个按钮上叠「Pro Upgrade Required」。不要再加第三页。
+- 两个词的标题在 `T` 里保留换行（导出文件中是 JSON 的 `\n`）。保留这个换行。
 
 <a id="restore-pages"></a>
 
@@ -70,6 +81,7 @@ Grok Bot（`com.anysphere.sand`）在前台时，未改动的 Karabiner 规则�
 
 - 应用：Touch Portal 4.7.1（Intel DMG）
 - Helper：Touch Portal Services BG 1.1.0，路径 `~/Documents/TouchPortal/exec/Touch Portal Services BG.app`
+- iPhone 客户端：<https://apps.apple.com/us/app/touch-portal/id1410172542>
 - 官方 DMG：<https://www.touch-portal.com/downloads/releases/mac/TouchPortalMacRelease.dmg>
   - sha256：`8cb20a9068fe01682b7717cf11270fc1901b930ce6e0969497c4caa392467766`
 - 官方 helper zip：<https://www.touch-portal.com/updates/v2/data/release/tps_mac_update.zip>
