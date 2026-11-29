@@ -189,11 +189,11 @@ Self-contained macropad. Hold the fused pair like a Switch, not sideways. Mapper
 
 Preset **Joy-Con Macropad**, id `876899B1-B8BD-4B66-94ED-8883326EFD52`, 20 bindings, `buttonFamily` `nintendo`, pinned to the Joy-Con (L/R) pair. The file matches the live mapping as of 29 November 2026 (Asia/Shanghai): stick-axis deadzone 0.45, and ZL / ZR send Left Arrow / Right Arrow with key repeat. `sensitivityMultiplier` stays 1. D-pad bindings are unchanged.
 
-The written table in [`configs/inputconfig/KEYMAP.md`](configs/inputconfig/KEYMAP.md) is authoritative. Some labels in the screenshot are truncated. The screenshot itself is the 28 November 2026 export (about 23:57 Asia/Shanghai) and predates the trigger mapping, so ZL and ZR have no action in that picture.
+The written table in [`configs/inputconfig/KEYMAP.md`](configs/inputconfig/KEYMAP.md) is authoritative where the UI truncates a label. The screenshot is the current in-app layout: ZL is Cursor Left and ZR is Cursor Right. InputConfig clips ZR’s “repeats while held”, the Codex Command+Shift+D chord, and Space Right’s Control+Right.
 
 ![InputConfig layout of the Joy-Con Macropad preset](configs/inputconfig/joy-con-macropad-layout.png)
 
-The screenshot above predates the 29 November 2026 trigger mapping. ZL and ZR are unbound in the picture. The written keymap is authoritative, and the diagram below shows the current ZL and ZR labels.
+The screenshot above is the current mapping. ZL shows Cursor Left (Left Arrow), repeats while held. ZR shows Cursor Right; the rest of “repeats while held” is clipped. The written keymap is authoritative for the clipped labels. The diagram below spells those labels out in full.
 
 The controller graphic in that screenshot is InputConfig’s own UI (third-party). This repository’s CC BY 4.0 text covers the setup documentation and the preset files, and it does not relicense that UI.
 

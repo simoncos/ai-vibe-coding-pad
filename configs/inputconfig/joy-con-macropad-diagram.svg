@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1210" font-family="Helvetica, Arial, sans-serif">
   <title>Joy-Con Macropad, held like a Switch</title>
-  <desc>Labeled diagram of the Joy-Con Macropad preset as of 29 November 2026. The pair is held like a Switch, not sideways. ZL is Cursor Left and ZR is Cursor Right, both with key repeat. Capture sits below the left directional buttons. Home sits below the right stick. Full action names are in the side panels. Unbound controls are gray. This is a diagram, not a desktop screenshot. The in-app screenshot predates the ZL and ZR mapping.</desc>
+  <desc>Labeled diagram of the Joy-Con Macropad preset as of 29 November 2026. The pair is held like a Switch, not sideways. ZL is Cursor Left and ZR is Cursor Right, both with key repeat. Capture sits below the left directional buttons. Home sits below the right stick. Full action names are in the side panels. Unbound controls are gray. This is a diagram, not a desktop screenshot. The in-app screenshot is the same current mapping; InputConfig clips some labels.</desc>
   <rect width="1520" height="1210" fill="#f4f0ea"/>
   <text x="40" y="46" font-size="28" font-weight="700" fill="#1c1917">Joy-Con Macropad</text>
   <text x="40" y="76" font-size="16" fill="#44403c">Hold the pair like a Switch, not sideways. Live mapping 29 November 2026. InputConfig 1.11.</text>
-  <text x="40" y="100" font-size="14" fill="#57534e">Side panels are the complete labels. The in-app screenshot predates ZL and ZR. Gray means unbound.</text>
+  <text x="40" y="100" font-size="14" fill="#57534e">Side panels are the complete labels. The in-app screenshot clips some of them. Gray means unbound.</text>
 
   <!-- Left labels -->
   <rect x="32" y="124" width="448" height="900" rx="16" fill="#fff" stroke="#e4ddd4"/>
@@ -115,6 +115,6 @@
 
   <text x="40" y="1062" font-size="14" fill="#1c1917">Emergency stop: hold Minus and Plus for 3 seconds (this still works if those buttons are remapped), or choose Deactivate on the menu-bar InputConfig icon.</text>
   <text x="40" y="1088" font-size="14" fill="#44403c">macOS does not report SL or SR, so they are not in this preset. Joy-Con motion is read when macOS reports it; this preset does not bind motion.</text>
-  <text x="40" y="1114" font-size="14" fill="#44403c">The in-app screenshot (joy-con-macropad-layout.png) is from 28 November 2026 and predates this trigger mapping. In that picture ZL and ZR have no action.</text>
-  <text x="40" y="1140" font-size="14" fill="#44403c">This diagram is the 29 November mapping. The written keymap is authoritative. Capture and Home stay unbound. Stick-axis deadzone is 0.45.</text>
+  <text x="40" y="1114" font-size="14" fill="#44403c">The in-app screenshot (joy-con-macropad-layout.png) is the current layout. ZL is Cursor Left and ZR is Cursor Right. InputConfig clips some labels.</text>
+  <text x="40" y="1140" font-size="14" fill="#44403c">This diagram spells out the clipped labels. The written keymap is authoritative. Capture and Home stay unbound. Stick-axis deadzone is 0.45.</text>
 </svg>

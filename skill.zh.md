@@ -197,7 +197,7 @@ Touch Portal 通常要等桌面端重新打开，才会读到外部写入的文�
 - 名称：Joy-Con Macropad
 - Id：`876899B1-B8BD-4B66-94ED-8883326EFD52`
 - 20 条绑定，`buttonFamily` 为 `nintendo`，钉在 `joycon-pair` / `Joy-Con (L/R)`
-- 与截至 2026-11-29（Asia/Shanghai）的实时映射一致。应用内图片 `configs/inputconfig/joy-con-macropad-layout.png` 是 2026-11-28 约 23:57（Asia/Shanghai）的导出，早于扳机映射：图里的 ZL 和 ZR 没有动作。那里的标签可能被截断。以 `configs/inputconfig/KEYMAP.zh.md` 的书面键位为准。
+- 与截至 2026-11-29（Asia/Shanghai）的实时映射一致。应用内图片 `configs/inputconfig/joy-con-macropad-layout.png` 是当前布局：ZL 是 Cursor Left，ZR 是 Cursor Right。InputConfig 会截断一些标签（ZR 的 “repeats while held”、Codex 的 Command+Shift+D，以及 Space Right 的 Control+Right）。以 `configs/inputconfig/KEYMAP.zh.md` 的书面键位为准。
 - A 打开 `/Applications/Grok Bot.app`，等 400 ms，发送 Command+D。这取代了更早的点按 / 长按。不要把点按 / 长按加回去。
 - X 打开 `/Applications/ChatGPT.app`，等 400 ms，发送 Command+Shift+D。
 - B 是 Delete（Backspace），`keyRepeat` 已打开。

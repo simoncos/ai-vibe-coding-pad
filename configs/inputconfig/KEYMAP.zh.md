@@ -4,7 +4,7 @@
 
 冻结预设。它与作者 Mac 上截至 2026-11-29（Asia/Shanghai）的实时 Joy-Con 映射一致。合体的 Joy-Con (L/R) 按 Switch 的方式双手握，不要横过来。
 
-下面的表是准的。InputConfig 截图来自更早的一次导出，2026-11-28 约 23:57（Asia/Shanghai）。那张图早于扳机映射：图里的 ZL 和 ZR 画出来了，没有动作。文末的示意图是当前的完整措辞，包括 ZL 和 ZR。
+下面的表是准的。InputConfig 截图是这份预设当前的应用内布局。ZL 是 Cursor Left，ZR 是 Cursor Right。在这个窗口大小下，InputConfig 的布局视图会截断一些标签：ZR 的 “repeats while held”、Codex 的 Command+Shift+D，以及 Space Right 的 Control+Right。文末的示意图把这些被截断的措辞补全。
 
 还原步骤见 [README.zh.md](README.zh.md)。它和 Free3 + iPhone 的差别见[根目录 README](../../README.zh.md) 里的对照表。
 
@@ -12,12 +12,14 @@
 
 ![InputConfig 里 Joy-Con Macropad 预设的布局](joy-con-macropad-layout.png)
 
-这张截图早于 2026-11-29 的扳机映射。图里的 ZL 和 ZR 没有动作。下面的书面键位才是准的。
+这张截图是当前映射。ZL 是 Cursor Left（Left Arrow），“repeats while held” 在画面上是完整的。ZR 是 Cursor Right（Right Arrow）；屏幕上的那一行被截在 “repeats while h…”。L 是 Prev Session（Option+Up）。R 是 Next Session（Option+Down）。界面把标签截断的地方，以下面的书面键位为准。
 
 截图上能看到的内容，包括被界面截断的标签：
 
 | 屏幕上的标签 | 完整映射 |
 | --- | --- |
+| ZL — Cursor Left (Left Arrow), repeats while held | ZL 发送 Left Arrow。按键重复已打开。这个标签在画面上是完整的 |
+| ZR — “Cursor Right (Right Arrow), repeats while h…” | ZR 发送 Right Arrow。按键重复已打开。被截掉的是 “repeats while held” |
 | L — Prev Session (Option+Up) | L 发送 Option+Up |
 | R — Next Session (Option+Down) | R 发送 Option+Down |
 | − — Escape | Minus 发送 Escape |
@@ -29,7 +31,6 @@
 | X — “Open Codex (ChatGPT), wait, then Command+S…” | X 打开 `/Applications/ChatGPT.app`，等待 400 ms，再发送 Command+Shift+D |
 | A — “Open Grok Bot, wait, then Command+D (Dict…” | A 打开 `/Applications/Grok Bot.app`，等待 400 ms，再发送 Command+D |
 | 右摇杆 — Scroll Up (Page Up) +1 | 上是 Page Up。「+1」是 Page Down。左右没有绑定 |
-| ZL、ZR | 画出来了，没有动作。这是 11 月 28 日的图。实时预设已经绑定它们，见下面的表 |
 | Capture、Home | 在这个视图的底部画出来，没有动作。未绑定 |
 
 截图页脚是 InputConfig 的说明：macOS 不会报告 SL 和 SR；Joy-Con 的体感只在 macOS 报告它时才会被读到。这个预设没有绑定 SL、SR 或体感。
@@ -125,7 +126,7 @@ Joy-Con 没有 Command+Tab。它只留在方案 1 的 Free3 上。纯 iPhone（�
 
 ## 示意图
 
-下面这张图是当前的标注，包括 ZL（Cursor Left）和 ZR（Cursor Right）。上面的截图是 Simon 在 11 月 28 日导出的应用内布局，早于这次扳机映射。在这个布局上，Capture 在左侧方向键的下方，Home 在右侧摇杆的下方。截图把这两个未绑定的键画在画面底部。截图里的手柄画面是 InputConfig 自己的界面（第三方）。
+下面这张图把截图里被截断的标签补全，包括 ZR 的 “repeats while held”。上面的截图是当前的应用内布局。在这个布局上，Capture 在左侧方向键的下方，Home 在右侧摇杆的下方。截图把这两个未绑定的键画在画面底部。截图里的手柄画面是 InputConfig 自己的界面（第三方）。
 
 ![带完整动作名称的 Joy-Con 示意图](joy-con-macropad-diagram.svg)
 

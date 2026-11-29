@@ -4,7 +4,7 @@
 
 Frozen preset. It matches the live Joy-Con mapping on the author’s Mac as of 29 November 2026 (Asia/Shanghai). Hold the fused Joy-Con (L/R) pair like a Switch, not sideways.
 
-The written table below is the authority. The InputConfig screenshot is from the earlier export on 28 November 2026, about 23:57 Asia/Shanghai. That picture predates the trigger mapping: ZL and ZR are drawn there with no action. A supplementary diagram with the current full wording, including ZL and ZR, is at the bottom of this page.
+The written table below is the authority. The InputConfig screenshot is the current in-app layout of this preset. ZL is Cursor Left and ZR is Cursor Right. InputConfig’s layout view clips some labels at this window size: ZR’s “repeats while held”, the Codex Command+Shift+D chord, and Space Right’s Control+Right. A supplementary diagram with those full wordings is at the bottom of this page.
 
 Restore steps: [README.md](README.md). How this sits next to Free3 + iPhone: the comparison table in the [root README](../../README.md).
 
@@ -12,12 +12,14 @@ Restore steps: [README.md](README.md). How this sits next to Free3 + iPhone: the
 
 ![InputConfig layout of the Joy-Con Macropad preset](joy-con-macropad-layout.png)
 
-This screenshot predates the 29 November 2026 trigger mapping. ZL and ZR are drawn in it with no action. The written keymap below is authoritative.
+This screenshot is the current mapping. ZL is Cursor Left (Left Arrow), and the “repeats while held” label is fully visible. ZR is Cursor Right (Right Arrow); the on-screen line is clipped at “repeats while h…”. L is Prev Session (Option+Up). R is Next Session (Option+Down). Where the UI truncates a label, the written keymap below is authoritative.
 
 What the screenshot shows, including labels the UI truncates:
 
 | On-screen label | Full mapping |
 | --- | --- |
+| ZL — Cursor Left (Left Arrow), repeats while held | ZL sends Left Arrow. Key repeat is on. This label is fully visible |
+| ZR — “Cursor Right (Right Arrow), repeats while h…” | ZR sends Right Arrow. Key repeat is on. The clipped words are “repeats while held” |
 | L — Prev Session (Option+Up) | L sends Option+Up |
 | R — Next Session (Option+Down) | R sends Option+Down |
 | − — Escape | Minus sends Escape |
@@ -29,7 +31,6 @@ What the screenshot shows, including labels the UI truncates:
 | X — “Open Codex (ChatGPT), wait, then Command+S…” | X opens `/Applications/ChatGPT.app`, waits 400 ms, then sends Command+Shift+D |
 | A — “Open Grok Bot, wait, then Command+D (Dict…” | A opens `/Applications/Grok Bot.app`, waits 400 ms, then sends Command+D |
 | Right stick — Scroll Up (Page Up) +1 | Up is Page Up. The “+1” is Page Down. Left and right are unbound |
-| ZL, ZR | Drawn, with no action. This is the 28 November picture. The live preset binds them; see the table below |
 | Capture, Home | Drawn along the bottom of this view, with no action. Unbound |
 
 The footer of that screenshot is an InputConfig notice: macOS does not report SL or SR, and Joy-Con motion is read when macOS reports it. This preset does not bind SL, SR, or motion.
@@ -125,7 +126,7 @@ As of 29 November 2026, the Joy-Con was the better of the Joy-Con and Free3 + iP
 
 ## Diagram
 
-The drawing below is the current labeling, including ZL (Cursor Left) and ZR (Cursor Right). The screenshot above is the 28 November in-app layout Simon exported, and it predates the trigger mapping. On this layout, Capture sits below the left directional buttons, and Home sits below the right stick. The screenshot draws those two unbound buttons along the bottom of its view. The controller graphic in the screenshot is InputConfig’s own UI (third-party).
+The drawing below spells out labels the screenshot clips, including ZR’s “repeats while held”. The screenshot above is the current in-app layout. On this layout, Capture sits below the left directional buttons, and Home sits below the right stick. The screenshot draws those two unbound buttons along the bottom of its view. The controller graphic in the screenshot is InputConfig’s own UI (third-party).
 
 ![Labeled Joy-Con diagram with complete action names](joy-con-macropad-diagram.svg)
 

@@ -200,7 +200,7 @@ Frozen preset: `configs/inputconfig/joy-con-macropad.json`.
 - Name: Joy-Con Macropad
 - Id: `876899B1-B8BD-4B66-94ED-8883326EFD52`
 - 20 bindings, `buttonFamily` `nintendo`, pinned to `joycon-pair` / `Joy-Con (L/R)`
-- Matches the live mapping as of 29 November 2026 (Asia/Shanghai). The in-app picture `configs/inputconfig/joy-con-macropad-layout.png` is the 28 November 2026 export (about 23:57 Asia/Shanghai) and predates the trigger mapping: ZL and ZR have no action in that picture. Labels there can be truncated. The written keymap in `configs/inputconfig/KEYMAP.md` wins.
+- Matches the live mapping as of 29 November 2026 (Asia/Shanghai). The in-app picture `configs/inputconfig/joy-con-macropad-layout.png` is the current layout: ZL is Cursor Left and ZR is Cursor Right. InputConfig clips some labels (ZR’s “repeats while held”, the Codex Command+Shift+D chord, and Space Right’s Control+Right). The written keymap in `configs/inputconfig/KEYMAP.md` wins.
 - A opens `/Applications/Grok Bot.app`, waits 400 ms, sends Command+D. This replaced an earlier tap/hold. Do not put the tap/hold back.
 - X opens `/Applications/ChatGPT.app`, waits 400 ms, sends Command+Shift+D.
 - B is Delete (Backspace) with `keyRepeat` on.

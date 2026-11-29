@@ -189,11 +189,11 @@ Grok Bot 原生就是用 Option+Up / Option+Down 切换会话。Codex 的 `previ
 
 预设名 **Joy-Con Macropad**，id `876899B1-B8BD-4B66-94ED-8883326EFD52`，20 条绑定，`buttonFamily` 为 `nintendo`，钉在 Joy-Con (L/R) 上。文件与截至 2026-11-29（Asia/Shanghai）的实时映射一致：摇杆轴死区 0.45，ZL / ZR 发 Left Arrow / Right Arrow，按住重复。`sensitivityMultiplier` 仍是 1。方向键绑定没有改。
 
-[`configs/inputconfig/KEYMAP.zh.md`](configs/inputconfig/KEYMAP.zh.md) 里的表才是准的。截图里有的标签被截断。截图本身是 2026-11-28 约 23:57（Asia/Shanghai）的导出，早于扳机映射，所以图里的 ZL 和 ZR 没有动作。
+界面把标签截断的地方，以 [`configs/inputconfig/KEYMAP.zh.md`](configs/inputconfig/KEYMAP.zh.md) 里的表为准。截图是当前的应用内布局：ZL 是 Cursor Left，ZR 是 Cursor Right。InputConfig 会截断 ZR 的 “repeats while held”、Codex 的 Command+Shift+D，以及 Space Right 的 Control+Right。
 
 ![InputConfig 里 Joy-Con Macropad 预设的布局](configs/inputconfig/joy-con-macropad-layout.png)
 
-上面这张截图早于 2026-11-29 的扳机映射。图里的 ZL 和 ZR 未绑定。书面键位才是准的。下面的示意图标出了当前的 ZL 和 ZR。
+上面这张截图是当前映射。ZL 显示 Cursor Left（Left Arrow），repeats while held。ZR 显示 Cursor Right；“repeats while held” 的后半被截掉。被截断的标签以书面键位为准。下面的示意图把这些标签补全。
 
 这张截图里的手柄画面是 InputConfig 自己的界面（第三方）。本仓库的 CC BY 4.0 覆盖安装说明和预设文件，并不把那个界面重新许可为 CC BY 4.0。
 

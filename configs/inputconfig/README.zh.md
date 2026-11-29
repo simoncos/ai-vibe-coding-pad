@@ -6,7 +6,7 @@
 
 不要用 BetterJoy、AntiMicroX、JoyKeyMapper 或 Karabiner 来映射 Joy-Con。Karabiner 仍属于方案 1，而且只保留 Grok Bot 的键盘规则。它不是 Joy-Con 的映射程序。
 
-这个目录是冻结的预设。它与作者 Mac 上截至 2026-11-29（Asia/Shanghai）的实时 Joy-Con 映射一致。应用内截图是更早的导出，2026-11-28 约 23:57（Asia/Shanghai），早于这次扳机映射。
+这个目录是冻结的预设。它与作者 Mac 上截至 2026-11-29（Asia/Shanghai）的实时 Joy-Con 映射一致。应用内截图是这份预设的当前布局。ZL 和 ZR 标成 Cursor Left 和 Cursor Right。InputConfig 的布局视图会截断一部分标签。
 
 | | |
 | --- | --- |
@@ -19,7 +19,7 @@
 | 导出文件里的 `groupID` | `065AE52F-1D3C-46D4-9AFF-8409C4838971`。这是来源 Mac 上的文件夹 id。这台 Mac 没有同 id 的文件夹时，导入会清掉它，预设显示为未分组。 |
 | 仓库中的文件 | [`joy-con-macropad.json`](joy-con-macropad.json) |
 
-双手拿法与 Switch 相同，不要横过来单手握。键位、注意项和截图见 [`KEYMAP.zh.md`](KEYMAP.zh.md)。书面键位才是准的。截图里的 ZL 和 ZR 仍然没有动作。
+双手拿法与 Switch 相同，不要横过来单手握。键位、注意项和截图见 [`KEYMAP.zh.md`](KEYMAP.zh.md)。界面把标签截断的地方，以书面键位为准。截图是当前映射：ZL 是 Cursor Left，ZR 是 Cursor Right。
 
 六条摇杆轴绑定的死区都是 0.45。`sensitivityMultiplier` 仍是 1。死区在 0.3 时，轻触就会切换 Space 或滚动。方向键是 hat，不是轴，没有改。
 

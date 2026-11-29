@@ -6,7 +6,7 @@ Mapper: official **InputConfig 1.11** from the Mac App Store only (id `677775914
 
 Do not map the Joy-Con with BetterJoy, AntiMicroX, JoyKeyMapper, or Karabiner. Karabiner stays in setup 1, and only as the Grok Bot keyboard rule. It is not the Joy-Con mapper.
 
-This folder is the frozen preset. It matches the live Joy-Con mapping on the author’s Mac as of 29 November 2026 (Asia/Shanghai). The in-app screenshot is the earlier export from 28 November 2026, about 23:57 Asia/Shanghai, and it predates the trigger mapping.
+This folder is the frozen preset. It matches the live Joy-Con mapping on the author’s Mac as of 29 November 2026 (Asia/Shanghai). The in-app screenshot is the current layout of this preset. ZL and ZR are labeled Cursor Left and Cursor Right. Some labels are clipped by InputConfig’s layout view.
 
 | | |
 | --- | --- |
@@ -19,7 +19,7 @@ This folder is the frozen preset. It matches the live Joy-Con mapping on the aut
 | `groupID` in the export | `065AE52F-1D3C-46D4-9AFF-8409C4838971`. That is a folder id on the source Mac. If this Mac has no folder with that id, import clears it and the preset shows ungrouped. |
 | Repo file | [`joy-con-macropad.json`](joy-con-macropad.json) |
 
-Hold the pair like a Switch, not sideways. The keymap, caveats, and screenshot are in [`KEYMAP.md`](KEYMAP.md). The written keymap is authoritative. The screenshot still shows ZL and ZR with no action.
+Hold the pair like a Switch, not sideways. The keymap, caveats, and screenshot are in [`KEYMAP.md`](KEYMAP.md). The written keymap is authoritative where the UI truncates a label. The screenshot shows the current mapping: ZL is Cursor Left and ZR is Cursor Right.
 
 All six stick-axis bindings use deadzone 0.45. `sensitivityMultiplier` stays 1. A light touch at 0.3 could switch Spaces or scroll. D-pad bindings are hats, not axes, and they are unchanged.
 
