@@ -8,25 +8,9 @@ This README is the human documentation. [`skill.md`](skill.md) is an optional ag
 
 ## License
 
-This repository is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The legal text is [LICENSE](LICENSE).
+This repository is licensed under the MIT License. Copyright (c) 2026 Che Zhao. The legal text is [LICENSE](LICENSE). The MIT terms cover this repository’s setup documentation and preset files (the three setups below, and the notes under [`configs/`](configs/README.md)).
 
-Commercial use is allowed.
-
-Attribution applies when you share the licensed material, including modified versions. The licensed material is the setup documentation and the configs in this repository (the three setups below, and the notes under [`configs/`](configs/README.md)).
-
-When you share it:
-
-- Credit **Simon** (GitHub: [simoncos](https://github.com/simoncos)).
-- Link to this repository: <https://github.com/simoncos/mac-control-pad>
-- Link to the license: <https://creativecommons.org/licenses/by/4.0/>
-- Say what you changed, if you changed anything.
-- Do not imply that Simon endorses you or your use.
-
-A copy that leaves the files unchanged can use:
-
-> mac-control-pad by Simon (GitHub: simoncos), https://github.com/simoncos/mac-control-pad, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-
-The controller graphic in [`configs/inputconfig/joy-con-macropad-layout.png`](configs/inputconfig/joy-con-macropad-layout.png) is InputConfig’s own UI, which is third-party. The CC BY 4.0 terms here cover this repository’s setup documentation and preset files. They do not relicense that UI.
+InputConfig screenshots, Touch Portal UI, and Nintendo / Joy-Con hardware photos are third-party and are not licensed as original MIT-licensed material of this repository. The controller graphic in [`configs/inputconfig/joy-con-macropad-layout.png`](configs/inputconfig/joy-con-macropad-layout.png) is InputConfig’s own UI.
 
 ## Three setups
 
@@ -195,7 +179,7 @@ The written table in [`configs/inputconfig/KEYMAP.md`](configs/inputconfig/KEYMA
 
 The screenshot above is the current mapping. ZL shows Cursor Left (Left Arrow), repeats while held. ZR shows Cursor Right; the rest of “repeats while held” is clipped. The written keymap is authoritative for the clipped labels. The diagram below spells those labels out in full.
 
-The controller graphic in that screenshot is InputConfig’s own UI (third-party). This repository’s CC BY 4.0 text covers the setup documentation and the preset files, and it does not relicense that UI.
+The controller graphic in that screenshot is InputConfig’s own UI (third-party). InputConfig screenshots, Touch Portal UI, and Nintendo / Joy-Con hardware photos are third-party and are not licensed as original MIT-licensed material of this repository.
 
 ![Labeled diagram of the same preset, held like a Switch](configs/inputconfig/joy-con-macropad-diagram.svg)
 

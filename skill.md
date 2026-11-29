@@ -16,7 +16,7 @@ description: >
 
 This file is an optional agent skill. It is separate from the human README. People should start at [README.md](README.md) or [README.zh.md](README.zh.md).
 
-The configs, the setup process, and this skill are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribution applies when you share that material, including modified versions. Credit Simon (GitHub: simoncos), link to https://github.com/simoncos/mac-control-pad, link to https://creativecommons.org/licenses/by/4.0/, say what changed, and do not imply endorsement. The controller graphic in the InputConfig screenshot is third-party UI; the README identifies it separately from this license.
+The configs, the setup process, and this skill are under the MIT License. Copyright (c) 2026 Che Zhao. The legal text is [LICENSE](LICENSE). InputConfig screenshots, Touch Portal UI, and Nintendo / Joy-Con hardware photos are third-party and are not licensed as original MIT-licensed material of this repository. The README identifies that third-party material separately from this license.
 
 Companion configs live under `configs/`.
 

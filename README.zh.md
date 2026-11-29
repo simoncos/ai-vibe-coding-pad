@@ -8,25 +8,9 @@
 
 ## 许可
 
-本仓库采用 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)。法律文本是 [LICENSE](LICENSE)。中文权利说明见 <https://creativecommons.org/licenses/by/4.0/deed.zh>。
+本仓库采用 MIT 许可。版权所有 (c) 2026 Che Zhao。法律文本是 [LICENSE](LICENSE)。MIT 条款覆盖本仓库的安装说明和预设文件（下面三套方案，以及 [`configs/`](configs/README.zh.md) 下的说明）。
 
-允许商业使用。
-
-署名适用于分享这些许可材料的时候，包括修改后的版本。许可材料是本仓库的安装说明和配置（下面三套方案，以及 [`configs/`](configs/README.zh.md) 下的说明）。
-
-分享时：
-
-- 注明作者 **Simon**（GitHub：[simoncos](https://github.com/simoncos)）。
-- 链接到本仓库：<https://github.com/simoncos/mac-control-pad>
-- 链接到许可：<https://creativecommons.org/licenses/by/4.0/>
-- 如果做了修改，说明改了什么。
-- 不要让人以为 Simon 认可了你或你的用法。
-
-原样复制、没有改文件时，可以这样写：
-
-> mac-control-pad by Simon (GitHub: simoncos), https://github.com/simoncos/mac-control-pad, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-
-[`configs/inputconfig/joy-con-macropad-layout.png`](configs/inputconfig/joy-con-macropad-layout.png) 里的手柄画面是 InputConfig 自己的界面，属于第三方软件。这里的 CC BY 4.0 覆盖本仓库的安装说明和预设文件，并不把那个界面重新许可为 CC BY 4.0。
+InputConfig 截图、Touch Portal 界面，以及 Nintendo / Joy-Con 硬件照片属于第三方，并不作为本仓库原创的 MIT 许可材料进行许可。[`configs/inputconfig/joy-con-macropad-layout.png`](configs/inputconfig/joy-con-macropad-layout.png) 里的手柄画面是 InputConfig 自己的界面。
 
 ## 三套方案
 
@@ -195,7 +179,7 @@ Grok Bot 原生就是用 Option+Up / Option+Down 切换会话。Codex 的 `previ
 
 上面这张截图是当前映射。ZL 显示 Cursor Left（Left Arrow），repeats while held。ZR 显示 Cursor Right；“repeats while held” 的后半被截掉。被截断的标签以书面键位为准。下面的示意图把这些标签补全。
 
-这张截图里的手柄画面是 InputConfig 自己的界面（第三方）。本仓库的 CC BY 4.0 覆盖安装说明和预设文件，并不把那个界面重新许可为 CC BY 4.0。
+这张截图里的手柄画面是 InputConfig 自己的界面（第三方）。InputConfig 截图、Touch Portal 界面，以及 Nintendo / Joy-Con 硬件照片属于第三方，并不作为本仓库原创的 MIT 许可材料进行许可。
 
 ![同一预设的示意图，双手握法与 Switch 相同](configs/inputconfig/joy-con-macropad-diagram.svg)
 
