@@ -14,7 +14,7 @@ description: >
 
 本文件是可选的 agent skill，和给人读的 README 分开。人应该从 [README.zh.md](README.zh.md) 或 [README.md](README.md) 读起。
 
-配置、安装流程和这份 skill 使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。署名适用于分享这些材料的时候，包括修改后的版本。注明 Simon（GitHub: simoncos），链接到 https://github.com/simoncos/mac-control-pad，链接到 https://creativecommons.org/licenses/by/4.0/，说明改了什么，并且不要暗示作者认可了你的用法。InputConfig 截图里的手柄画面是第三方界面；README 把它和这份许可分开说明。中文权利说明见 https://creativecommons.org/licenses/by/4.0/deed.zh 。
+配置、安装流程和这份 skill 使用 MIT 许可。版权所有 (c) 2026 Che Zhao。法律文本是 [LICENSE](LICENSE)。InputConfig 截图、Touch Portal 界面，以及 Nintendo / Joy-Con 硬件照片属于第三方，并不作为本仓库原创的 MIT 许可材料进行许可。README 把这些第三方内容和这份许可分开说明。
 
 配套配置在 `configs/` 下。
 
