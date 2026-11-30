@@ -5,7 +5,7 @@ description: >
   HanLinYue Free3 plus the official free two-page Touch Portal keypad,
   that same keypad with no Free3, and a two-handed Joy-Con macropad
   on official InputConfig 1.11. Use when restoring any setup, the
-  Karabiner Grok Bot dictation rule, or the Codex session-key remap.
+  Karabiner Grok Bot dictation rule, or the Codex session-key and Steer remap.
   Human docs are README.md and README.zh.md. Do not treat Karabiner
   as a Joy-Con mapper.
 ---
@@ -48,7 +48,7 @@ Setups 1 and 3 share `(main).tml` and `Edit.tml`. Setup 1 also keeps Free3.
 | Codex Dictate | Edit sends Command+Shift+D only. Karabiner rewrites it to Command+D while Grok Bot is frontmost | X opens ChatGPT.app, waits 400 ms, sends Command+Shift+D directly | Same Edit button. Does not foreground |
 | Delete | Edit: Backspace, tap by tap | B, key repeat on | Same tap-by-tap button |
 | Escape | Edit: Escape | Minus: Escape | Same Edit page |
-| Enter | Edit: Return, and Free3 also has Enter | Plus: Return | Edit page only |
+| Enter | Edit: Return, and Free3 also has Enter | Plus: short press Return, fires on release. Hold 3 seconds: Command+Enter (Codex Steer). Hold Plus alone | Edit page only |
 | Command+Tab | Free3 only | Not on the Joy-Con | Not on the pad. Use Mission Control |
 | What has to be running | iPhone, Touch Portal desktop, Services helper, and Free3 | InputConfig and the fused Joy-Con. No phone and no Touch Portal | iPhone, Touch Portal desktop, and the Services helper. No Free3 |
 
@@ -64,10 +64,12 @@ Joy-Con A always opens Grok Bot, so pressing A while Codex is frontmost switches
 | Codex Dictate | Command+Shift+D | Still Command+Shift+D. The Edit page sends it and does not open the app. Joy-Con X sends it after opening ChatGPT.app. |
 | Codex `previousThread` | Not in `configs/codex/keybindings.json`. That file only stores `Alt+Up` for this command. An earlier Touch Portal page in this project sent Command+Option+Left (previous-page example). Command+Option+[ was a draft example in an older `configs/codex/README.md`, not an official app default. | `Alt+Up`. The Edit page and Joy-Con L send Option+Up. |
 | Codex `nextThread` | Not in `configs/codex/keybindings.json`. The same earlier page sent Command+Option+Right (previous-page example). | `Alt+Down`. The Edit page and Joy-Con R send Option+Down. |
+| Codex `composer.steer` | No factory default shortcut. | `CmdOrCtrl+Enter`. Joy-Con Plus sends Command+Enter when held for 3 seconds. A short press of Plus stays Return and fires on release. |
+| Codex `composer.submitInBackground` | Factory default `CmdOrCtrl+Enter`. | `null`. Leaving the factory shortcut in place makes a Plus hold send in the background instead of Steering. |
 | Karabiner 17.0.0 | Neither app ships this rule. | Unchanged: only while `com.anysphere.sand` is frontmost, Command+Shift+D → Command+D. That hits the keyboard and the Edit page’s Codex Dictate button, not Joy-Con presses. |
 | Touch Portal pages | Not an application default. | Two free 4×2 pages: Main (desktop) and Edit. |
 
-`configs/codex/keybindings.json` records `Alt+Up` and `Alt+Down` for those two command ids. Command+Option+Left / Right are a previous-page example. Command+Option+[ is a draft example, not an official app default. Older wording that cites `Command+Alt+Left` was showing token style (`Alt`, not `Option`), not a stored binding. The file uses `Up` / `Down`, not `ArrowUp`. `focusMainChat` may remain `Alt+L`; it does not reliably focus Codex. Dictate does not need the composer focused first. Command+I is only Grok Bot’s Focus prompt and is not on the pads. Do not add a Focus or Blur button. All three setups use [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Do not replace the user’s keybindings file with the repo copy.
+`configs/codex/keybindings.json` records `Alt+Up` and `Alt+Down` for the session command ids, `CmdOrCtrl+Enter` for `composer.steer`, and `null` for `composer.submitInBackground`. Command+Option+Left / Right are a previous-page example. Command+Option+[ is a draft example, not an official app default. Older wording that cites `Command+Alt+Left` was showing token style (`Alt`, not `Option`), not a stored binding. The file uses `Up` / `Down`, not `ArrowUp`. `focusMainChat` may remain `Alt+L`; it does not reliably focus Codex. Dictate does not need the composer focused first. Command+I is only Grok Bot’s Focus prompt and is not on the pads. Do not add a Focus or Blur button. All three setups use [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Do not replace the user’s keybindings file with the repo copy. Restart ChatGPT / Codex after the edit. Do not inject keys into a live chat or an open approval just to try Steer.
 
 ## Setup 1 — Free3 + iPhone
 
@@ -172,9 +174,9 @@ Install the official Touch Portal app from the App Store, join the same Wi-Fi as
 Setups 1, 2, and 3 all send Option+Up / Option+Down. Follow the one procedure in [`configs/codex/README.md`](configs/codex/README.md#install-this-remap):
 
 1. Grok Bot’s native session switch is already Option+Up / Option+Down. Do not edit Grok Bot.
-2. Back up `~/.codex/keybindings.json`. Change only `previousThread` and `nextThread` by command id to `Alt+Up` and `Alt+Down`. Write `Alt`, not `Option`, and `Up` / `Down`, not `ArrowUp`.
+2. Back up `~/.codex/keybindings.json`. Set `previousThread` and `nextThread` to `Alt+Up` and `Alt+Down`. Write `Alt`, not `Option`, and `Up` / `Down`, not `ArrowUp`. Set `composer.steer` to `CmdOrCtrl+Enter` and `composer.submitInBackground` to `null`.
 3. Keep every other entry, including `"key": null` unbindings. Do not replace the user’s file with the repo copy. Command+I is Grok Bot “Focus prompt” only.
-4. Restart ChatGPT / Codex so the keymap is picked up. Do not inject test keys into an open chat or approval.
+4. Restart ChatGPT / Codex so the keymap is picked up. The shortcut applies only after that restart. Do not inject test keys into an open chat or approval.
 
 ### 8. What not to automate
 
@@ -200,16 +202,16 @@ Frozen preset: `configs/inputconfig/joy-con-macropad.json`.
 - Name: Joy-Con Macropad
 - Id: `876899B1-B8BD-4B66-94ED-8883326EFD52`
 - 20 bindings, `buttonFamily` `nintendo`, pinned to `joycon-pair` / `Joy-Con (L/R)`
-- Matches the live mapping as of 29 November 2026 (Asia/Shanghai). The in-app picture `configs/inputconfig/joy-con-macropad-layout.png` is the current layout: ZL is Cursor Left and ZR is Cursor Right. InputConfig clips some labels (ZR’s “repeats while held”, the Codex Command+Shift+D chord, and Space Right’s Control+Right). The written keymap in `configs/inputconfig/KEYMAP.md` wins.
+- Matches the live mapping as of 1 December 2026 (Asia/Shanghai). The in-app picture `configs/inputconfig/joy-con-macropad-layout.png` shows ZL as Cursor Left and ZR as Cursor Right. Plus’s on-screen label is the short press, Enter (Return). The 3-second hold is not drawn on that view. InputConfig clips some labels (ZR’s “repeats while held”, the Codex Command+Shift+D chord, and Space Right’s Control+Right). The written keymap in `configs/inputconfig/KEYMAP.md` wins. The diagram `configs/inputconfig/joy-con-macropad-diagram.svg` writes the short press, the hold, and the 0.55 deadzone.
 - A opens `/Applications/Grok Bot.app`, waits 400 ms, sends Command+D. This replaced an earlier tap/hold. Do not put the tap/hold back.
 - X opens `/Applications/ChatGPT.app`, waits 400 ms, sends Command+Shift+D.
 - B is Delete (Backspace) with `keyRepeat` on.
-- Plus is Return. Minus is Escape. L / R are Option+Up / Option+Down.
+- Plus, short press, is Return and fires on release. Hold Plus for 3 seconds (`holdThresholdMs` 3000) and it sends Command+Enter: Left Command (HID 227) and Return (HID 40) together. That is Codex Steer. The hold is not a macro. Official hold range is 50–5000 ms (https://inputconfig.com/help/hold-and-double-tap). Minus is Escape. L / R are Option+Up / Option+Down. Hold Plus alone. Holding Minus at the same time can deactivate the preset, because official deactivate is still Minus and Plus together for 3 seconds.
 - ZL is Cursor Left: Left Arrow, HID keyCode 80, `keyRepeat` on, button index 6, section `Triggers`. ZR is Cursor Right: Right Arrow, HID keyCode 79, `keyRepeat` on, button index 7, section `Triggers`. These are digital triggers. Axes 4 and 5 are 0-or-1 copies of the same triggers and are not bound.
-- Stick-axis deadzone is 0.45 on all six stick-axis bindings. `sensitivityMultiplier` stays 1. At 0.3 a light touch could switch Spaces or scroll. D-pad bindings are hats, not axes, and they are unchanged.
+- Stick-axis deadzone is 0.55 on all six stick-axis bindings. `sensitivityMultiplier` stays 1. At 0.3 a light touch could switch Spaces or scroll. The live preset used 0.45, and that still felt too sensitive, so on 1 December 2026 the deadzone was raised to 0.55. Raise it further if the sticks are still too lively. D-pad bindings are hats, not axes, and they are unchanged.
 - Unbound: Capture, Home, stick clicks, right-stick left/right. macOS does not report SL or SR. This preset does not bind motion.
 - Input focus is still unsolved on this pad too, and it has two layers. Do not add a Focus or Blur button. There is another limitation tied to this input focus: it is really the focus of the whole window UI, not only the chat composer. If the window is not focused, scroll up / scroll down does not work. Once that window is focused, Page Up / Page Down still work better when the chat composer is not focused. Workaround for both layers: leave full screen and click the middle of the title bar, away from the traffic lights. That focuses the window and does not focus the composer. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on the pad. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
-- Emergency stop: hold Minus and Plus for 3 seconds (works even if those buttons are remapped), or Deactivate from the menu-bar icon.
+- Emergency stop: hold Minus and Plus together for 3 seconds (works even if those buttons are remapped), or Deactivate from the menu-bar icon. Do not hold Minus during the Plus Steer hold.
 
 Restore on a new Mac is a fresh InputConfig 1.11 import. Follow [`configs/inputconfig/README.md`](configs/inputconfig/README.md):
 
@@ -227,6 +229,6 @@ L and R still need the Codex remap in [`configs/codex/README.md`](configs/codex/
 2. Touch Portal pages (setups 1 and 3): [`configs/touch-portal/README.md`](configs/touch-portal/README.md#restore-pages). Quit the desktop, back up the pages folder, copy both `(main).tml` and `Edit.tml`, and move `Input.tml` aside only if you recognize it as this setup’s obsolete page. Relaunch the desktop, leave the Services window open, and refresh the iPhone.
 3. Helper: extract the official zip and move `Touch Portal Services BG.app` into `~/Documents/TouchPortal/exec/`, creating that folder if needed; confirm services start result 0; leave the Services window open.
 4. Permissions: both apps in Accessibility and Input Monitoring; honor Quit & Reopen when it appears.
-5. Codex (setups 1, 2, and 3): [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Back up `~/.codex/keybindings.json`, change only `previousThread` and `nextThread`, keep every other entry including null unbindings, then restart ChatGPT / Codex. Do not replace the user’s file with the repo copy.
+5. Codex (setups 1, 2, and 3): [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Back up `~/.codex/keybindings.json`, set `previousThread` to `Alt+Up`, `nextThread` to `Alt+Down`, `composer.steer` to `CmdOrCtrl+Enter`, and `composer.submitInBackground` to `null`. Keep every other entry including null unbindings, then restart ChatGPT / Codex. Do not inject keys into a live chat or an open approval just to try it. Do not replace the user’s file with the repo copy.
 6. Joy-Con: fresh InputConfig 1.11 import (`configs/inputconfig/README.md`). Pair both controllers, confirm Joy-Con (L/R), keep the A and X open-app steps, and retarget those paths if the apps are not in `/Applications`. Then Activate.
 7. Do not restore `config.properties` or logs, and do not commit the helper `.app`.

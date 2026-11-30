@@ -4,7 +4,7 @@
   "filename": "78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json",
   "name": "Joy-Con Macropad",
   "tag": "Two-handed Switch-style mapping for Grok Bot and Codex",
-  "notes": "Hold the pair like a Switch, not sideways. Left stick and D-pad: Control+Arrows (Mission Control, Application Windows, Spaces). Stick-axis deadzone is 0.45 so a light touch does not switch Spaces or scroll. Right stick up/down: Page Up/Down. Right stick left/right is unbound. L: Option+Up (Prev Session). R: Option+Down (Next Session). ZL: Left Arrow (Cursor Left), repeats while held. ZR: Right Arrow (Cursor Right), repeats while held. Y: Tab. B: Delete (Backspace), repeats while held. A: open Grok Bot, wait, then Command+D (Grok Bot Dictate). X: open ChatGPT, wait, then Command+Shift+D (Codex Dictate). Plus: Enter. Minus: Escape. Capture, Home and stick clicks are unbound. Deactivate from the menu bar InputConfig icon, or hold Minus and Plus for 3 seconds (works even if Minus is remapped).",
+  "notes": "Hold the pair like a Switch, not sideways. Left stick and D-pad: Control+Arrows (Mission Control, Application Windows, Spaces). Stick-axis deadzone is 0.55, raised from 0.45 on 1 December 2026 because 0.45 still felt too sensitive. Raise it further if the sticks are still too lively. Right stick up/down: Page Up/Down. Right stick left/right is unbound. L: Option+Up (Prev Session). R: Option+Down (Next Session). ZL: Left Arrow (Cursor Left), repeats while held. ZR: Right Arrow (Cursor Right), repeats while held. Y: Tab. B: Delete (Backspace), repeats while held. A: open Grok Bot, wait, then Command+D (Grok Bot Dictate). X: open ChatGPT, wait, then Command+Shift+D (Codex Dictate). Plus: short press is Enter (Return) and fires on release; hold Plus for 3 seconds sends Command+Enter (Codex Steer). The hold is not a macro: Left Command (227) and Return (40) together. Minus: Escape. Do not hold Minus during that Plus hold, or Minus+Plus for 3 seconds can deactivate the preset. Capture, Home and stick clicks are unbound. Deactivate from the menu bar InputConfig icon, or hold Minus and Plus together for 3 seconds (works even if Minus is remapped).",
   "groupID": "065AE52F-1D3C-46D4-9AFF-8409C4838971",
   "sortOrder": 0,
   "createdAt": 817571375.1960709,
@@ -55,7 +55,7 @@
               "keyCode": 82
             }
           ],
-          "deadzone": 0.45
+          "deadzone": 0.55
         },
         {
           "id": "3A2EF55B-3857-4C71-9301-A757950394AA",
@@ -78,7 +78,7 @@
               "keyCode": 81
             }
           ],
-          "deadzone": 0.45
+          "deadzone": 0.55
         },
         {
           "id": "DDF2E0B1-9246-43BE-8AA0-CA93CC2A46E7",
@@ -101,7 +101,7 @@
               "keyCode": 80
             }
           ],
-          "deadzone": 0.45
+          "deadzone": 0.55
         },
         {
           "id": "B4AB1A72-98BD-45EB-906E-6853348ADD7E",
@@ -124,7 +124,7 @@
               "keyCode": 79
             }
           ],
-          "deadzone": 0.45
+          "deadzone": 0.55
         },
         {
           "id": "CE12111E-EA38-4B5F-80B2-E104019E2AD1",
@@ -142,7 +142,7 @@
               "keyCode": 75
             }
           ],
-          "deadzone": 0.45
+          "deadzone": 0.55
         },
         {
           "id": "6C26847C-5589-483F-9CF1-179C6DBB0F5A",
@@ -160,7 +160,7 @@
               "keyCode": 78
             }
           ],
-          "deadzone": 0.45
+          "deadzone": 0.55
         },
         {
           "id": "0C076933-27C7-424C-B766-645C972BF9C6",
@@ -307,7 +307,7 @@
         {
           "id": "16C52893-30C4-44DB-B097-FE6331B46F89",
           "section": "Menu buttons",
-          "note": "Enter (Return)",
+          "note": "Enter (Return) on release; hold 3s: Command+Enter (Codex Steer)",
           "input": {
             "type": "btn",
             "index": 9
@@ -315,6 +315,19 @@
           "outputs": [
             {
               "id": "BA13E75F-F15E-4957-97C8-FED7E6084222",
+              "type": "key",
+              "keyCode": 40
+            }
+          ],
+          "holdThresholdMs": 3000,
+          "holdOutputs": [
+            {
+              "id": "5B0196ED-107A-46D2-9E95-BAE6379C40DE",
+              "type": "key",
+              "keyCode": 227
+            },
+            {
+              "id": "14D340B1-F28F-49B9-89D6-70B8A4A40144",
               "type": "key",
               "keyCode": 40
             }
