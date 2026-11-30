@@ -6,7 +6,7 @@ Mapper: official **InputConfig 1.11** from the Mac App Store only (id `677775914
 
 Do not map the Joy-Con with BetterJoy, AntiMicroX, JoyKeyMapper, or Karabiner. Karabiner stays in setup 1, and only as the Grok Bot keyboard rule. It is not the Joy-Con mapper.
 
-This folder is the frozen preset. It matches the live Joy-Con mapping on the author’s Mac as of 29 November 2026 (Asia/Shanghai). The in-app screenshot is the current layout of this preset. ZL and ZR are labeled Cursor Left and Cursor Right. Some labels are clipped by InputConfig’s layout view.
+This folder is the frozen preset. It matches the live Joy-Con mapping on the author’s Mac as of 1 December 2026 (Asia/Shanghai). The in-app screenshot is the layout view of this preset. ZL and ZR are labeled Cursor Left and Cursor Right. Plus’s on-screen label is the short press, Enter (Return). The 3-second hold is not drawn there. Some labels are clipped by InputConfig’s layout view.
 
 | | |
 | --- | --- |
@@ -19,13 +19,13 @@ This folder is the frozen preset. It matches the live Joy-Con mapping on the aut
 | `groupID` in the export | `065AE52F-1D3C-46D4-9AFF-8409C4838971`. That is a folder id on the source Mac. If this Mac has no folder with that id, import clears it and the preset shows ungrouped. |
 | Repo file | [`joy-con-macropad.json`](joy-con-macropad.json) |
 
-Hold the pair like a Switch, not sideways. The keymap, caveats, and screenshot are in [`KEYMAP.md`](KEYMAP.md). The written keymap is authoritative where the UI truncates a label. The screenshot shows the current mapping: ZL is Cursor Left and ZR is Cursor Right.
+Hold the pair like a Switch, not sideways. The keymap, caveats, and screenshot are in [`KEYMAP.md`](KEYMAP.md). The written keymap is authoritative where the UI truncates a label, and for the Plus hold. The screenshot shows ZL as Cursor Left and ZR as Cursor Right. Plus is labeled Enter (Return), the short press.
 
-All six stick-axis bindings use deadzone 0.45. `sensitivityMultiplier` stays 1. A light touch at 0.3 could switch Spaces or scroll. D-pad bindings are hats, not axes, and they are unchanged.
+All six stick-axis bindings use deadzone 0.55. `sensitivityMultiplier` stays 1. A light touch at 0.3 could switch Spaces or scroll. The live preset used 0.45, and that still felt too sensitive, so on 1 December 2026 the deadzone was raised to 0.55. Raise it further if the sticks are still too lively. D-pad bindings are hats, not axes, and they are unchanged.
 
-L and R send Option+Up and Option+Down. ZL (button index 6, section Triggers) sends Left Arrow, Cursor Left. ZR (button index 7, section Triggers) sends Right Arrow, Cursor Right. Both triggers use key repeat, the same flag as B Delete. InputConfig also reports ZL and ZR as axes 4 and 5 (0-or-1 copies). This preset binds the buttons, not those axes. Capture, Home, and stick clicks stay unbound.
+L and R send Option+Up and Option+Down. ZL (button index 6, section Triggers) sends Left Arrow, Cursor Left. ZR (button index 7, section Triggers) sends Right Arrow, Cursor Right. Both triggers use key repeat, the same flag as B Delete. InputConfig also reports ZL and ZR as axes 4 and 5 (0-or-1 copies). This preset binds the buttons, not those axes. Plus (button index 9) sends Return on a short press, and that press fires on release. Holding Plus for 3 seconds (`holdThresholdMs` 3000) sends Command+Enter: Left Command (227) and Return (40) together. That hold is not a macro. Official hold range is 50–5000 ms: <https://inputconfig.com/help/hold-and-double-tap>. Capture, Home, and stick clicks stay unbound.
 
-Codex matches the L and R chords only after the shared remap in [`../codex/README.md`](../codex/README.md#install-this-remap). Do not replace `~/.codex/keybindings.json` with the repo copy.
+Codex matches L, R, and the Plus hold only after the shared remap in [`../codex/README.md`](../codex/README.md#install-this-remap). That remap sets the session keys, sets `composer.steer` to `CmdOrCtrl+Enter`, and sets `composer.submitInBackground` to `null`. Do not replace `~/.codex/keybindings.json` with the repo copy. Restart ChatGPT / Codex after the edit. Do not inject keys into a live chat or an open approval just to try it.
 
 Page Up and Page Down need the window focused, and they work better when the chat composer is not focused. See [Known limitations](../../README.md#known-limitations) in the root README. Joy-Con notes for this preset are in [`KEYMAP.md`](KEYMAP.md).
 
@@ -65,6 +65,6 @@ If either app lives somewhere else, change that Open App path after import. Edit
 
 Only when this Mac already has the preset and the file on disk is still `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`: quit InputConfig, replace that file with [`joy-con-macropad.json`](joy-con-macropad.json), leave the `id` inside the JSON as it is, reopen, and click Activate. A new Mac should use the import above, not this filename.
 
-To stop the preset: choose **Deactivate** on the menu-bar InputConfig icon, or hold **Minus and Plus for 3 seconds**. The hold works even when Minus and Plus are remapped.
+To stop the preset: choose **Deactivate** on the menu-bar InputConfig icon, or hold **Minus and Plus together for 3 seconds**. The hold works even when Minus and Plus are remapped. The Plus Steer hold is also 3 seconds. Hold Plus alone. Holding Minus at the same time can deactivate the preset.
 
 Do not commit the rest of the InputConfig container (version history, `groups.json`, stats, calibration) or any machine-local backup.

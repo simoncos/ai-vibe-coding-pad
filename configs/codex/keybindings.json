@@ -18,5 +18,13 @@
   {
     "command": "nextThread",
     "key": "Alt+Down"
+  },
+  {
+    "command": "composer.steer",
+    "key": "CmdOrCtrl+Enter"
+  },
+  {
+    "command": "composer.submitInBackground",
+    "key": null
   }
 ]
