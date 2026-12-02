@@ -3,12 +3,12 @@
   "id": "876899B1-B8BD-4B66-94ED-8883326EFD52",
   "filename": "78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json",
   "name": "Joy-Con Macropad",
-  "tag": "Two-handed Switch-style mapping for Grok Bot and Codex",
-  "notes": "Hold the pair like a Switch, not sideways. Left stick and D-pad: Control+Arrows (Mission Control, Application Windows, Spaces). Stick-axis deadzone is 0.55, raised from 0.45 on 1 December 2026 because 0.45 still felt too sensitive. Raise it further if the sticks are still too lively. Right stick up/down: Page Up/Down. Right stick left/right is unbound. L: Option+Up (Prev Session). R: Option+Down (Next Session). ZL: Left Arrow (Cursor Left), repeats while held. ZR: Right Arrow (Cursor Right), repeats while held. Y: Tab. B: Delete (Backspace), repeats while held. A: open Grok Bot, wait, then Command+D (Grok Bot Dictate). X: open ChatGPT, wait, then Command+Shift+D (Codex Dictate). Plus: short press is Enter (Return) and fires on release; hold Plus for 3 seconds sends Command+Enter (Codex Steer). The hold is not a macro: Left Command (227) and Return (40) together. Minus: Escape. Do not hold Minus during that Plus hold, or Minus+Plus for 3 seconds can deactivate the preset. Capture, Home and stick clicks are unbound. Deactivate from the menu bar InputConfig icon, or hold Minus and Plus together for 3 seconds (works even if Minus is remapped).",
+  "tag": "Two-handed Switch-style mapping for Grok Bot and Codex. A is one dictation key: short Command+D, hold Command+Shift+D. X is unbound.",
+  "notes": "Hold the pair like a Switch, not sideways. Left stick and D-pad: Control+Arrows (Mission Control, Application Windows, Spaces). Right stick up/down: Page Up/Down. Right stick left/right is unbound. L: Option+Up (Prev Session). R: Option+Down (Next Session). Y: Tab. B: Delete (Backspace), repeats while held. A short press: Command+D (Grok Bot Dictate) into the frontmost app; it does not open or switch apps. Hold A for 450 ms: Command+Shift+D (Codex Dictate). X is unbound. Plus: Enter (fires on release); hold Plus for 3 seconds: Command+Enter (Steer). Minus: Escape. ZL: Left Arrow (cursor left), repeats while held. ZR: Right Arrow (cursor right), repeats while held. Capture, Home and stick clicks are unbound. Deactivate from the menu bar InputConfig icon, or hold Minus and Plus for 3 seconds (works even if Minus is remapped).",
   "groupID": "065AE52F-1D3C-46D4-9AFF-8409C4838971",
   "sortOrder": 0,
   "createdAt": 817571375.1960709,
-  "modifiedAt": 817574247.922045,
+  "modifiedAt": 817894289.042727,
   "isActive": false,
   "buttonFamily": "nintendo",
   "touchpadRegions": [],
@@ -253,38 +253,39 @@
         {
           "id": "A14AC9C4-8F36-482B-BD61-46B1E2B54E59",
           "section": "Buttons",
-          "note": "Open Grok Bot, wait, then Command+D (Dictate)",
+          "note": "Short press: Command+D (Grok Bot Dictate), no app open. Hold 450 ms: Command+Shift+D (Codex Dictate)",
           "input": {
             "type": "btn",
             "index": 1
           },
-          "outputs": [],
-          "macroSteps": [
+          "outputs": [
             {
-              "id": "60F90033-95A0-4CE4-8FA8-BDA7C9DEE359",
-              "action": {
-                "id": "A12515A4-F1D4-4786-BFC8-7610AB385FFE",
-                "type": "sys",
-                "text": "/Applications/Grok Bot.app",
-                "systemActionKind": "opa"
-              },
-              "delayMs": 0,
-              "holdMs": 50,
-              "eventKind": "tap"
+              "id": "B37B2C01-F9A3-43B0-B6ED-C5BFB218C76A",
+              "type": "key",
+              "keyCode": 227
             },
             {
-              "id": "897A0BD9-507C-40CB-8947-B5B0E23CEFAF",
-              "action": {
-                "id": "2BDC9BDD-4016-4CD3-9576-2790EA757D27",
-                "type": "key",
-                "keyCode": 7
-              },
-              "delayMs": 400,
-              "holdMs": 50,
-              "eventKind": "tap",
-              "modifiers": [
-                227
-              ]
+              "id": "82DAC0E2-A476-48FB-AA93-BA7B1734B6C3",
+              "type": "key",
+              "keyCode": 7
+            }
+          ],
+          "holdThresholdMs": 450,
+          "holdOutputs": [
+            {
+              "id": "49FAC107-7DB0-4111-B338-9170AB0C0018",
+              "type": "key",
+              "keyCode": 227
+            },
+            {
+              "id": "40B015DB-1C11-4D1E-8102-8FA706DC7977",
+              "type": "key",
+              "keyCode": 225
+            },
+            {
+              "id": "6DFA644B-ACAB-4B4B-9242-EDCADC66B7C6",
+              "type": "key",
+              "keyCode": 7
             }
           ]
         },
@@ -307,7 +308,7 @@
         {
           "id": "16C52893-30C4-44DB-B097-FE6331B46F89",
           "section": "Menu buttons",
-          "note": "Enter (Return) on release; hold 3s: Command+Enter (Codex Steer)",
+          "note": "Enter (Return). Hold 3 seconds for Command+Enter (Steer)",
           "input": {
             "type": "btn",
             "index": 9
@@ -322,12 +323,12 @@
           "holdThresholdMs": 3000,
           "holdOutputs": [
             {
-              "id": "5B0196ED-107A-46D2-9E95-BAE6379C40DE",
+              "id": "6B968D1D-5501-474D-8A92-E30064F86E41",
               "type": "key",
               "keyCode": 227
             },
             {
-              "id": "14D340B1-F28F-49B9-89D6-70B8A4A40144",
+              "id": "4C06E8EB-7016-4807-BB6D-4AB01803BC4A",
               "type": "key",
               "keyCode": 40
             }
@@ -393,6 +394,40 @@
           ]
         },
         {
+          "id": "792F9F4A-B8FF-4E3E-8212-ABC2EFB7382B",
+          "section": "Triggers",
+          "note": "Cursor Left (Left Arrow), repeats while held",
+          "input": {
+            "type": "btn",
+            "index": 6
+          },
+          "outputs": [
+            {
+              "id": "8B22E00E-9B65-4A0B-9213-6D96EFB0C033",
+              "type": "key",
+              "keyCode": 80
+            }
+          ],
+          "keyRepeat": true
+        },
+        {
+          "id": "C7CDEA24-E054-4452-B34B-BB723B3A2C49",
+          "section": "Triggers",
+          "note": "Cursor Right (Right Arrow), repeats while held",
+          "input": {
+            "type": "btn",
+            "index": 7
+          },
+          "outputs": [
+            {
+              "id": "F00262DB-8C47-4244-A67F-3BE4E15D1F55",
+              "type": "key",
+              "keyCode": 79
+            }
+          ],
+          "keyRepeat": true
+        },
+        {
           "id": "17D0B087-7467-410C-93F4-F776842F0640",
           "section": "Menu buttons",
           "note": "Escape",
@@ -407,79 +442,6 @@
               "keyCode": 41
             }
           ]
-        },
-        {
-          "id": "932DAB7A-D87C-44F6-A4B9-2AEA6E41ECB4",
-          "section": "Buttons",
-          "note": "Open Codex (ChatGPT), wait, then Command+Shift+D (Dictate)",
-          "input": {
-            "type": "btn",
-            "index": 3
-          },
-          "outputs": [],
-          "macroSteps": [
-            {
-              "id": "416B9726-5403-41F2-BEB5-9C759209E4DF",
-              "action": {
-                "id": "64171049-8E70-45B5-BDC2-B69C8083BDC9",
-                "type": "sys",
-                "text": "/Applications/ChatGPT.app",
-                "systemActionKind": "opa"
-              },
-              "delayMs": 0,
-              "holdMs": 50,
-              "eventKind": "tap"
-            },
-            {
-              "id": "2C9401CD-3FA6-4634-9DD8-5DFAF9A53913",
-              "action": {
-                "id": "27EE51F3-4938-4894-A85B-C13B5713D591",
-                "type": "key",
-                "keyCode": 7
-              },
-              "delayMs": 400,
-              "holdMs": 50,
-              "eventKind": "tap",
-              "modifiers": [
-                227,
-                225
-              ]
-            }
-          ]
-        },
-        {
-          "id": "BF622EDF-19F9-4CFE-8405-2D4EF7CB332F",
-          "section": "Triggers",
-          "note": "Cursor Left (Left Arrow), repeats while held",
-          "input": {
-            "type": "btn",
-            "index": 6
-          },
-          "outputs": [
-            {
-              "id": "954F8F88-20CF-4137-9A15-86781671469C",
-              "type": "key",
-              "keyCode": 80
-            }
-          ],
-          "keyRepeat": true
-        },
-        {
-          "id": "2F8DF327-8129-42BF-B915-CF375791319D",
-          "section": "Triggers",
-          "note": "Cursor Right (Right Arrow), repeats while held",
-          "input": {
-            "type": "btn",
-            "index": 7
-          },
-          "outputs": [
-            {
-              "id": "5A5B632F-E3F4-403C-B62B-566946B5AFFF",
-              "type": "key",
-              "keyCode": 79
-            }
-          ],
-          "keyRepeat": true
         }
       ]
     }

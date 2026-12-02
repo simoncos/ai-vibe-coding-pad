@@ -14,7 +14,7 @@
 - 已经有翰林阅 Free3 和 iPhone → [方案 1](#setup-1)
 - 只有 iPhone → [方案 3](#setup-3)
 
-方案 2 是更完整的一套。ZL 和 ZR 发送光标左、光标右，按住会重复。A 和 X 可以把目标应用调到前台。它不需要 iPhone 和 Mac 在同一个 Wi-Fi。
+方案 2 是更完整的一套。ZL 和 ZR 发送光标左、光标右，按住会重复。A 是一个听写键：短按发 Command+D，按住 A 450 ms 发 Command+Shift+D。X 未绑定。它不需要 iPhone 和 Mac 在同一个 Wi-Fi。
 
 | | 方案 1 — Free3 + iPhone | 方案 2 — Joy-Con | 方案 3 — 只有 iPhone |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@
 
 本仓库采用 MIT 许可。版权所有 (c) 2026 Che Zhao。法律文本是 [LICENSE](LICENSE)。MIT 条款覆盖本仓库的安装说明和预设文件（下面三套方案，以及 [`configs/`](configs/README.zh.md) 下的说明）。
 
-InputConfig 截图、Touch Portal 界面，以及 Nintendo / Joy-Con 硬件照片属于第三方，并不作为本仓库原创的 MIT 许可材料进行许可。[`configs/inputconfig/joy-con-macropad-layout.png`](configs/inputconfig/joy-con-macropad-layout.png) 里的手柄画面是 InputConfig 自己的界面。
+InputConfig 的应用界面、Touch Portal 界面，以及 Nintendo / Joy-Con 硬件照片属于第三方，并不作为本仓库原创的 MIT 许可材料进行许可。[`configs/inputconfig/joy-con-macropad-diagram.svg`](configs/inputconfig/joy-con-macropad-diagram.svg) 里的示意图是为本仓库画的。这份预设不含 InputConfig 截图。
 
 <a id="three-setups"></a>
 
@@ -50,7 +50,7 @@ InputConfig 截图、Touch Portal 界面，以及 Nintendo / Joy-Con 硬件照�
 方案 1 和方案 3 用同一套两页 Touch Portal。方案 1 另外保留翰林阅 Free3。方案 2 是 Joy-Con。
 
 - **Command+Tab** 只在 Free3 上。Joy-Con 没有。只有 iPhone 的方案也没有；切换应用用 Mission Control。
-- **Joy-Con 的 Dictate**（A / X）会打开应用，等 400 ms，再发快捷键。手机上的 Grok Dictate 和 Codex Dictate 只发快捷键，不会把应用调到前台。
+- **Joy-Con 的 Dictate** 是 A。短按向已经在前台的应用发 Command+D。按住 A 450 ms 发 Command+Shift+D。X 未绑定。手机上的 Grok Dictate 和 Codex Dictate 各自只发自己的快捷键，发给已经在前台的应用。
 - **Enter 和 Dictate** 在 Free3 和 Edit 页上都有。方案 1 里这是重复的，这样就可以。
 - **Delete**：Edit 页每次只发一下（Backspace）。Touch Portal 没有设按键重复。Joy-Con 的 B 会重复，并跟随系统的重复延迟和间隔。
 - **Cursor Left 和 Cursor Right** 只在 Joy-Con 上。ZL 发 Left Arrow，ZR 发 Right Arrow，按住都会重复。iPhone 页面上没有这两个键。
@@ -69,8 +69,8 @@ InputConfig 截图、Touch Portal 界面，以及 Nintendo / Joy-Con 硬件照�
 | Next Session | Edit：Option+Down | R：Option+Down | 同一个 Edit 页 |
 | Cursor Left | iPhone 页面上没有 | ZL：Left Arrow，按键重复打开 | iPhone 页面上没有 |
 | Cursor Right | iPhone 页面上没有 | ZR：Right Arrow，按键重复打开 | iPhone 页面上没有 |
-| Grok Dictate | Edit 只发 Command+D。Free3 自己的 Dictate 按钮不改。重复是可以的 | A 打开 Grok Bot，等 400 ms，发 Command+D | Edit 只发 Command+D。不会把 Grok Bot 调到前台 |
-| Codex Dictate | Edit 只发 Command+Shift+D。不会把 Codex 调到前台。若 Grok Bot 在前台，Karabiner 会把这个快捷键改成 Command+D | X 打开 ChatGPT.app，等 400 ms，直接发 Command+Shift+D | 与方案 1 同一个 Edit 按钮。不会把 Codex 调到前台 |
+| Grok Dictate | Edit 只发 Command+D。Free3 自己的 Dictate 按钮不改。重复是可以的 | A 短按：向当前前台应用发 Command+D。按住 A 450 ms：Command+Shift+D（Codex Dictate）。X 未绑定 | Edit 只向当前前台应用发 Command+D |
+| Codex Dictate | Edit 只向当前前台应用发 Command+Shift+D。若 Grok Bot 在前台，Karabiner 会把这个快捷键改成 Command+D | 同一个 A 的 450 ms 长按发 Command+Shift+D。Karabiner 不改写这次 Joy-Con 长按。X 未绑定 | 与方案 1 同一个 Edit 按钮，发给当前前台应用 |
 | Delete | Edit：Backspace，一次一下 | B：Backspace，按键重复打开 | 与 Edit 页相同，一次一下 |
 | Escape | Edit：Escape | Minus：Escape | 同一个 Edit 页 |
 | Enter | Edit：Return。Free3 上也有 Enter。重复是可以的 | Plus：短按 Return，在松开时发出。按住 3 秒：Command+Enter（Codex Steer）。只按住 Plus | 只有 Edit 页 |
@@ -88,7 +88,9 @@ Scroll Up 和 Scroll Down 作用在已获得焦点的窗口上。窗口没有焦
 
 不要用 Escape 来失焦。它会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批。也不要用 Shift+Esc：在 ChatGPT 里它是 “Focus Input”，在 Codex 里它是 “Clear all unread indicators”。窗口是全屏大小时，按算出来的坐标去点标题栏不安全。Control+F5 在这些应用里经常没有反应。
 
-听写不需要先让输入框获得焦点。
+听写不需要先让输入框获得焦点。在 Joy-Con 上，这个听写键是 A：短按是 Command+D，按住 A 450 ms 是 Command+Shift+D。前台应用收到这个和弦。
+
+InputConfig 没有按「当前前台应用」拆开的单条绑定条件，所以同一颗实体键始终发出同一个和弦。别的应用要跟上这只手柄，靠的是那个应用自己的快捷键。Joy-Con 预设没有为 WorkBuddy 或 ZCode 改过。L 和 R 仍是 Option+Up 和 Option+Down。这两个应用自己把上一个任务 / 下一个任务改成这组和弦之后，L 和 R 才用来切换任务。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。Grok Bot 和 Codex 没有发现同样会在输入框有焦点时忽略会话切换。对这两个应用，更熟悉的焦点限制是窗口不在前台，以及输入框有焦点时的 Page Up / Page Down。
 
 本仓库没有 Focus 或 Blur 按钮，也不建议加一个，因为没有既安全又自动的失焦办法。Command+I 只是 Grok Bot 的 Focus prompt，三套面板上都没有。Codex 的 `focusMainChat` 不能可靠地让输入框获得焦点。
 
@@ -98,15 +100,15 @@ Scroll Up 和 Scroll Down 作用在已获得焦点的窗口上。窗口没有焦
 
 | | 应用的默认快捷键 | 本仓库发送的 |
 | --- | --- | --- |
-| Grok Bot Dictate | Command+D。应用内不能改。 | Command+D。Joy-Con 的 A 会打开 Grok Bot，等 400 ms，再发送。iPhone 上的按钮只发 Command+D。 |
+| Grok Bot Dictate | Command+D。应用内不能改。 | Command+D。Joy-Con 的 A 短按就发给前台应用。iPhone 上的按钮只发 Command+D。 |
 | Grok Bot Focus prompt | Command+I | 不发送。见[已知限制](#known-limitations)。 |
 | Grok Bot 上一个 / 下一个会话 | Option+Up / Option+Down | 同一组快捷键。Touch Portal 的 Prev/Next Session 和 Joy-Con 的 L/R 发的就是这组键。 |
-| Codex Dictate | Command+Shift+D | Command+Shift+D。Joy-Con 的 X 会打开 ChatGPT.app，等 400 ms，再发送。iPhone 上的按钮只发这个快捷键。Grok Bot（`com.anysphere.sand`）在前台时，Karabiner 会把键盘或 Touch Portal 的 Command+Shift+D 改成 Command+D。它不改写 Joy-Con 的按键。 |
+| Codex Dictate | Command+Shift+D | Command+Shift+D。Joy-Con 的 A 按住 450 ms 就发送它。X 未绑定。iPhone 上的按钮只发这个快捷键。Grok Bot（`com.anysphere.sand`）在前台时，Karabiner 会把键盘或 Touch Portal 的 Command+Shift+D 改成 Command+D。它不改写 Joy-Con 的按键。这是 2026-12-02 实测的。 |
 | Codex 上一个会话（`previousThread`） | 本仓库没有核实官方默认。 | Option+Up。按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap) 把这条命令设成 `Alt+Up` 之后，Edit 页和 Joy-Con 的 L 发 Option+Up。 |
 | Codex 下一个会话（`nextThread`） | 本仓库没有核实官方默认。 | Option+Down。同一步骤把这条命令设成 `Alt+Down` 之后，Edit 页和 Joy-Con 的 R 发 Option+Down。 |
 | Codex Steer（`composer.steer`） | 没有出厂快捷键。 | Command+Enter。按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap) 把 `composer.steer` 设成 `CmdOrCtrl+Enter` 之后，Joy-Con 的 Plus 按住 3 秒就发这个和弦。Plus 短按仍是 Return，并且在松开时发出。 |
 | Codex 后台发送（`composer.submitInBackground`） | Command+Enter（`CmdOrCtrl+Enter`）。 | 解除绑定（`null`）。出厂快捷键正是 Command+Enter，所以以前按住 Plus 会有反应，但并不是 Steer：它把消息发到了后台。 |
-| Karabiner 17.0.0 | 两个应用都不自带这条规则。 | 仅当 Grok Bot（`com.anysphere.sand`）在前台时，把 Command+Shift+D 改写成 Command+D。这覆盖键盘，以及 Edit 页的 Codex Dictate 按钮。它不覆盖 Joy-Con。 |
+| Karabiner 17.0.0 | 两个应用都不自带这条规则。 | 仅当 Grok Bot（`com.anysphere.sand`）在前台时，把 Command+Shift+D 改写成 Command+D。这覆盖键盘，以及 Edit 页的 Codex Dictate 按钮。它不覆盖 Joy-Con。2026-12-02 实测：Karabiner 看不到 InputConfig 的 Joy-Con 事件，所以 A 是短按加 450 ms 长按，而不是交给 Karabiner 去改写的一个和弦。 |
 
 写在 Codex 文件里的记号是 `Alt` 而不是 `Option`，是 `Up` / `Down` 而不是 `ArrowUp` / `ArrowDown`。Steer 写成 `CmdOrCtrl+Enter`。三套方案共用 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不要用本仓库里的副本替换用户自己的 `~/.codex/keybindings.json`。如果那个文件里已经有 `focusMainChat` 为 `Alt+L`，这一条也不能可靠地让 Codex 输入框获得焦点。见[已知限制](#known-limitations)。改完键位文件后要重启 ChatGPT / Codex。不要为了试 Steer，往正在进行的对话或一条打开的审批里注入按键。
 
@@ -209,30 +211,24 @@ Scroll Up 和 Scroll Down 作用在已获得焦点的窗口上。窗口没有焦
 
 合体 Joy-Con 配对需要 macOS 13 或更新版本。两只都连上之后，这个系统可以出现合体的 Joy-Con Pair。本预设钉在那个设备上：`controllerModel` 为 `joycon-pair`，自定义名称 `Joy-Con (L/R)`。
 
-预设名 **Joy-Con Macropad**，id `876899B1-B8BD-4B66-94ED-8883326EFD52`，20 条绑定，`buttonFamily` 为 `nintendo`。文件与截至 2026-12-01（Asia/Shanghai）的实时映射一致：摇杆轴死区 0.55，ZL / ZR 发 Left Arrow / Right Arrow，按住重复；Plus 短按发 Return（在松开时发出），按住 3 秒发 Command+Enter（Codex Steer）。`sensitivityMultiplier` 仍是 1。方向键绑定没有改。死区原来是 0.45，仍然偏灵敏，所以提到 0.55。如果摇杆还是太灵，可以再调高。
+预设名 **Joy-Con Macropad**，id `876899B1-B8BD-4B66-94ED-8883326EFD52`，19 条绑定，`buttonFamily` 为 `nintendo`。文件与截至 2026-12-02（Asia/Shanghai）的实时映射一致：摇杆轴死区 0.55，ZL / ZR 发 Left Arrow / Right Arrow，按住重复；Plus 短按发 Return（在松开时发出），按住 3 秒发 Command+Enter（Codex Steer）；A 是一个听写键。A 短按发 Command+D。按住 A 450 ms 发 Command+Shift+D。450 ms 是 InputConfig 常用的长按窗口，和内置的 Modifier Holds 预设相同。它不是 Plus 的 3 秒 Steer 长按。X 未绑定。`sensitivityMultiplier` 仍是 1。方向键绑定没有改。死区原来是 0.45，仍然偏灵敏，所以在 2026-12-01 提到 0.55。如果摇杆还是太灵，可以再调高。
 
-界面把标签截断的地方，以及 Plus 的长按，以 [`configs/inputconfig/KEYMAP.zh.md`](configs/inputconfig/KEYMAP.zh.md) 里的表为准。截图是应用内布局：ZL 是 Cursor Left，ZR 是 Cursor Right。Plus 在画面上的标签是短按，Enter (Return)。3 秒长按在那个视图里不是第二个控件。InputConfig 会截断 ZR 的 “repeats while held”、Codex 的 Command+Shift+D，以及 Space Right 的 Control+Right。
+InputConfig 布局视图把标签截断的地方，以及两处长按，以 [`configs/inputconfig/KEYMAP.zh.md`](configs/inputconfig/KEYMAP.zh.md) 里的表为准。那个视图显示一行的短按标签。Plus 显示为 Enter (Return)。A 的 450 ms 长按和 Plus 的 3 秒长按在那个视图里不是第二个控件。这个目录没有这份导出的应用内截图。下面的示意图写出完整标签，包括 A 的短按、A 的 450 ms 长按、未绑定的 X、Plus 的短按、Command+Enter 长按，以及 0.55 的死区。示意图是为本仓库画的。
 
-![InputConfig 里 Joy-Con Macropad 预设的布局](configs/inputconfig/joy-con-macropad-layout.png)
+![Joy-Con Macropad 预设的示意图，双手握法与 Switch 相同](configs/inputconfig/joy-con-macropad-diagram.svg)
 
-上面这张截图是应用内布局。ZL 显示 Cursor Left（Left Arrow），repeats while held。ZR 显示 Cursor Right；“repeats while held” 的后半被截掉。Plus 显示 Enter (Return)，那是短按。被截断的标签和 3 秒长按以书面键位为准。下面的示意图把这些标签补全，包括短按、Command+Enter 长按，以及 0.55 的死区。
-
-这张截图里的手柄画面是 InputConfig 自己的界面（第三方）。InputConfig 截图、Touch Portal 界面，以及 Nintendo / Joy-Con 硬件照片属于第三方，并不作为本仓库原创的 MIT 许可材料进行许可。
-
-![同一预设的示意图，双手握法与 Switch 相同](configs/inputconfig/joy-con-macropad-diagram.svg)
-
-紧急停止：同时按住 Minus 和 Plus 3 秒（即使这两个键已经绑成别的功能，长按仍然有效），或在菜单栏 InputConfig 图标里选 Deactivate。Plus 的 Steer 长按也是这三秒。只按住 Plus。同时按住 Minus 时，预设可能会被停用。
+紧急停止：同时按住 Minus 和 Plus 3 秒（即使这两个键已经绑成别的功能，长按仍然有效），或在菜单栏 InputConfig 图标里选 Deactivate。Plus 的 Steer 长按也是这三秒。只按住 Plus。同时按住 Minus 时，预设可能会被停用。A 的听写长按是 450 ms，不用 Minus。
 
 全新导入会分配一个新的预设 id。导出文件里的文件名和 `groupID` 属于导出那台机器，导入不会保留。完整的导入说明：[`configs/inputconfig/README.zh.md`](configs/inputconfig/README.zh.md)。
 
-A 打开 `/Applications/Grok Bot.app`，等 400 ms，再发 Command+D。X 打开 `/Applications/ChatGPT.app`，等 400 ms，再发 Command+Shift+D。L 和 R 发的是 Option+Up / Option+Down。按住 Plus 3 秒发 Command+Enter，Codex 改键之后这才是 Steer。Codex 仍要走 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。InputConfig 每次启动都没有激活的预设。
+A 短按向已经在前台的应用发 Command+D。按住 A 450 ms 发 Command+Shift+D。X 未绑定。L 和 R 发的是 Option+Up / Option+Down。按住 Plus 3 秒发 Command+Enter，Codex 改键之后这才是 Steer。Codex 仍要走 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。InputConfig 每次启动都没有激活的预设。
 
 Joy-Con 的注意项：
 
-- A 总会打开 Grok Bot。Codex 在前台时按 A，会先切到 Grok Bot，再开始 Grok Bot 听写。这是有意的。Codex 听写用 X。
-- 如果 Grok Bot 是因为上半部分被点过而失焦，A 不一定能把它带回前台。
-- 即使目标应用已经在前台，A 和 X 也会等大约 0.4 秒，因为宏里有「先打开应用」。
-- Karabiner 可能看不到 InputConfig 合成的按键。所以 A 和 X 直接发各自应用的听写快捷键。
+- A 把和弦发给已经在前台的应用。先自己把 Grok Bot 或 Codex 调到前台，再按 A。
+- Codex 听写是按住 A 450 ms。这个窗口是 InputConfig 常用的长按，不是 Plus 的 3 秒 Steer 长按。
+- Karabiner 看不到 InputConfig 的 Joy-Con 事件（2026-12-02 实测）。Grok Bot（`com.anysphere.sand`）在前台时，Karabiner 仍会把键盘或 Touch Portal 的 Command+Shift+D 改成 Command+D。它改写不了 Joy-Con 的和弦。A 的短按和 450 ms 长按就是这两个听写和弦。
+- InputConfig 没有按前台应用拆开的单条绑定。同一颗实体键始终发出同一个和弦。WorkBuddy 和 ZCode 要把上一个任务 / 下一个任务改成 Option+Up / Option+Down，L / R 才会在那里切换任务。见[已知限制](#known-limitations)。
 
 滚动需要窗口已获得焦点。见[已知限制](#known-limitations)。
 
@@ -242,10 +238,9 @@ Joy-Con 的注意项：
 
 1. 从 Mac App Store 安装 InputConfig 1.11（id `6777759147`）：<https://apps.apple.com/us/app/inputconfig/id6777759147>。
 2. 配对两只手柄，并确认设备是 Joy-Con (L/R)。合体配对需要 macOS 13 或更新版本。步骤见 [`configs/inputconfig/README.zh.md`](configs/inputconfig/README.zh.md)。
-3. 导入 [`configs/inputconfig/joy-con-macropad.json`](configs/inputconfig/joy-con-macropad.json)。在核对页上取消勾选 **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text**。如果这个框仍勾着，A 和 X 就只剩下 Command+D 和 Command+Shift+D。
-4. 如果 Grok Bot 或 ChatGPT.app 不在 `/Applications`，就改 A 和 X 打开应用的路径。
-5. 选中 **Joy-Con Macropad**，点击 **Activate**。InputConfig 每次启动都没有激活的预设。
-6. Codex 会话键和 Steer：按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不要用仓库里的文件替换用户自己的 `~/.codex/keybindings.json`。改完后要重启 ChatGPT / Codex。不要为了试 Steer，往正在进行的对话或一条打开的审批里注入按键。
+3. 导入 [`configs/inputconfig/joy-con-macropad.json`](configs/inputconfig/joy-con-macropad.json)。核对页上的复选框 **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text** 可以保持勾选。这份预设没有那些动作。A 只发按键和弦：短按是 Command+D，按住 450 ms 是 Command+Shift+D。X 未绑定，文件里也没有它。
+4. 选中 **Joy-Con Macropad**，点击 **Activate**。InputConfig 每次启动都没有激活的预设。
+5. Codex 会话键和 Steer：按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不要用仓库里的文件替换用户自己的 `~/.codex/keybindings.json`。改完后要重启 ChatGPT / Codex。不要为了试 Steer，往正在进行的对话或一条打开的审批里注入按键。
 
 <a id="setup-3"></a>
 
@@ -253,7 +248,7 @@ Joy-Con 的注意项：
 
 与方案 1 相同的两页 Touch Portal，并且不用翰林阅 Free3。
 
-面板上没有 Command+Tab。切换应用用 Mission Control（Main 页上的 Control+Up）。这两页上没有光标左和光标右。Grok Dictate 和 Codex Dictate 只发 Command+D 和 Command+Shift+D，不会像 Joy-Con 的 A 和 X 那样打开应用或把它调到前台。Delete 是一次一下。
+面板上没有 Command+Tab。切换应用用 Mission Control（Main 页上的 Control+Up）。这两页上没有光标左和光标右。Grok Dictate 和 Codex Dictate 只向已经在前台的应用发 Command+D 和 Command+Shift+D。Joy-Con 的 A 用一颗键做同样的事：短按是 Command+D，按住 450 ms 是 Command+Shift+D。X 未绑定。Delete 是一次一下。
 
 Karabiner-Elements 可选，建议安装，原因和方案 1 相同。如果手机在 Grok Bot 位于前台时发出 Codex Dictate，这条规则仍会把 Command+Shift+D 改成 Command+D。
 
@@ -300,7 +295,7 @@ Karabiner-Elements 可选，建议安装，原因和方案 1 相同。如果手�
 
 ### 方案 2
 
-1. **Joy-Con。** 按 [`configs/inputconfig/README.zh.md`](configs/inputconfig/README.zh.md)：在 macOS 13 或更新版本上配对两只手柄，确认是 Joy-Con (L/R)，在 InputConfig 1.11 上导入，取消勾选 **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text**；如果应用不在 `/Applications`，就改 A 和 X 的路径。然后点 Activate。
+1. **Joy-Con。** 按 [`configs/inputconfig/README.zh.md`](configs/inputconfig/README.zh.md)：在 macOS 13 或更新版本上配对两只手柄，确认是 Joy-Con (L/R)，在 InputConfig 1.11 上导入。A 只发按键和弦，所以核对页上那个会去掉「打开应用或输入文字」类动作的复选框，不会去掉这些和弦。A 和 X 上没有要改的应用路径。X 未绑定。然后点 Activate。
 2. **Codex 会话键和 Steer。** [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)：先备份 `~/.codex/keybindings.json`，把 `previousThread` 设成 `Alt+Up`，`nextThread` 设成 `Alt+Down`，`composer.steer` 设成 `CmdOrCtrl+Enter`，`composer.submitInBackground` 设成 `null`。其余每一项（包括 `null` 解除绑定）都保留，然后重启 ChatGPT / Codex。不要为了试一下，往正在进行的对话或一条打开的审批里注入按键。不要用仓库里的文件替换用户自己的那份。
 
 这套方案不用 Touch Portal、Services helper 或 Free3。
