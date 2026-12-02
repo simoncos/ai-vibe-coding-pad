@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1280" font-family="Helvetica, Arial, sans-serif">
   <title>Joy-Con Macropad, held like a Switch</title>
-  <desc>Labeled diagram of the Joy-Con Macropad preset as of 1 December 2026. The pair is held like a Switch, not sideways. Plus short-press is Enter and fires on release. Holding Plus for 3 seconds sends Command+Enter, Codex Steer. Stick-axis deadzone is 0.55. ZL is Cursor Left and ZR is Cursor Right, both with key repeat. Capture sits below the left directional buttons. Home sits below the right stick. Full action names are in the side panels. Unbound controls are gray. This is a diagram, not a desktop screenshot. The in-app screenshot shows the short-press label on Plus and clips some other labels.</desc>
+  <desc>Labeled diagram of the Joy-Con Macropad preset as of 2 December 2026. The pair is held like a Switch, not sideways. A is one dictation key: a short press sends Command+D, and holding A for 450 ms sends Command+Shift+D. X is unbound. Plus short-press is Enter and fires on release. Holding Plus for 3 seconds sends Command+Enter, Codex Steer. Stick-axis deadzone is 0.55. ZL is Cursor Left and ZR is Cursor Right, both with key repeat. Capture sits below the left directional buttons. Home sits below the right stick. Full action names are in the side panels. Unbound controls are gray. This is a diagram, not an InputConfig screenshot.</desc>
   <rect width="1520" height="1280" fill="#f4f0ea"/>
   <text x="40" y="46" font-size="28" font-weight="700" fill="#1c1917">Joy-Con Macropad</text>
-  <text x="40" y="76" font-size="16" fill="#44403c">Hold the pair like a Switch, not sideways. Live mapping 1 December 2026. InputConfig 1.11.</text>
+  <text x="40" y="76" font-size="16" fill="#44403c">Hold the pair like a Switch, not sideways. Live mapping 2 December 2026. InputConfig 1.11.</text>
   <text x="40" y="100" font-size="14" fill="#57534e">Side panels are the complete labels. Gray means unbound. Plus has a short press and a 3-second hold.</text>
 
   <!-- Left labels -->
@@ -48,29 +48,30 @@
 
   <text x="1060" y="420" font-size="15" font-weight="700" fill="#8a8178">Stick click (R3) — unbound</text>
 
-  <text x="1060" y="458" font-size="15" font-weight="700" fill="#1c1917">X — Codex Dictate</text>
-  <text x="1060" y="480" font-size="14" fill="#1c1917">Open ChatGPT.app, wait 400 ms,</text>
-  <text x="1060" y="500" font-size="14" fill="#1c1917">then Command+Shift+D</text>
+  <text x="1060" y="458" font-size="15" font-weight="700" fill="#8a8178">X — unbound</text>
+  <text x="1060" y="480" font-size="14" fill="#57534e">No row in this preset.</text>
 
-  <text x="1060" y="534" font-size="15" font-weight="700" fill="#1c1917">Y — Tab</text>
+  <text x="1060" y="514" font-size="15" font-weight="700" fill="#1c1917">Y — Tab</text>
 
-  <text x="1060" y="568" font-size="15" font-weight="700" fill="#1c1917">A — Grok Bot Dictate</text>
-  <text x="1060" y="590" font-size="14" fill="#1c1917">Open Grok Bot, wait 400 ms,</text>
-  <text x="1060" y="610" font-size="14" fill="#1c1917">then Command+D</text>
+  <text x="1060" y="548" font-size="15" font-weight="700" fill="#1c1917">A — one dictation key</text>
+  <text x="1060" y="570" font-size="14" fill="#1c1917">Short press: Command+D (Grok Bot)</text>
+  <text x="1060" y="590" font-size="14" fill="#1c1917">Hold 450 ms: Command+Shift+D (Codex)</text>
+  <text x="1060" y="610" font-size="13" fill="#44403c">450 ms is the usual hold, not Plus’s 3 seconds.</text>
+  <text x="1060" y="630" font-size="13" fill="#44403c">The chord goes to the frontmost app.</text>
 
-  <text x="1060" y="644" font-size="15" font-weight="700" fill="#1c1917">B — Delete (Backspace)</text>
-  <text x="1060" y="666" font-size="14" fill="#1c1917">Key repeat on. A hold follows the</text>
-  <text x="1060" y="686" font-size="14" fill="#1c1917">system delay and interval.</text>
+  <text x="1060" y="664" font-size="15" font-weight="700" fill="#1c1917">B — Delete (Backspace)</text>
+  <text x="1060" y="686" font-size="14" fill="#1c1917">Key repeat on. Holding it follows the</text>
+  <text x="1060" y="706" font-size="14" fill="#1c1917">system delay and interval.</text>
 
-  <text x="1060" y="724" font-size="15" font-weight="700" fill="#1c1917">Right stick up — Page Up</text>
-  <text x="1060" y="748" font-size="15" font-weight="700" fill="#1c1917">Right stick down — Page Down</text>
-  <text x="1060" y="776" font-size="15" font-weight="700" fill="#8a8178">Right stick left / right — unbound</text>
-  <text x="1060" y="808" font-size="15" font-weight="700" fill="#8a8178">Home — unbound, below the right stick</text>
+  <text x="1060" y="744" font-size="15" font-weight="700" fill="#1c1917">Right stick up — Page Up</text>
+  <text x="1060" y="768" font-size="15" font-weight="700" fill="#1c1917">Right stick down — Page Down</text>
+  <text x="1060" y="796" font-size="15" font-weight="700" fill="#8a8178">Right stick left / right — unbound</text>
+  <text x="1060" y="828" font-size="15" font-weight="700" fill="#8a8178">Home — unbound, below the right stick</text>
 
-  <text x="1060" y="844" font-size="13" fill="#57534e">A and X are Joy-Con only. They send the</text>
-  <text x="1060" y="864" font-size="13" fill="#57534e">app shortcut directly, not via Karabiner.</text>
-  <text x="1060" y="892" font-size="13" fill="#57534e">No Command+Tab on this pair.</text>
-  <text x="1060" y="912" font-size="13" fill="#57534e">That chord stays on Free3 only.</text>
+  <text x="1060" y="864" font-size="13" fill="#57534e">Karabiner does not see Joy-Con events.</text>
+  <text x="1060" y="884" font-size="13" fill="#57534e">A’s short press and hold are the two chords.</text>
+  <text x="1060" y="912" font-size="13" fill="#57534e">No Command+Tab on this pair.</text>
+  <text x="1060" y="932" font-size="13" fill="#57534e">That chord stays on Free3 only.</text>
 
   <!-- Left controller -->
   <rect x="500" y="168" width="200" height="760" rx="78" fill="#3c7adf"/>
@@ -103,8 +104,8 @@
   <text x="880" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="#1c1917">R</text>
   <circle cx="835" cy="320" r="18" fill="#fff"/>
   <text x="835" y="326" text-anchor="middle" font-size="18" font-weight="700" fill="#1c1917">+</text>
-  <circle cx="880" cy="400" r="18" fill="#fff"/>
-  <text x="880" y="406" text-anchor="middle" font-size="16" font-weight="700" fill="#1c1917">X</text>
+  <circle cx="880" cy="400" r="18" fill="#d9d3cc"/>
+  <text x="880" y="406" text-anchor="middle" font-size="16" font-weight="700" fill="#5c564f">X</text>
   <circle cx="830" cy="450" r="18" fill="#fff"/>
   <text x="830" y="456" text-anchor="middle" font-size="16" font-weight="700" fill="#1c1917">Y</text>
   <circle cx="930" cy="450" r="18" fill="#fff"/>
@@ -129,7 +130,7 @@
   <text x="40" y="1100" font-size="14" fill="#1c1917">Emergency stop: hold Minus and Plus together for 3 seconds (this still works if those buttons are remapped), or choose Deactivate on the menu-bar InputConfig icon.</text>
   <text x="40" y="1126" font-size="14" fill="#9f2d2d">Plus Steer is also 3 seconds. Hold Plus alone. Holding Minus at the same time can deactivate the preset.</text>
   <text x="40" y="1152" font-size="14" fill="#44403c">macOS does not report SL or SR, so they are not in this preset. Joy-Con motion is read when macOS reports it; this preset does not bind motion.</text>
-  <text x="40" y="1178" font-size="14" fill="#44403c">The in-app screenshot shows Plus as Enter (Return), the short press. It does not draw the 3-second hold. ZL is Cursor Left and ZR is Cursor Right.</text>
-  <text x="40" y="1204" font-size="14" fill="#44403c">This diagram spells out the short press and the hold. The written keymap is authoritative. Capture and Home stay unbound.</text>
-  <text x="40" y="1230" font-size="14" fill="#1c1917">Stick-axis deadzone is 0.55 on all six stick bindings, raised from 0.45 on 1 December 2026. Raise it further if the sticks are still too lively.</text>
+  <text x="40" y="1178" font-size="14" fill="#44403c">A short press is Command+D. Hold A for 450 ms for Command+Shift+D. X is unbound. Plus short press is Enter. Hold Plus alone for 3 seconds for Steer.</text>
+  <text x="40" y="1204" font-size="14" fill="#44403c">This diagram writes both holds. The written keymap is authoritative. Capture, Home, and X stay unbound. ZL is Cursor Left and ZR is Cursor Right.</text>
+  <text x="40" y="1230" font-size="14" fill="#1c1917">Stick-axis deadzone is 0.55 on all six stick bindings, raised from 0.45 on 1 December 2026. A’s 450 ms hold is the 2 December 2026 mapping.</text>
 </svg>

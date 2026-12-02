@@ -6,7 +6,7 @@
 - Scope: only while Grok Bot (bundle id `com.anysphere.sand`) is frontmost
 - Mapping: Command+Shift+D → Command+D. Grok Bot’s official “Dictate into the composer” shortcut is Command+D and cannot be changed in the app. This rule lets a Command+Shift+D keypress on the keyboard follow the same habit as Codex.
 
-This rule is unchanged. It covers a keyboard Command+Shift+D, and the Touch Portal Edit page’s Codex Dictate button, only while Grok Bot is frontmost. It is not a Joy-Con mapper. InputConfig’s synthetic key events may not be seen by Karabiner, so Joy-Con A sends Command+D directly and Joy-Con X sends Command+Shift+D directly. Do not edit this rule to chase that.
+This rule is unchanged. It covers a keyboard Command+Shift+D, and the Touch Portal Edit page’s Codex Dictate button, only while Grok Bot is frontmost. It is not a Joy-Con mapper. Karabiner does not see InputConfig Joy-Con events. That was live-tested on 2026-12-02. A Joy-Con Command+Shift+D stays Command+Shift+D. Joy-Con A therefore uses a short press for Command+D and a 450 ms hold for Command+Shift+D. Do not edit this rule to chase Joy-Con events, and do not describe Joy-Con chords as going through Karabiner.
 
 The rule file is unchanged.
 
