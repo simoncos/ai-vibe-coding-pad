@@ -50,6 +50,8 @@ Scroll Up and Scroll Down need the window focused, and they work better when the
 
 While Grok Bot (`com.anysphere.sand`) is frontmost, the unchanged Karabiner rule rewrites Command+Shift+D to Command+D, so Codex Dictate becomes Grok’s Command+D in that case. The phone never sends Command+Tab. In setup 1 that shortcut stays on HanLinYue Free3. In setup 3, switch apps with Mission Control. Free3’s own Dictate and Enter overlap the Edit page in setup 1; that redundancy is fine.
 
+Prev Session and Next Session send Option+Up and Option+Down into the front app. The button titles stay Grok Dictate and Codex Dictate. Those buttons send chords. They do not open an app. Grok Bot already matches Option+Up / Option+Down and Command+D. Codex, WorkBuddy, and ZCode follow the in-app rows in the [root README](../../README.md#in-app-settings). The phone’s Enter stays Return. Joy-Con Plus hold is the control that sends Command+Enter.
+
 ## Before you edit a page
 
 The root README lists button names and the shortcuts they send. These files are the export. Read this section before changing them.

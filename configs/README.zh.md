@@ -16,4 +16,4 @@
 
 不要提交或还原 `~/Documents/TouchPortal/config.properties`（可能含网卡和 IP）、`log.txt`，也不要提交 `Touch Portal Services BG.app` 二进制。`.gitignore` 单独列出 `log.txt`，因为 `*.log` 匹配不到这个文件名。Helper 的安装说明在仓库根目录 README 和 `skill.zh.md`。
 
-三套方案和官方默认清单在[根目录 README](../README.zh.md#official-defaults)。只有当你认得 `Input.tml` 是这套配置里已经过时的那一页时，才把它移走。
+三套方案和官方默认清单在[根目录 README](../README.zh.md#official-defaults)。这个目录里没有 WorkBuddy 或 ZCode 的文件。它们的设置在应用内：[WorkBuddy 或 ZCode 在前台时](../README.zh.md#front-apps)。只有当你认得 `Input.tml` 是这套配置里已经过时的那一页时，才把它移走。

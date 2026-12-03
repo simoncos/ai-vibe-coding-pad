@@ -50,6 +50,8 @@ Scroll Up 和 Scroll Down 需要窗口已获得焦点，聊天输入框没有焦
 
 Grok Bot（`com.anysphere.sand`）在前台时，未改动的 Karabiner 规则会把 Command+Shift+D 改成 Command+D，所以这时 Codex Dictate 会变成 Grok 的 Command+D。手机从不发送 Command+Tab。方案 1 里这个快捷键留在翰林阅 Free3。方案 3 用 Mission Control 切换应用。方案 1 里，Free3 自己的 Dictate 和 Enter 与 Edit 页重复，这样就可以。
 
+Prev Session 和 Next Session 向前台应用发 Option+Up 和 Option+Down。按钮标题仍是 Grok Dictate 和 Codex Dictate。这些按钮只发和弦，不打开应用。Grok Bot 已经对得上 Option+Up / Option+Down 和 Command+D。Codex、WorkBuddy、ZCode 按[根目录 README](../../README.zh.md#in-app-settings)里的应用内设置。手机上的 Enter 仍是 Return。发送 Command+Enter 的是 Joy-Con 的 Plus 长按。
+
 ## 改页面文件之前
 
 根目录 README 写的是按钮名称和它们发送的快捷键。这两个文件是导出结果。改它们之前先读这一节。
