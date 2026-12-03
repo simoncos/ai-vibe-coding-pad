@@ -8,6 +8,8 @@
 
 这条规则没有改。它覆盖键盘上的 Command+Shift+D，以及 Touch Portal Edit 页的 Codex Dictate 按钮，而且只在 Grok Bot 前台时生效。它不是 Joy-Con 的映射程序。Karabiner 看不到 InputConfig 的 Joy-Con 事件。这是 2026-12-02 实测的。Joy-Con 发出的 Command+Shift+D 仍是 Command+Shift+D。所以 Joy-Con 的 A 用短按发 Command+D，用 450 ms 长按发 Command+Shift+D。不要为了 Joy-Con 事件去改这条规则，也不要把 Joy-Con 的和弦写成会经过 Karabiner。
 
+WorkBuddy 或 ZCode 在前台时，这条规则不生效，所以键盘或 Touch Portal 的 Command+Shift+D 仍是 Command+Shift+D。这两个应用靠自己的应用内设置跟上手柄，见[根目录 README](../../README.zh.md#front-apps)。
+
 规则文件本身没有改动。
 
 ## 还原

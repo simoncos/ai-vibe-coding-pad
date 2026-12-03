@@ -16,4 +16,4 @@ This directory holds configs that can be restored. It does not hold secrets, IP 
 
 Do not commit or restore `~/Documents/TouchPortal/config.properties` (it can contain a network interface and an IP), `log.txt`, or the `Touch Portal Services BG.app` binary. `.gitignore` lists `log.txt` because `*.log` does not match that name. Helper install notes are in the root README and in `skill.md`.
 
-The three setups and the official-defaults table are in the [root README](../README.md). Move `Input.tml` aside only if you recognize it as this setup’s obsolete page.
+The three setups and the official-defaults inventory are in the [root README](../README.md#official-defaults). WorkBuddy and ZCode have no file in this folder. Their settings are in-app: [When WorkBuddy or ZCode is in front](../README.md#front-apps). Move `Input.tml` aside only if you recognize it as this setup’s obsolete page.

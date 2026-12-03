@@ -2,7 +2,7 @@
 
 # mac-control-pad
 
-本仓库是一套可复现的 Mac 宏键盘安装说明和预设：在 Grok Bot 或 Codex 位于前台时，用三种方式操作这台 Mac。
+本仓库是一套可复现的 Mac 宏键盘安装说明和预设：用三种方式，把同一组和弦发给已经在前台的应用。这里写到的前台应用是 Grok Bot、Codex、WorkBuddy 和 ZCode。哪些要改应用内设置、哪些是本仓库配置的工具，见[官方默认与当前改键](#official-defaults)。
 
 给人读的说明从这里开始。[`skill.zh.md`](skill.zh.md) 是可选的 agent skill，英文版是 [`skill.md`](skill.md)。
 
@@ -21,7 +21,7 @@
 | 硬件 | 翰林阅 Free3，键已经是 Command+Tab、Dictate 和 Enter；一台 iPhone | Joy-Con (L) 和 Joy-Con (R)，合体握持 | 一台 iPhone |
 | Mac 软件 | Karabiner-Elements 17.0.0（可选，建议安装）；用官方 Intel DMG 安装的 Touch Portal 4.7.1；Touch Portal Services helper 1.1.0 | Mac App Store 上的 InputConfig 1.11。合体 Joy-Con 配对需要 macOS 13 或更新版本 | 与方案 1 相同的 Touch Portal 桌面安装包和 helper。Karabiner-Elements 可选，建议安装。不用 Free3 |
 | 手机 | 官方 Touch Portal iPhone 客户端，和 Mac 在同一个 Wi-Fi | 不需要。也不需要 Touch Portal | 官方 Touch Portal iPhone 客户端，和 Mac 在同一个 Wi-Fi |
-| 会话键 | 如果要用上一个 / 下一个会话按钮，就改 Codex 的会话键 | 如果要用 L / R 切换会话，就改 Codex 的会话键 | 如果要用上一个 / 下一个会话按钮，就改 Codex 的会话键 |
+| 会话键 | Edit：Option+Up / Option+Down。Grok Bot 已经对得上。Codex、WorkBuddy、ZCode 按[应用内设置](#in-app-settings)。 | L / R 发同一组和弦。应用内设置相同。 | 与方案 1 同一个 Edit 页。 |
 
 本仓库只记录这三套。iPhone 布局只用官方免费档的 Touch Portal。iPhone 上的页面没有光标左和光标右。再加一页或把网格加大，需要 Touch Portal Pro。Pro 不是这里的方案，也没有购买。没有 Stream Deck 方案。
 
@@ -32,6 +32,10 @@
 - [三套方案](#three-setups)
 - [已知限制](#known-limitations)
 - [官方默认与当前改键](#official-defaults)
+  - [一眼看完](#remap-at-a-glance)
+  - [应用内设置](#in-app-settings)
+  - [WorkBuddy 或 ZCode 在前台时](#front-apps)
+  - [其它工具里的设置](#other-tool-settings)
 - [方案 1 — Free3 + iPhone](#setup-1)
 - [方案 2 — Joy-Con + InputConfig](#setup-2)
 - [方案 3 — 只有 iPhone，不用 Free3](#setup-3)
@@ -74,10 +78,12 @@ InputConfig 的应用界面、Touch Portal 界面，以及 Nintendo / Joy-Con �
 | Refresh | Free3 和 iPhone 页面上都没有 | X：Command+R，只短按，没有长按。Left Command + R | iPhone 页面上没有 |
 | Delete | Edit：Backspace，一次一下 | B：Backspace，按键重复打开 | 与 Edit 页相同，一次一下 |
 | Escape | Edit：Escape | Minus：Escape | 同一个 Edit 页 |
-| Enter | Edit：Return。Free3 上也有 Enter。重复是可以的 | Plus：短按 Return，在松开时发出。按住 3 秒：Command+Enter（Codex Steer）。只按住 Plus | 只有 Edit 页 |
+| Enter | Edit：Return。Free3 上也有 Enter。重复是可以的 | Plus：短按 Return，在松开时发出。按住 3 秒：Command+Enter。只按住 Plus | 只有 Edit 页。手机上的 Enter 仍是 Return |
 | Command+Tab | 只在 Free3 上 | Joy-Con 上没有 | 面板上没有。用 Mission Control |
 | 翻页 | Main 右下角灰色 Edit。Edit 右下角灰色 Main | 没有分页 | 同样两页 |
 | 需要什么在运行 | iPhone 在同一 Wi-Fi，Touch Portal 桌面端，Services helper，以及 Free3 | InputConfig 和合体 Joy-Con。不需要 iPhone，也不需要 Touch Portal | iPhone 在同一 Wi-Fi，Touch Portal 桌面端，以及 Services helper。不用 Free3 |
+
+Prev Session、Next Session 和 Joy-Con 的 L / R 向前台应用发 Option+Up / Option+Down。Grok Bot 已经使用这一对。Codex、WorkBuddy、ZCode 要等[官方默认与当前改键](#official-defaults)里的应用内设置改完，才使用这一对。WorkBuddy 和 ZCode 把这组和弦叫做上一个任务 / 下一个任务。Joy-Con 的 Plus 长按发 Command+Enter。Codex 只在应用内改键之后，才把这次长按当作 Steer。
 
 <a id="known-limitations"></a>
 
@@ -91,29 +97,116 @@ Scroll Up 和 Scroll Down 作用在已获得焦点的窗口上。窗口没有焦
 
 听写不需要先让输入框获得焦点。在 Joy-Con 上，这个听写键是 A：短按是 Command+D，按住 A 450 ms 是 Command+Shift+D。前台应用收到这个和弦。
 
-InputConfig 没有按「当前前台应用」拆开的单条绑定条件，所以同一颗实体键始终发出同一个和弦。别的应用要跟上这只手柄，靠的是那个应用自己的快捷键。Joy-Con 预设没有为 WorkBuddy 或 ZCode 改过。L 和 R 仍是 Option+Up 和 Option+Down。这两个应用自己把上一个任务 / 下一个任务改成这组和弦之后，L 和 R 才用来切换任务。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。Grok Bot 和 Codex 没有发现同样会在输入框有焦点时忽略会话切换。对这两个应用，更熟悉的焦点限制是窗口不在前台，以及输入框有焦点时的 Page Up / Page Down。
+InputConfig 没有按「当前前台应用」拆开的单条绑定条件，所以同一颗实体键始终发出同一个和弦。别的应用要跟上这只手柄，靠的是那个应用自己的快捷键。哪些是应用内设置、哪些是其它工具，列在[官方默认与当前改键](#official-defaults)。Joy-Con 预设没有为 WorkBuddy 或 ZCode 改过。Karabiner 看不到 InputConfig 的 Joy-Con 事件（2026-12-02 实测）。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。Grok Bot 和 Codex 没有发现同样会在输入框有焦点时忽略会话切换。对这两个应用，更熟悉的焦点限制是窗口不在前台，以及输入框有焦点时的 Page Up / Page Down。
 
 本仓库没有 Focus 或 Blur 按钮，也不建议加一个，因为没有既安全又自动的失焦办法。Command+I 只是 Grok Bot 的 Focus prompt，三套面板上都没有。Codex 的 `focusMainChat` 不能可靠地让输入框获得焦点。
+
+Joy-Con 的 Plus 长按发 Command+Enter。Codex 的应用内改键完成之后，这次长按是 Steer。WorkBuddy 主输入框里，这个和弦的默认是换行；在 Cowriting 的 AI 编辑框里，Plus 长按会发送。ZCode 让这次长按保持未绑定。这些设置在[官方默认与当前改键](#official-defaults)。
 
 <a id="official-defaults"></a>
 
 ## 官方默认与当前改键
 
-| | 应用的默认快捷键 | 本仓库发送的 |
+这套宏键盘要改的地方全部列在下面两组里。**应用内设置**在 Grok Bot、Codex、WorkBuddy 或 ZCode 里面。**其它工具里的设置**是 InputConfig、Karabiner-Elements、Touch Portal 和 Free3。行为上的限制仍在[已知限制](#known-limitations)。
+
+<a id="remap-at-a-glance"></a>
+
+### 一眼看完
+
+| 位置 | 属于 | 要改什么 |
 | --- | --- | --- |
-| Grok Bot Dictate | Command+D。应用内不能改。 | Command+D。Joy-Con 的 A 短按就发给前台应用。iPhone 上的按钮只发 Command+D。 |
-| Grok Bot Focus prompt | Command+I | 不发送。见[已知限制](#known-limitations)。 |
-| Grok Bot 上一个 / 下一个会话 | Option+Up / Option+Down | 同一组快捷键。Touch Portal 的 Prev/Next Session 和 Joy-Con 的 L/R 发的就是这组键。 |
-| Codex Dictate | Command+Shift+D | Command+Shift+D。Joy-Con 的 A 按住 450 ms 就发送它。X 短按发送 Command+R（Refresh），没有长按。iPhone 上的按钮只发这个快捷键。Grok Bot（`com.anysphere.sand`）在前台时，Karabiner 会把键盘或 Touch Portal 的 Command+Shift+D 改成 Command+D。它不改写 Joy-Con 的按键。这是 2026-12-02 实测的。 |
-| Codex 上一个会话（`previousThread`） | 本仓库没有核实官方默认。 | Option+Up。按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap) 把这条命令设成 `Alt+Up` 之后，Edit 页和 Joy-Con 的 L 发 Option+Up。 |
-| Codex 下一个会话（`nextThread`） | 本仓库没有核实官方默认。 | Option+Down。同一步骤把这条命令设成 `Alt+Down` 之后，Edit 页和 Joy-Con 的 R 发 Option+Down。 |
-| Codex Steer（`composer.steer`） | 没有出厂快捷键。 | Command+Enter。按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap) 把 `composer.steer` 设成 `CmdOrCtrl+Enter` 之后，Joy-Con 的 Plus 按住 3 秒就发这个和弦。Plus 短按仍是 Return，并且在松开时发出。 |
-| Codex 后台发送（`composer.submitInBackground`） | Command+Enter（`CmdOrCtrl+Enter`）。 | 解除绑定（`null`）。出厂快捷键正是 Command+Enter，所以以前按住 Plus 会有反应，但并不是 Steer：它把消息发到了后台。 |
-| Karabiner 17.0.0 | 两个应用都不自带这条规则。 | 仅当 Grok Bot（`com.anysphere.sand`）在前台时，把 Command+Shift+D 改写成 Command+D。这覆盖键盘，以及 Edit 页的 Codex Dictate 按钮。它不覆盖 Joy-Con。2026-12-02 实测：Karabiner 看不到 InputConfig 的 Joy-Con 事件，所以 A 是短按加 450 ms 长按，而不是交给 Karabiner 去改写的一个和弦。 |
+| Grok Bot | 应用内设置 | 不用改。听写仍是 Command+D。上一个 / 下一个会话仍是 Option+Up / Option+Down。 |
+| Codex | 应用内设置 | `~/.codex/keybindings.json`：`previousThread` 为 `Alt+Up`，`nextThread` 为 `Alt+Down`，`composer.steer` 为 `CmdOrCtrl+Enter`，`composer.submitInBackground` 为 `null`。听写仍是 Command+Shift+D。 |
+| WorkBuddy | 应用内设置 | 设置 → 快捷键。取消「按住左 Option」的语音。上一个 / 下一个任务改成 Option+Up / Option+Down。锁定的 Command+D、发送 Enter、停止 Escape 保持不动。 |
+| ZCode | 应用内设置 | Settings → Keyboard Shortcuts。语音保留 Command+Shift+D，并加上 Command+D。上一个 / 下一个任务改成 Option+Up / Option+Down。发送仍是 Enter。Command+Enter 保持未绑定。 |
+| InputConfig 1.11 | 其它工具 | 本仓库的 Joy-Con 预设。没有为 WorkBuddy 或 ZCode 改过。 |
+| Karabiner-Elements 17 | 其它工具 | 一条规则：Grok Bot 在前台时，键盘和 Touch Portal 上的 Command+Shift+D 变成 Command+D。 |
+| Touch Portal | 其它工具 | 本仓库里的免费页面（方案 1 和方案 3）。 |
+| Free3 | 其它工具 | 不用改。本仓库不改它的键。 |
+
+<a id="in-app-settings"></a>
+
+### 应用内设置
+
+这些是每个应用自己的快捷键设置。手柄发出的和弦不变。应用要么本来就对得上，要么在这里改成对得上。
+
+#### Grok Bot
+
+应用内不用改。
+
+| 动作 | 官方默认 | 当前 |
+| --- | --- | --- |
+| 听写 | Command+D。应用内不能改。 | 不改。Joy-Con 的 A 短按向已经在前台的应用发 Command+D。iPhone 上的 Grok Dictate 只发 Command+D。 |
+| 上一个 / 下一个会话 | Option+Up / Option+Down | 不改。手柄发的就是这一对。Touch Portal 的 Prev/Next Session 和 Joy-Con 的 L/R 发的就是这组键。 |
+| Focus prompt | Command+I | 不发送。见[已知限制](#known-limitations)。 |
+
+#### Codex
+
+应用内设置，写在 `~/.codex/keybindings.json`。步骤在 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。
+
+| 动作 | 官方默认 | 当前 |
+| --- | --- | --- |
+| 听写 | Command+Shift+D | 应用内不改。Joy-Con 的 A 按住 450 ms 发送它。X 短按发送 Command+R（Refresh），没有长按。iPhone 上的按钮只发 Command+Shift+D。Grok Bot 在前台时，[其它工具里的设置](#other-tool-settings)中的 Karabiner 那一行会改写键盘或 Touch Portal 的 Command+Shift+D。 |
+| 上一个会话（`previousThread`） | 本仓库没有核实官方默认。 | `Alt+Up`。Edit 页和 Joy-Con 的 L 发 Option+Up。 |
+| 下一个会话（`nextThread`） | 本仓库没有核实官方默认。 | `Alt+Down`。Edit 页和 Joy-Con 的 R 发 Option+Down。 |
+| Steer（`composer.steer`） | 没有出厂快捷键。 | `CmdOrCtrl+Enter`。Joy-Con 的 Plus 按住 3 秒发 Command+Enter。Plus 短按仍是 Return，并且在松开时发出。 |
+| 后台发送（`composer.submitInBackground`） | Command+Enter（`CmdOrCtrl+Enter`）。 | 解除绑定（`null`）。出厂快捷键正是 Command+Enter，所以以前按住 Plus 会有反应，但并不是 Steer：它把消息发到了后台。 |
 
 写在 Codex 文件里的记号是 `Alt` 而不是 `Option`，是 `Up` / `Down` 而不是 `ArrowUp` / `ArrowDown`。Steer 写成 `CmdOrCtrl+Enter`。三套方案共用 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不要用本仓库里的副本替换用户自己的 `~/.codex/keybindings.json`。如果那个文件里已经有 `focusMainChat` 为 `Alt+L`，这一条也不能可靠地让 Codex 输入框获得焦点。见[已知限制](#known-limitations)。改完键位文件后要重启 ChatGPT / Codex。不要为了试 Steer，往正在进行的对话或一条打开的审批里注入按键。
 
 免费版 Touch Portal 不能可靠地按前台应用，让同一个按钮发两套不同的快捷键。所以先把 Codex 改成和 Grok Bot 一样，Prev Session / Next Session 只发这一对。改完键位文件后要重启 ChatGPT / Codex。
+
+#### WorkBuddy
+
+应用内设置。作者的 Mac，版本 5.11.3，2026-12-02 已改。打开 设置 → 快捷键（头像菜单，或 帮助 → 设置 → 快捷键）。
+
+| 动作 | 官方默认 | 当前 |
+| --- | --- | --- |
+| 语音（按住） | 按住左 Option | 已取消绑定。 |
+| 语音（组合键） | Command+D，这一行是锁定的 | 保持。打开了语音输入时，Command+D 的语音才有效。 |
+| 发送 | Enter | 仍是 Enter。 |
+| 停止 | Escape | 仍是 Escape。 |
+| 上一个 / 下一个任务 | Command+[ / Command+] | Option+Up / Option+Down。 |
+| Plus 长按（Command+Enter） | 这不是 Steer。主输入框里的默认是换行。 | 保持这样。在 Cowriting 的 AI 编辑框里，Plus 长按会发送。 |
+
+快捷键可能会云同步。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。这条限制在[已知限制](#known-limitations)。
+
+#### ZCode
+
+应用内设置。作者的 Mac，版本 4.1.2，2026-12-02 已改。打开 Settings → Keyboard Shortcuts。
+
+| 动作 | 官方默认 | 当前 |
+| --- | --- | --- |
+| 语音 | 只有 Command+Shift+D。Command+D 没有绑定。 | 同时有 Command+Shift+D 和 Command+D。如果重置某一行，保留 Command+Shift+D。 |
+| 发送 | Enter | 仍是 Enter。 |
+| 上一个 / 下一个任务 | Command+Shift+[ / Command+Shift+] | Option+Up / Option+Down。 |
+| Steer / Command+Enter | 没有绑定。没有 Steer 快捷键。 | 保持未绑定。Plus 长按不要绑上。 |
+
+<a id="front-apps"></a>
+
+### WorkBuddy 或 ZCode 在前台时
+
+WorkBuddy 和 ZCode 不是另一套硬件方案。方案 1、2、3 仍发送同一组和弦。Joy-Con 预设、Karabiner 规则、Touch Portal 页面和 Free3 都没有为这两个应用改过。
+
+在应用里面设置上面 WorkBuddy 和 ZCode 表中的那些行：
+
+- WorkBuddy，作者的 Mac，版本 5.11.3，2026-12-02 已改。打开 设置 → 快捷键（头像菜单，或 帮助 → 设置 → 快捷键）。
+- ZCode，作者的 Mac，版本 4.1.2，2026-12-02 已改。打开 Settings → Keyboard Shortcuts。如果重置语音那一行，保留 Command+Shift+D。
+
+不要为了给其中一个应用开特例，去改 InputConfig、Karabiner 或 Touch Portal。Plus 长按在每个应用里做什么，写在那两张表里。焦点上的行为仍在[已知限制](#known-limitations)。
+
+<a id="other-tool-settings"></a>
+
+### 其它工具里的设置
+
+这些在 InputConfig、Karabiner-Elements、Touch Portal 和 Free3 里。它们不是 Grok Bot、Codex、WorkBuddy、ZCode 里面的快捷键页。
+
+| 工具 | 原本 | 本仓库里的设置 |
+| --- | --- | --- |
+| InputConfig 1.11 的 Joy-Con 预设 | InputConfig 不自带这份宏键盘预设。 | A 短按是 Command+D。按住 A 450 ms 是 Command+Shift+D。X 短按是 Command+R，没有长按。L / R 是 Option+Up / Option+Down。Plus 短按是 Enter（Return，在松开时发出）。按住 Plus 3 秒是 Command+Enter。完整对照在 [`configs/inputconfig/KEYMAP.zh.md`](configs/inputconfig/KEYMAP.zh.md)。这份 Joy-Con 预设没有为 WorkBuddy 或 ZCode 改过。 |
+| Karabiner-Elements 17.0.0 | 两个应用都不自带这条规则。 | 仅当 Grok Bot（`com.anysphere.sand`）在前台时，把 Command+Shift+D 改写成 Command+D。这覆盖键盘，以及 Edit 页的 Codex Dictate 按钮。它不覆盖 Joy-Con。2026-12-02 实测：Karabiner 看不到 InputConfig 的 Joy-Con 事件，所以 A 是短按加 450 ms 长按，而不是交给 Karabiner 去改写的一个和弦。 |
+| Touch Portal 免费页面 | 不是应用自带的默认键。 | 本仓库里的两页免费页面，方案 1 和方案 3 使用。 |
+| Free3 | 在作者的设备上，三个键是 Command+Tab、Dictate 和 Enter。 | 本仓库不改它的键。 |
 
 <a id="setup-1"></a>
 
@@ -131,7 +224,9 @@ InputConfig 没有按「当前前台应用」拆开的单条绑定条件，所�
 | 官方免费 Touch Portal 4.7.1 | Intel 桌面端，外加 [App Store 上的 iPhone 客户端](https://apps.apple.com/us/app/touch-portal/id1410172542)。手机通过局域网发送 Mac 快捷键。桌面端必须保持打开。 |
 | 官方 Touch Portal Services helper 1.1.0 | 真正代发按键的进程。**不在** 4.7.1 Intel `.app` 里。解开官方 zip，把 `Touch Portal Services BG.app` 放进 `~/Documents/TouchPortal/exec/`，如果这个目录还不存在就先建好。标题为 **Touch Portal Services** 的窗口请保持打开（可以最小化）。 |
 | 翰林阅 Free3 | 在作者的设备上：Command+Tab、Dictate、Enter。本仓库不改它的键。 |
-| ChatGPT / Codex 桌面端（`com.openai.codex`） | 用 `~/.codex/keybindings.json` 把 `previousThread` / `nextThread` 改成 `Alt+Up` / `Alt+Down`，与 Grok Bot 原生的会话键一致。同一份文件还把 `composer.steer` 设成 `CmdOrCtrl+Enter`，并把 `composer.submitInBackground` 设成 `null`。 |
+| ChatGPT / Codex 桌面端（`com.openai.codex`） | 应用内设置，写在 `~/.codex/keybindings.json`。四条记录和安装规则在 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不用改 Grok Bot。 |
+| Grok Bot | 应用内不用改。听写仍是 Command+D。上一个 / 下一个会话仍是 Option+Up / Option+Down。 |
+| WorkBuddy 和 ZCode | 可选的前台应用。只有应用内设置，见[WorkBuddy 或 ZCode 在前台时](#front-apps)。本仓库不为它们提供配置文件。 |
 | macOS Mission Control | 直接用系统自带的 Control+Up / Control+Down / Control+Left / Control+Right。不改系统快捷键。 |
 
 - iPhone 客户端：<https://apps.apple.com/us/app/touch-portal/id1410172542>
@@ -174,7 +269,7 @@ InputConfig 没有按「当前前台应用」拆开的单条绑定条件，所�
 
 手机上的听写按钮不会把应用调到前台。Grok Bot 在前台时，Karabiner 仍会把 Codex Dictate 的 Command+Shift+D 改成 Command+D。滚动需要窗口已获得焦点：见[已知限制](#known-limitations)。
 
-细节：[`configs/touch-portal/README.zh.md`](configs/touch-portal/README.zh.md)、[`configs/karabiner/README.zh.md`](configs/karabiner/README.zh.md)、[`configs/codex/README.zh.md`](configs/codex/README.zh.md)。
+细节：[`configs/touch-portal/README.zh.md`](configs/touch-portal/README.zh.md)、[`configs/karabiner/README.zh.md`](configs/karabiner/README.zh.md)、[`configs/codex/README.zh.md`](configs/codex/README.zh.md)。WorkBuddy 或 ZCode 在前台时：见[WorkBuddy 或 ZCode 在前台时](#front-apps)。
 
 <a id="setup-1-in-short"></a>
 
@@ -188,8 +283,9 @@ InputConfig 没有按「当前前台应用」拆开的单条绑定条件，所�
    - `~/Documents/TouchPortal/exec/Touch Portal Services BG.app`（列表名常为 Touch Portal Services BG）
    加入输入监控后，系统可能弹出 **Quit & Reopen / Later**。需要真正退出再打开，权限才会生效。不要关掉 Services 窗口；可以最小化。
 5. 按 [`configs/touch-portal/README.zh.md`](configs/touch-portal/README.zh.md#restore-pages) 还原这两页。先退出桌面端，并先备份 pages 目录。只有当你认得 `Input.tml` 是这套配置里已经过时的那一页时，才把它移走。
-6. Codex 会话键：按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。先备份 `~/.codex/keybindings.json`，把 `previousThread` 设成 `Alt+Up`，`nextThread` 设成 `Alt+Down`，`composer.steer` 设成 `CmdOrCtrl+Enter`，`composer.submitInBackground` 设成 `null`。其余每一项（包括 `null` 解除绑定）都保留，然后重启 ChatGPT / Codex。不要为了试一下，往正在进行的对话或一条打开的审批里注入按键。不要用仓库里的文件替换用户自己的那份。
-7. 桌面端和 Services 窗口保持运行。手机连上同一网络后打开 Touch Portal 客户端。
+6. Codex：按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不要用仓库里的副本替换用户自己的 `~/.codex/keybindings.json`。改完后要重启 ChatGPT / Codex。不要为了试一下，往正在进行的对话或一条打开的审批里注入按键。
+7. 如果前台应用会是 WorkBuddy 或 ZCode，按[WorkBuddy 或 ZCode 在前台时](#front-apps)设置那个应用的行。不要为它们改手机页面或 Free3。
+8. 桌面端和 Services 窗口保持运行。手机连上同一网络后打开 Touch Portal 客户端。
 
 不要动 Free3。本仓库不改它的键。
 
@@ -222,14 +318,14 @@ InputConfig 布局视图把标签截断的地方，以及两处长按，以 [`co
 
 全新导入会分配一个新的预设 id。导出文件里的文件名和 `groupID` 属于导出那台机器，导入不会保留。完整的导入说明：[`configs/inputconfig/README.zh.md`](configs/inputconfig/README.zh.md)。
 
-A 短按向已经在前台的应用发 Command+D。按住 A 450 ms 发 Command+Shift+D。X 短按只发 Command+R（Refresh），没有长按。L 和 R 发的是 Option+Up / Option+Down。按住 Plus 3 秒发 Command+Enter，Codex 改键之后这才是 Steer。Codex 仍要走 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。InputConfig 每次启动都没有激活的预设。
+A 短按向已经在前台的应用发 Command+D。按住 A 450 ms 发 Command+Shift+D。X 短按只发 Command+R（Refresh），没有长按。L 和 R 发的是 Option+Up / Option+Down。按住 Plus 3 秒发 Command+Enter。Codex 只在应用内改键之后，才把这次长按当作 Steer。WorkBuddy 和 ZCode 不会。见[WorkBuddy 或 ZCode 在前台时](#front-apps)。Codex 仍要走 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。InputConfig 每次启动都没有激活的预设。
 
 Joy-Con 的注意项：
 
-- A 把和弦发给已经在前台的应用。先自己把 Grok Bot 或 Codex 调到前台，再按 A。
+- A 把和弦发给已经在前台的应用。先自己把那个应用调到前台，再按 A。这包括 Grok Bot、Codex、WorkBuddy 和 ZCode。
 - Codex 听写是按住 A 450 ms。这个窗口是 InputConfig 常用的长按，不是 Plus 的 3 秒 Steer 长按。
 - Karabiner 看不到 InputConfig 的 Joy-Con 事件（2026-12-02 实测）。Grok Bot（`com.anysphere.sand`）在前台时，Karabiner 仍会把键盘或 Touch Portal 的 Command+Shift+D 改成 Command+D。它改写不了 Joy-Con 的和弦。A 的短按和 450 ms 长按就是这两个听写和弦。
-- InputConfig 没有按前台应用拆开的单条绑定。同一颗实体键始终发出同一个和弦。WorkBuddy 和 ZCode 要把上一个任务 / 下一个任务改成 Option+Up / Option+Down，L / R 才会在那里切换任务。见[已知限制](#known-limitations)。
+- InputConfig 没有按前台应用拆开的单条绑定。同一颗实体键始终发出同一个和弦。WorkBuddy 和 ZCode 的 L / R 对上的是[官方默认与当前改键](#official-defaults)里应用内的上一个 / 下一个任务。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，仍会忽略这次切换。见[已知限制](#known-limitations)。
 
 滚动需要窗口已获得焦点。见[已知限制](#known-limitations)。
 
@@ -241,7 +337,8 @@ Joy-Con 的注意项：
 2. 配对两只手柄，并确认设备是 Joy-Con (L/R)。合体配对需要 macOS 13 或更新版本。步骤见 [`configs/inputconfig/README.zh.md`](configs/inputconfig/README.zh.md)。
 3. 导入 [`configs/inputconfig/joy-con-macropad.json`](configs/inputconfig/joy-con-macropad.json)。核对页上的复选框 **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text** 可以保持勾选。这份预设没有那些动作。A 只发按键和弦：短按是 Command+D，按住 450 ms 是 Command+Shift+D。X 也是按键和弦：短按 Command+R，没有长按。这个框保持勾选也不会去掉它。
 4. 选中 **Joy-Con Macropad**，点击 **Activate**。InputConfig 每次启动都没有激活的预设。
-5. Codex 会话键和 Steer：按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不要用仓库里的文件替换用户自己的 `~/.codex/keybindings.json`。改完后要重启 ChatGPT / Codex。不要为了试 Steer，往正在进行的对话或一条打开的审批里注入按键。
+5. Codex：按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不要用仓库里的文件替换用户自己的 `~/.codex/keybindings.json`。改完后要重启 ChatGPT / Codex。不要为了试 Steer，往正在进行的对话或一条打开的审批里注入按键。
+6. 如果前台应用会是 WorkBuddy 或 ZCode，按[WorkBuddy 或 ZCode 在前台时](#front-apps)设置那个应用的行。不要为它们改 Joy-Con 预设。
 
 <a id="setup-3"></a>
 
@@ -266,8 +363,9 @@ Karabiner-Elements 可选，建议安装，原因和方案 1 相同。如果手�
 3. 解开官方 zip，把 `Touch Portal Services BG.app` 放进 `~/Documents/TouchPortal/exec/`。如果这个目录还不存在，先建好。签名是 Apple Development，`spctl` 可能报警。启动成功时，日志里 services start result 为 0。
 4. 在**辅助功能（Accessibility）**和**输入监控（Input Monitoring）**里打开这两个应用，并真正执行 **Quit & Reopen**。路径与[方案 1](#setup-1-in-short)相同。不要关掉 Services 窗口；可以最小化。
 5. 按 [`configs/touch-portal/README.zh.md`](configs/touch-portal/README.zh.md#restore-pages) 还原这两页。先退出桌面端，并先备份 pages 目录。只有当你认得 `Input.tml` 是这套配置里已经过时的那一页时，才把它移走。
-6. Codex 会话键：按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。先备份 `~/.codex/keybindings.json`，把 `previousThread` 设成 `Alt+Up`，`nextThread` 设成 `Alt+Down`，`composer.steer` 设成 `CmdOrCtrl+Enter`，`composer.submitInBackground` 设成 `null`。其余每一项（包括 `null` 解除绑定）都保留，然后重启 ChatGPT / Codex。不要为了试一下，往正在进行的对话或一条打开的审批里注入按键。不要用仓库里的文件替换用户自己的那份。
-7. 桌面端和 Services 窗口保持运行。手机连上同一网络后打开 Touch Portal 客户端。这套方案不要再加 Free3。
+6. Codex：按 [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不要用仓库里的副本替换用户自己的 `~/.codex/keybindings.json`。改完后要重启 ChatGPT / Codex。不要为了试一下，往正在进行的对话或一条打开的审批里注入按键。
+7. 如果前台应用会是 WorkBuddy 或 ZCode，按[WorkBuddy 或 ZCode 在前台时](#front-apps)设置那个应用的行。不要为它们改手机页面。
+8. 桌面端和 Services 窗口保持运行。手机连上同一网络后打开 Touch Portal 客户端。这套方案不要再加 Free3。
 
 安装时的坑与[方案 1](#setup-1-pitfalls)相同：没有 helper 时键是死的；改完页面后手机通常要刷新；改页面文件之前先读 [`configs/touch-portal/README.zh.md`](configs/touch-portal/README.zh.md)。
 
@@ -290,14 +388,16 @@ Karabiner-Elements 可选，建议安装，原因和方案 1 相同。如果手�
 3. **Helper**（如果还没有）。下载官方 zip，校验 sha256 `d5833412a551c8e65615b86082110120214be1fa3d725fa18f5f5e1d5693527f`，解开后把 `Touch Portal Services BG.app` 放进 `~/Documents/TouchPortal/exec/`。如果这个目录还不存在，先建好。桌面端 DMG 的 sha256 是 `8cb20a9068fe01682b7717cf11270fc1901b930ce6e0969497c4caa392467766`。文档里的桌面端安装包就是这份官方 Intel DMG。不要把 `.app` 提交进仓库。
 4. **权限。** 辅助功能和输入监控都要包含这两个应用。遇到 Quit & Reopen 时要真正再开一次。
 5. **Codex。** [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)：先备份 `~/.codex/keybindings.json`，把 `previousThread` 设成 `Alt+Up`，`nextThread` 设成 `Alt+Down`，`composer.steer` 设成 `CmdOrCtrl+Enter`，`composer.submitInBackground` 设成 `null`。其余每一项（包括 `null` 解除绑定）都保留，然后重启 ChatGPT / Codex。不要为了试一下，往正在进行的对话或一条打开的审批里注入按键。不要用仓库里的文件替换用户自己的那份。
-6. 不要还原 `config.properties` 或日志（里面可能有网卡和 IP）。不要改 Free3 的那三个按钮。本仓库不包含 Free3 的编程说明。
+6. **WorkBuddy 或 ZCode**（如果那个应用会在前台）。按[WorkBuddy 或 ZCode 在前台时](#front-apps)设置应用内的那些行。本仓库没有可以拷贝的配置文件。
+7. 不要还原 `config.properties` 或日志（里面可能有网卡和 IP）。不要改 Free3 的那三个按钮。本仓库不包含 Free3 的编程说明。
 
 <a id="restore-setup-2"></a>
 
 ### 方案 2
 
 1. **Joy-Con。** 按 [`configs/inputconfig/README.zh.md`](configs/inputconfig/README.zh.md)：在 macOS 13 或更新版本上配对两只手柄，确认是 Joy-Con (L/R)，在 InputConfig 1.11 上导入。A 只发按键和弦，所以核对页上那个会去掉「打开应用或输入文字」类动作的复选框，不会去掉这些和弦。A 和 X 上没有要改的应用路径。X 短按只发 Command+R（Refresh），没有长按。然后点 Activate。
-2. **Codex 会话键和 Steer。** [`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)：先备份 `~/.codex/keybindings.json`，把 `previousThread` 设成 `Alt+Up`，`nextThread` 设成 `Alt+Down`，`composer.steer` 设成 `CmdOrCtrl+Enter`，`composer.submitInBackground` 设成 `null`。其余每一项（包括 `null` 解除绑定）都保留，然后重启 ChatGPT / Codex。不要为了试一下，往正在进行的对话或一条打开的审批里注入按键。不要用仓库里的文件替换用户自己的那份。
+2. **Codex。** 与[方案 1](#restore-setup-1)同一套改键：[`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。不要用仓库里的文件替换用户自己的那份。改完后要重启 ChatGPT / Codex。不要为了试 Steer，往正在进行的对话或一条打开的审批里注入按键。
+3. **WorkBuddy 或 ZCode**（如果那个应用会在前台）。与[WorkBuddy 或 ZCode 在前台时](#front-apps)相同的应用内设置。不要为它们改 Joy-Con 预设。
 
 这套方案不用 Touch Portal、Services helper 或 Free3。
 
@@ -305,7 +405,7 @@ Karabiner-Elements 可选，建议安装，原因和方案 1 相同。如果手�
 
 ### 方案 3
 
-Touch Portal 页面、helper、校验和、权限都用[方案 1](#restore-setup-1)里的那些。Karabiner 可选，建议安装，用的是同一条 Grok Bot 听写规则。不要装 Free3。Codex 会话键和 Steer 与另外两套共用同一套改键：[`configs/codex/README.zh.md`](configs/codex/README.zh.md#install-this-remap)。
+Touch Portal 页面、helper、校验和、权限、Codex 改键，以及 WorkBuddy / ZCode 的应用内设置，都用[方案 1](#restore-setup-1)里的那些。Karabiner 可选，建议安装，用的是同一条 Grok Bot 听写规则。不要装 Free3。
 
 不要还原 `config.properties` 或日志。
 
