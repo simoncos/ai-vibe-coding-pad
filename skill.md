@@ -27,7 +27,7 @@ How to pick a setup, and why Setup 2 is the more complete option, is in [README.
 Setups 1 and 3 share `(main).tml` and `Edit.tml`. Setup 1 also keeps Free3.
 
 - Command+Tab is only on Free3. Pure iPhone uses Mission Control to switch apps. The Joy-Con has no Command+Tab.
-- Joy-Con A is one dictation key. A short press sends Command+D. Holding A for 450 ms sends Command+Shift+D. X is unbound. Phone Grok/Codex Dictate buttons each send only their own chord. All of these go to the app that is already frontmost.
+- Joy-Con A is one dictation key. A short press sends Command+D. Holding A for 450 ms sends Command+Shift+D. X sends Command+R (Refresh) on a short press only, with no hold. Phone Grok/Codex Dictate buttons each send only their own chord. All of these go to the app that is already frontmost.
 - Enter and Dictate on both Free3 and the Edit page are redundant in setup 1, and that is fine.
 - Edit-page Delete is tap-by-tap (Backspace, key code 8). Joy-Con B repeats.
 - Cursor Left and Cursor Right are Joy-Con only. ZL sends Left Arrow and ZR sends Right Arrow, both with key repeat. Setups 1 and 3 do not have these two keys. The free layout is already two portrait 4×2 pages, the one extra page the free tier allows. Do not add a third page or a larger grid. The free-tier limit is in the README.
@@ -44,8 +44,9 @@ Setups 1 and 3 share `(main).tml` and `Edit.tml`. Setup 1 also keeps Free3.
 | Prev / Next Session | Edit: Option+Up / Option+Down | L / R: Option+Up / Option+Down | Same Edit page |
 | Cursor Left | Not on the iPhone pages | ZL: Left Arrow, key repeat on | Not on the iPhone pages |
 | Cursor Right | Not on the iPhone pages | ZR: Right Arrow, key repeat on | Not on the iPhone pages |
-| Grok Dictate | Edit sends Command+D only. Free3’s Dictate button stays. Overlap is fine | A, short press: Command+D into the frontmost app. Hold 450 ms: Command+Shift+D. X is unbound | Command+D only, into the frontmost app |
-| Codex Dictate | Edit sends Command+Shift+D only. Karabiner rewrites it to Command+D while Grok Bot is frontmost | The same A hold (450 ms). Karabiner does not rewrite this Joy-Con hold. X is unbound | Same Edit button, into the frontmost app |
+| Grok Dictate | Edit sends Command+D only. Free3’s Dictate button stays. Overlap is fine | A, short press: Command+D into the frontmost app. Hold 450 ms: Command+Shift+D | Command+D only, into the frontmost app |
+| Codex Dictate | Edit sends Command+Shift+D only. Karabiner rewrites it to Command+D while Grok Bot is frontmost | The same A hold (450 ms). Karabiner does not rewrite this Joy-Con hold | Same Edit button, into the frontmost app |
+| Refresh | Not on Free3 or the iPhone pages | X: Command+R, short press only, no hold. Left Command + R | Not on the iPhone pages |
 | Delete | Edit: Backspace, tap by tap | B, key repeat on | Same tap-by-tap button |
 | Escape | Edit: Escape | Minus: Escape | Same Edit page |
 | Enter | Edit: Return, and Free3 also has Enter | Plus: short press Return, fires on release. Hold 3 seconds: Command+Enter (Codex Steer). Hold Plus alone | Edit page only |
@@ -61,7 +62,7 @@ Joy-Con A sends its chord into whichever app is already frontmost. Bring that ap
 | Grok Bot Dictate | Command+D. It cannot be changed in the app. | Still Command+D. Joy-Con A sends it on a short press, into the frontmost app. |
 | Grok Bot Focus prompt | Command+I | Still Command+I. Not placed on any of the three setups. |
 | Grok Bot session switch | Option+Up / Option+Down | Unchanged. Touch Portal and Joy-Con L/R send these. |
-| Codex Dictate | Command+Shift+D | Still Command+Shift+D. The Edit page sends it into the frontmost app. Joy-Con A sends it when held for 450 ms. X is unbound. |
+| Codex Dictate | Command+Shift+D | Still Command+Shift+D. The Edit page sends it into the frontmost app. Joy-Con A sends it when held for 450 ms. X sends Command+R (Refresh) on a short press and has no hold. |
 | Codex `previousThread` | Not in `configs/codex/keybindings.json`. That file only stores `Alt+Up` for this command. An earlier Touch Portal page in this project sent Command+Option+Left (previous-page example). Command+Option+[ was a draft example in an older `configs/codex/README.md`, not an official app default. | `Alt+Up`. The Edit page and Joy-Con L send Option+Up. |
 | Codex `nextThread` | Not in `configs/codex/keybindings.json`. The same earlier page sent Command+Option+Right (previous-page example). | `Alt+Down`. The Edit page and Joy-Con R send Option+Down. |
 | Codex `composer.steer` | No factory default shortcut. | `CmdOrCtrl+Enter`. Joy-Con Plus sends Command+Enter when held for 3 seconds. A short press of Plus stays Return and fires on release. |
@@ -201,15 +202,15 @@ Frozen preset: `configs/inputconfig/joy-con-macropad.json`.
 
 - Name: Joy-Con Macropad
 - Id: `876899B1-B8BD-4B66-94ED-8883326EFD52`
-- 19 bindings, `buttonFamily` `nintendo`, pinned to `joycon-pair` / `Joy-Con (L/R)`
-- Matches the live mapping as of 2 December 2026 (Asia/Shanghai). There is no in-app screenshot of this export. The written keymap in `configs/inputconfig/KEYMAP.md` wins where InputConfig’s layout view clips a label. The diagram `configs/inputconfig/joy-con-macropad-diagram.svg` writes A’s short press, A’s 450 ms hold, X unbound, the Plus short press, the 3-second hold, and the 0.55 deadzone.
+- 20 bindings, `buttonFamily` `nintendo`, pinned to `joycon-pair` / `Joy-Con (L/R)`
+- Matches the live mapping as of 3 December 2026, about 08:11 (Asia/Shanghai). There is no in-app screenshot of this export. The written keymap in `configs/inputconfig/KEYMAP.md` wins where InputConfig’s layout view clips a label. The diagram `configs/inputconfig/joy-con-macropad-diagram.svg` writes A’s short press, A’s 450 ms hold, X’s short-press Command+R, the Plus short press, the 3-second hold, and the 0.55 deadzone.
 - A is one row, button index 1, not a macro. Short press fires on release: Left Command (HID 227) and D (HID 7), Command+D, into the frontmost app. Hold 450 ms (`holdThresholdMs` 450): Left Command (227), Left Shift (225), and D (7), Command+Shift+D. 450 ms is InputConfig’s usual hold window, the same window as the built-in Modifier Holds preset. It is not the 3-second Plus hold.
-- X is unbound. Button index 3 has no row.
+- X is one row, button index 3, section Buttons. Short press only, no hold: Left Command (HID 227) and R (HID 21), Command+R, the macOS refresh chord. There is no `holdThresholdMs`. It is not a dictate key.
 - B is Delete (Backspace) with `keyRepeat` on.
 - Plus, short press, is Return and fires on release. Hold Plus for 3 seconds (`holdThresholdMs` 3000) and it sends Command+Enter: Left Command (HID 227) and Return (HID 40) together. That is Codex Steer. The hold is not a macro. Official hold range is 50–5000 ms (https://inputconfig.com/help/hold-and-double-tap). Minus is Escape. L / R are Option+Up / Option+Down. Hold Plus alone. Holding Minus at the same time can deactivate the preset, because official deactivate is still Minus and Plus together for 3 seconds.
 - ZL is Cursor Left: Left Arrow, HID keyCode 80, `keyRepeat` on, button index 6, section `Triggers`. ZR is Cursor Right: Right Arrow, HID keyCode 79, `keyRepeat` on, button index 7, section `Triggers`. These are digital triggers. Axes 4 and 5 are 0-or-1 copies of the same triggers and are not bound.
 - Stick-axis deadzone is 0.55 on all six stick-axis bindings. `sensitivityMultiplier` stays 1. At 0.3 a light touch could switch Spaces or scroll. The live preset used 0.45, and that still felt too sensitive, so on 1 December 2026 the deadzone was raised to 0.55. Raise it further if the sticks are still too lively. D-pad bindings are hats, not axes, and they are unchanged.
-- Unbound: X, Capture, Home, stick clicks, right-stick left/right. macOS does not report SL or SR. This preset does not bind motion.
+- Unbound: Capture, Home, stick clicks, right-stick left/right. macOS does not report SL or SR. This preset does not bind motion.
 - Input focus is still unsolved on this pad too, and it has two layers. Do not add a Focus or Blur button. There is another limitation tied to this input focus: it is really the focus of the whole window UI, not only the chat composer. If the window is not focused, scroll up / scroll down does not work. Once that window is focused, Page Up / Page Down still work better when the chat composer is not focused. Workaround for both layers: leave full screen and click the middle of the title bar, away from the traffic lights. That focuses the window and does not focus the composer. Escape and Shift+Esc are unsafe or do the wrong thing. Command+I is only Grok Bot’s Focus prompt and is not on the pad. Codex `focusMainChat` is unreliable. Dictate does not need the composer focused first.
 - Emergency stop: hold Minus and Plus together for 3 seconds (works even if those buttons are remapped), or Deactivate from the menu-bar icon. Do not hold Minus during the Plus Steer hold.
 
@@ -217,7 +218,7 @@ Restore on a new Mac is a fresh InputConfig 1.11 import. Follow [`configs/inputc
 
 1. Pair Joy-Con (L) and Joy-Con (R) over Bluetooth. With both connected, macOS 13 or later may also show a combined Joy-Con Pair. Confirm the device for this preset is Joy-Con (L/R) (`joycon-pair`), not two separate controllers. Bindings on the pair do not transfer to a single Joy-Con. Charging the controllers on a Nintendo Switch pairs them to that console again. Nintendo’s rule is one Joy-Con to one console at a time. Disconnect them from the Switch, then reconnect with the Sync button. A charging grip or stand on USB or AC power avoids the Switch dock.
 2. Import `configs/inputconfig/joy-con-macropad.json` (drop it on the Dock icon, or choose Import Preset File). Import assigns a new `id` and a new on-disk filename. It does not keep `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`. `groupID` `065AE52F-1D3C-46D4-9AFF-8409C4838971` is a folder on the source Mac; if that folder is not here, import clears it. Do not copy `groups.json`.
-3. The review sheet’s checkbox **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text** can stay on. This preset has none of those actions. A is key chords only. X is not in the file. There is no app path to retarget.
+3. The review sheet’s checkbox **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text** can stay on. This preset has none of those actions. A and X are key chords only. X is Command+R on a short press, with no hold. There is no app path to retarget.
 4. Click Activate. InputConfig always starts with no preset active. Bring Grok Bot or Codex forward yourself, then use A.
 
 L and R still need the Codex remap in [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Do not commit the rest of the InputConfig container. Do not change the Karabiner rule or the Touch Portal pages merely to restore this preset. Do not replace the user’s `keybindings.json` with the repo copy.
@@ -229,5 +230,5 @@ L and R still need the Codex remap in [`configs/codex/README.md`](configs/codex/
 3. Helper: extract the official zip and move `Touch Portal Services BG.app` into `~/Documents/TouchPortal/exec/`, creating that folder if needed; confirm services start result 0; leave the Services window open.
 4. Permissions: both apps in Accessibility and Input Monitoring; honor Quit & Reopen when it appears.
 5. Codex (setups 1, 2, and 3): [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Back up `~/.codex/keybindings.json`, set `previousThread` to `Alt+Up`, `nextThread` to `Alt+Down`, `composer.steer` to `CmdOrCtrl+Enter`, and `composer.submitInBackground` to `null`. Keep every other entry including null unbindings, then restart ChatGPT / Codex. Do not inject keys into a live chat or an open approval just to try it. Do not replace the user’s file with the repo copy.
-6. Joy-Con: fresh InputConfig 1.11 import (`configs/inputconfig/README.md`). Pair both controllers, confirm Joy-Con (L/R), leave A as the short-press / 450 ms hold chords, and leave X unbound. Then Activate.
+6. Joy-Con: fresh InputConfig 1.11 import (`configs/inputconfig/README.md`). Pair both controllers, confirm Joy-Con (L/R), leave A as the short-press / 450 ms hold chords, and leave X as Command+R (short press only, no hold). Then Activate.
 7. Do not restore `config.properties` or logs, and do not commit the helper `.app`.

@@ -2,23 +2,23 @@
 
 # Joy-Con 宏键盘键位
 
-冻结预设。它与作者 Mac 上截至 2026-12-02（Asia/Shanghai）的实时 Joy-Con 映射一致。合体的 Joy-Con (L/R) 按 Switch 的方式双手握，不要横过来。
+冻结预设。它与作者 Mac 上截至 2026-12-03 约 08:11（Asia/Shanghai）的实时 Joy-Con 映射一致。合体的 Joy-Con (L/R) 按 Switch 的方式双手握，不要横过来。
 
-下面的表是准的。示意图写出完整标签，包括 A 的短按、A 的 450 ms 长按、未绑定的 X、Plus 的短按、3 秒的 Command+Enter 长按，以及 0.55 的摇杆死区。InputConfig 的布局视图会截断过长的标签，并且只显示一行的短按标签。Plus 在那里显示为 Enter (Return)。A 的 450 ms 长按和 Plus 的 3 秒长按是同一行上的额外动作，所以那个视图不会把它们画成第二个控件。这个目录没有这份导出的应用内截图。
+下面的表是准的。示意图写出完整标签，包括 A 的短按、A 的 450 ms 长按、X 的短按 Command+R、Plus 的短按、3 秒的 Command+Enter 长按，以及 0.55 的摇杆死区。InputConfig 的布局视图会截断过长的标签，并且只显示一行的短按标签。Plus 在那里显示为 Enter (Return)。A 的 450 ms 长按和 Plus 的 3 秒长按是同一行上的额外动作，所以那个视图不会把它们画成第二个控件。这个目录没有这份导出的应用内截图。
 
 还原步骤见 [README.zh.md](README.zh.md)。它和 Free3 + iPhone 的差别见[根目录 README](../../README.zh.md#three-setups) 里的对照表。
 
 ## 示意图
 
-下面这张图是为本仓库画的，不是 InputConfig 的截图。在这个布局上，Capture 在左侧方向键的下方，Home 在右侧摇杆的下方。灰色表示未绑定。X 是灰色。书面键位才是准的。
+下面这张图是为本仓库画的，不是 InputConfig 的截图。在这个布局上，Capture 在左侧方向键的下方，Home 在右侧摇杆的下方。灰色表示未绑定。X 不是灰色：它发送 Command+R（Refresh）。书面键位才是准的。
 
 ![带完整动作名称的 Joy-Con 示意图](joy-con-macropad-diagram.svg)
 
-A 是一个听写键。短按向已经在前台的应用发送 Command+D（Grok Bot Dictate）。按住 A 450 ms 发送 Command+Shift+D（Codex Dictate）。450 ms 是 InputConfig 常用的长按窗口，和内置的 Modifier Holds 预设相同。它不是 Plus 的 3 秒 Steer 长按。X 未绑定。
+A 是一个听写键。短按向已经在前台的应用发送 Command+D（Grok Bot Dictate）。按住 A 450 ms 发送 Command+Shift+D（Codex Dictate）。450 ms 是 InputConfig 常用的长按窗口，和内置的 Modifier Holds 预设相同。它不是 Plus 的 3 秒 Steer 长按。X 短按只发 Command+R（Refresh），没有长按。这是 macOS 的刷新和弦：Left Command + R。
 
 ## 准键位
 
-19 条绑定。`buttonFamily` 为 `nintendo`。预设钉在合体手柄上（`controllerModel` 为 `joycon-pair`，自定义名称 `Joy-Con (L/R)`）。
+20 条绑定。`buttonFamily` 为 `nintendo`。预设钉在合体手柄上（`controllerModel` 为 `joycon-pair`，自定义名称 `Joy-Con (L/R)`）。
 
 | 控件 | 发送 |
 | --- | --- |
@@ -37,7 +37,7 @@ A 是一个听写键。短按向已经在前台的应用发送 Command+D（Grok 
 | B | Delete（Backspace）。按键重复已打开 |
 | A，短按 | Command+D — Grok Bot Dictate。在松开时发出。和弦发给前台应用 |
 | A，按住 450 ms | Command+Shift+D — Codex Dictate。这是 InputConfig 常用的长按窗口，不是 Plus 的长按 |
-| X | 未绑定。导出文件里没有这一行 |
+| X | Command+R — Refresh。只短按。Left Command + R。没有长按 |
 | Plus，短按 | Enter（Return）。在松开时发出 |
 | Plus，按住 3 秒 | Command+Enter — Codex Steer。两个键同时发出，不是宏。只按住 Plus |
 | Minus | Escape |
@@ -51,7 +51,13 @@ A 是一行（按钮序号 1，分组 Buttons），不是宏，也不是第二�
 
 - **短按。** `outputs` 是两个键同时发出：Left Command（227）和 D（7）。这就是 Command+D，Grok Bot Dictate。这一行有长按动作，所以短于长按时间的那一下，InputConfig 在松开时才发这个和弦。和弦发给已经在前台的应用。官方长按说明：<https://inputconfig.com/help/hold-and-double-tap>。
 - **长按。** `holdThresholdMs` 是 450。`holdOutputs` 是三个键同时发出：Left Command（227）、Left Shift（225）和 D（7）。这就是 Command+Shift+D，Codex Dictate。450 ms 是 InputConfig 常用的长按窗口，和内置的 Modifier Holds 预设相同。它不是 Plus 的 3 秒 Steer 长按。长按动作不能是宏，所以两个和弦都是按键输出，不是一份 `macroSteps`。官方长按范围是 50–5000 ms。
-- **X。** 按钮序号 3 没有这一行。X 未绑定。
+
+### X 实际做的事
+
+X 是一行（按钮序号 3，分组 Buttons）。它只有短按。没有 `holdThresholdMs`，也没有 `holdOutputs`。
+
+- **短按。** `outputs` 是两个键同时发出：Left Command（227）和 R（21）。这就是 Command+R，macOS 的刷新和弦。预设的 note 把它叫做 Refresh。这一行没有长按，所以它不是 A 和 Plus 那种在松开时才发出的短按。
+- 它不是听写键。A 仍是唯一的听写键。
 
 InputConfig 没有按「当前前台应用」拆开的单条绑定条件。同一颗实体键始终发出同一个和弦。别的应用要跟上这只手柄，靠的是那个应用自己的快捷键。这份预设没有为 WorkBuddy 或 ZCode 另做一份映射。
 
@@ -91,7 +97,7 @@ Plus 的 Steer 长按也是这三秒。只按住 Plus。如果同时按住 Minus
 
 Touch Portal 的 Main 页和这份预设都有 Mission Control、Application Windows、Space Left、Space Right，以及 Scroll Up / Down。Edit 页和这份预设都有会话切换、Delete、Escape、Enter 和 Dictate。Tab 在手机的 Main 页上，在 Joy-Con 上是 Y。Joy-Con 的 Dictate 是一颗键 A：短按是 Command+D，按住 450 ms 是 Command+Shift+D。手机上仍是两个按钮，每个按钮只发自己的快捷键。Joy-Con 的 Plus 还可以按住 3 秒，发送 Command+Enter（Codex Steer）。手机上的 Enter，以及 Free3 的 Enter，仍是 Return。
 
-Joy-Con 有、手机没有的：Delete 按住会重复；A 是一个听写键，带短按和 450 ms 长按；ZL 和 ZR 发 Cursor Left 和 Cursor Right（Left Arrow 和 Right Arrow），按住也会重复。Joy-Con 上的 X 未绑定。手机上的 Grok Dictate 和 Codex Dictate 只发快捷键。方案 1 和方案 3 没有 Cursor Left，也没有 Cursor Right。
+Joy-Con 有、手机没有的：Delete 按住会重复；A 是一个听写键，带短按和 450 ms 长按；ZL 和 ZR 发 Cursor Left 和 Cursor Right（Left Arrow 和 Right Arrow），按住也会重复。X 短按发送 Command+R（Refresh），没有长按。手机页面不发 Refresh。手机上的 Grok Dictate 和 Codex Dictate 只发快捷键。方案 1 和方案 3 没有 Cursor Left，也没有 Cursor Right。
 
 本仓库只用官方免费档的 Touch Portal。iPhone 上的页面没有光标左和光标右。再加一页或把网格加大，需要 Touch Portal Pro。Pro 不是这里的方案，也没有购买。没有 Stream Deck 方案。
 
@@ -108,7 +114,7 @@ Joy-Con 没有 Command+Tab。它只留在方案 1 的 Free3 上。只有 iPhone 
 | Grok Bot Dictate | Command+D。应用内不能改。 | Command+D。Joy-Con 的 A 短按就发给前台应用。iPhone 上的按钮只发 Command+D。 |
 | Grok Bot Focus prompt | Command+I | 不发送。见[已知限制](../../README.zh.md#known-limitations)。 |
 | Grok Bot 上一个 / 下一个会话 | Option+Up / Option+Down | 同一组快捷键。Touch Portal 的 Prev/Next Session 和 Joy-Con 的 L/R 发的就是这组键。 |
-| Codex Dictate | Command+Shift+D | Command+Shift+D。Joy-Con 的 A 按住 450 ms 就发送它。X 未绑定。iPhone 上的按钮只发这个快捷键。Grok Bot（`com.anysphere.sand`）在前台时，Karabiner 会把键盘或 Touch Portal 的 Command+Shift+D 改成 Command+D。它不改写 Joy-Con 的按键。这是 2026-12-02 实测的。 |
+| Codex Dictate | Command+Shift+D | Command+Shift+D。Joy-Con 的 A 按住 450 ms 就发送它。X 短按发送 Command+R（Refresh），没有长按。iPhone 上的按钮只发这个快捷键。Grok Bot（`com.anysphere.sand`）在前台时，Karabiner 会把键盘或 Touch Portal 的 Command+Shift+D 改成 Command+D。它不改写 Joy-Con 的按键。这是 2026-12-02 实测的。 |
 | Codex 上一个会话（`previousThread`） | 本仓库没有核实官方默认。 | Option+Up。按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 把这条命令设成 `Alt+Up` 之后，Edit 页和 Joy-Con 的 L 发 Option+Up。 |
 | Codex 下一个会话（`nextThread`） | 本仓库没有核实官方默认。 | Option+Down。同一步骤把这条命令设成 `Alt+Down` 之后，Edit 页和 Joy-Con 的 R 发 Option+Down。 |
 | Codex Steer（`composer.steer`） | 没有出厂快捷键。 | Command+Enter。同一步骤把 `composer.steer` 设成 `CmdOrCtrl+Enter` 之后，Joy-Con 的 Plus 按住 3 秒就发这个和弦。Plus 短按仍是 Return，并且在松开时发出。 |
@@ -121,14 +127,14 @@ Joy-Con 没有 Command+Tab。它只留在方案 1 的 Free3 上。只有 iPhone 
 
 ## 与导出文件对照
 
-下面的按钮序号和 HID usage id 是 [`joy-con-macropad.json`](joy-con-macropad.json) 里存的值。动作名称来自预设自己的 note。按钮序号 3（X）没有这一行。
+下面的按钮序号和 HID usage id 是 [`joy-con-macropad.json`](joy-con-macropad.json) 里存的值。动作名称来自预设自己的 note。按钮序号 3（X）是 Command+R。
 
 | 按钮序号 | 控件 |
 | --- | --- |
 | 0 | B |
 | 1 | A（短按在松开时发 Command 227 + D 7；按住 450 ms 是 Command 227 + Shift 225 + D 7） |
 | 2 | Y |
-| 3 | X（未绑定；导出文件里没有这一行） |
+| 3 | X（短按 Command 227 + R 21；没有长按） |
 | 4 | L |
 | 5 | R |
 | 6 | ZL（Cursor Left，Left Arrow，按键重复） |
@@ -153,3 +159,4 @@ Joy-Con 没有 Command+Tab。它只留在方案 1 的 Free3 上。只有 iPhone 
 | 42 | Delete / Backspace |
 | 41 | Escape |
 | 7 | D |
+| 21 | R |

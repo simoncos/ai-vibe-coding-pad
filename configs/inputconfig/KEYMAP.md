@@ -2,23 +2,23 @@
 
 # Joy-Con Macropad keymap
 
-Frozen preset. It matches the live Joy-Con mapping on the author’s Mac as of 2 December 2026 (Asia/Shanghai). Hold the fused Joy-Con (L/R) pair like a Switch, not sideways.
+Frozen preset. It matches the live Joy-Con mapping on the author’s Mac as of 3 December 2026, about 08:11 (Asia/Shanghai). Hold the fused Joy-Con (L/R) pair like a Switch, not sideways.
 
-The written table below is the authority. The diagram writes the full labels, including A’s short press, A’s 450 ms hold, X unbound, the Plus short press, the 3-second Command+Enter hold, and the 0.55 stick deadzone. InputConfig’s layout view can clip a long label, and it shows a row’s short-press label. Plus appears there as Enter (Return). A’s 450 ms hold and Plus’s 3-second hold are extra actions on those same rows, so that view does not draw them as a second control. This folder does not include an in-app screenshot of this export.
+The written table below is the authority. The diagram writes the full labels, including A’s short press, A’s 450 ms hold, X’s short-press Command+R, the Plus short press, the 3-second Command+Enter hold, and the 0.55 stick deadzone. InputConfig’s layout view can clip a long label, and it shows a row’s short-press label. Plus appears there as Enter (Return). A’s 450 ms hold and Plus’s 3-second hold are extra actions on those same rows, so that view does not draw them as a second control. This folder does not include an in-app screenshot of this export.
 
 Restore steps: [README.md](README.md). How this sits next to Free3 + iPhone: the comparison table in the [root README](../../README.md#three-setups).
 
 ## Diagram
 
-The drawing below is drawn for this repository. It is not an InputConfig screenshot. On this layout, Capture sits below the left directional buttons, and Home sits below the right stick. Gray means unbound. X is gray. The written keymap is authoritative.
+The drawing below is drawn for this repository. It is not an InputConfig screenshot. On this layout, Capture sits below the left directional buttons, and Home sits below the right stick. Gray means unbound. X is not gray: it sends Command+R (Refresh). The written keymap is authoritative.
 
 ![Labeled Joy-Con diagram with complete action names](joy-con-macropad-diagram.svg)
 
-A is one dictation key. A short press sends Command+D (Grok Bot Dictate) into the app that is already frontmost. Holding A for 450 ms sends Command+Shift+D (Codex Dictate). 450 ms is InputConfig’s usual hold window, the same window as the built-in Modifier Holds preset. It is not the 3-second Plus Steer hold. X is unbound.
+A is one dictation key. A short press sends Command+D (Grok Bot Dictate) into the app that is already frontmost. Holding A for 450 ms sends Command+Shift+D (Codex Dictate). 450 ms is InputConfig’s usual hold window, the same window as the built-in Modifier Holds preset. It is not the 3-second Plus Steer hold. X sends Command+R (Refresh) on a short press only, with no hold. That is the macOS refresh chord: Left Command + R.
 
 ## Authoritative mapping
 
-19 bindings. `buttonFamily` is `nintendo`. The preset is pinned to the fused pair (`controllerModel` `joycon-pair`, custom name `Joy-Con (L/R)`).
+20 bindings. `buttonFamily` is `nintendo`. The preset is pinned to the fused pair (`controllerModel` `joycon-pair`, custom name `Joy-Con (L/R)`).
 
 | Control | Sends |
 | --- | --- |
@@ -37,7 +37,7 @@ A is one dictation key. A short press sends Command+D (Grok Bot Dictate) into th
 | B | Delete (Backspace). Key repeat is on |
 | A, short press | Command+D — Grok Bot Dictate. Fires on release. The chord goes to the frontmost app |
 | A, hold 450 ms | Command+Shift+D — Codex Dictate. InputConfig’s usual hold window, not the Plus hold |
-| X | Unbound. No row in the export |
+| X | Command+R — Refresh. Short press only. Left Command + R. No hold |
 | Plus, short press | Enter (Return). Fires on release |
 | Plus, hold 3 seconds | Command+Enter — Codex Steer. Two keys at once, not a macro. Hold Plus alone |
 | Minus | Escape |
@@ -51,7 +51,13 @@ A is one row (button index 1, section Buttons), not a macro and not a second bin
 
 - **Short press.** `outputs` is two keys at once: Left Command (227) and D (7). That is Command+D, Grok Bot Dictate. Because the row has a hold action, InputConfig fires that chord on release, for a press shorter than the hold time. The chord goes to the app that is already frontmost. Official hold behavior: <https://inputconfig.com/help/hold-and-double-tap>.
 - **Hold.** `holdThresholdMs` is 450. `holdOutputs` is three keys at once: Left Command (227), Left Shift (225), and D (7). That is Command+Shift+D, Codex Dictate. 450 ms is InputConfig’s usual hold window, the same window as the built-in Modifier Holds preset. It is not the 3-second Plus Steer hold. A hold action cannot be a macro, so both chords are key outputs, not a `macroSteps` list. The official hold range is 50–5000 ms.
-- **X.** Button index 3 has no row. X is unbound.
+
+### What X actually does
+
+X is one row (button index 3, section Buttons). It is a short press only. There is no `holdThresholdMs` and no `holdOutputs`.
+
+- **Short press.** `outputs` is two keys at once: Left Command (227) and R (21). That is Command+R, the macOS refresh chord. The preset note calls it Refresh. The row has no hold, so this is not the on-release short press used by A and Plus.
+- It is not a dictate key. A remains the only dictation key.
 
 InputConfig has no per-binding condition for the frontmost app. The same physical keys always emit the same chords. Another app follows this pad through its own shortcuts. This preset was not given a separate map for WorkBuddy or ZCode.
 
@@ -91,7 +97,7 @@ Three setups are documented. This page is Setup 2. The full table is in the [roo
 
 The Touch Portal Main page and this preset both have Mission Control, Application Windows, Space Left, Space Right, and Scroll Up / Down. The Edit page and this preset both have Tab’s neighbor keys for sessions, plus Delete, Escape, Enter, and Dictate. Tab itself is on Main (the phone) and on Y (the Joy-Con). Joy-Con Dictate is one key, A: a short press is Command+D and a 450 ms hold is Command+Shift+D. The phone keeps those as two buttons, and each button sends only its shortcut. Joy-Con Plus also holds for 3 seconds to send Command+Enter (Codex Steer). The phone’s Enter, and Free3’s Enter, stay Return.
 
-What the Joy-Con does that the phone does not: Delete repeats while held; A is one dictation key with a short press and a 450 ms hold; ZL and ZR send Cursor Left and Cursor Right (Left Arrow and Right Arrow), and those repeat while held. X is unbound on the Joy-Con. The phone’s Grok Dictate and Codex Dictate send only the shortcut. Setups 1 and 3 do not have Cursor Left or Cursor Right.
+What the Joy-Con does that the phone does not: Delete repeats while held; A is one dictation key with a short press and a 450 ms hold; ZL and ZR send Cursor Left and Cursor Right (Left Arrow and Right Arrow), and those repeat while held. X sends Command+R (Refresh) on a short press, with no hold. The phone pages do not send Refresh. The phone’s Grok Dictate and Codex Dictate send only the shortcut. Setups 1 and 3 do not have Cursor Left or Cursor Right.
 
 This repository uses only the official free Touch Portal tier. The iPhone pages do not have cursor left or cursor right. Adding another page or a larger grid would need Touch Portal Pro, which is not a setup here and was not purchased. There is no Stream Deck setup.
 
@@ -108,7 +114,7 @@ The columns are the app’s default shortcut and what this repository sends. The
 | Grok Bot Dictate | Command+D. It cannot be changed in the app. | Command+D. Joy-Con A sends it on a short press, into the frontmost app. The iPhone button sends Command+D only. |
 | Grok Bot Focus prompt | Command+I | Not sent. See [Known limitations](../../README.md#known-limitations). |
 | Grok Bot previous / next session | Option+Up / Option+Down | The same shortcuts. Touch Portal Prev/Next Session and Joy-Con L/R send them. |
-| Codex Dictate | Command+Shift+D | Command+Shift+D. Joy-Con A sends it when held for 450 ms. X is unbound. The iPhone button sends the shortcut only. While Grok Bot (`com.anysphere.sand`) is frontmost, Karabiner rewrites a keyboard or Touch Portal Command+Shift+D to Command+D. It does not rewrite Joy-Con presses. That was live-tested on 2026-12-02. |
+| Codex Dictate | Command+Shift+D | Command+Shift+D. Joy-Con A sends it when held for 450 ms. X sends Command+R (Refresh) on a short press and has no hold. The iPhone button sends the shortcut only. While Grok Bot (`com.anysphere.sand`) is frontmost, Karabiner rewrites a keyboard or Touch Portal Command+Shift+D to Command+D. It does not rewrite Joy-Con presses. That was live-tested on 2026-12-02. |
 | Codex previous session (`previousThread`) | Not verified in this repository. | Option+Up, after [`../codex/README.md`](../codex/README.md#install-this-remap) sets that command to `Alt+Up`. The Edit page and Joy-Con L send Option+Up. |
 | Codex next session (`nextThread`) | Not verified in this repository. | Option+Down, after the same steps set that command to `Alt+Down`. The Edit page and Joy-Con R send Option+Down. |
 | Codex Steer (`composer.steer`) | No factory default shortcut. | Command+Enter, after the same steps set `composer.steer` to `CmdOrCtrl+Enter`. Joy-Con Plus sends that chord when held for 3 seconds. A short press of Plus stays Return and fires on release. |
@@ -121,14 +127,14 @@ The free Touch Portal pages cannot reliably send two different shortcuts from on
 
 ## Export cross-check
 
-Button indexes and HID usage ids below are the values stored in [`joy-con-macropad.json`](joy-con-macropad.json). The action names are the preset’s own notes. Button index 3 (X) has no row.
+Button indexes and HID usage ids below are the values stored in [`joy-con-macropad.json`](joy-con-macropad.json). The action names are the preset’s own notes. Button index 3 (X) is Command+R.
 
 | Button index | Control |
 | --- | --- |
 | 0 | B |
 | 1 | A (short press Command 227 + D 7, on release; hold 450 ms is Command 227 + Shift 225 + D 7) |
 | 2 | Y |
-| 3 | X (unbound; no row in the export) |
+| 3 | X (short press Command 227 + R 21; no hold) |
 | 4 | L |
 | 5 | R |
 | 6 | ZL (Cursor Left, Left Arrow, key repeat) |
@@ -153,3 +159,4 @@ Button indexes and HID usage ids below are the values stored in [`joy-con-macrop
 | 42 | Delete / Backspace |
 | 41 | Escape |
 | 7 | D |
+| 21 | R |
