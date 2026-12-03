@@ -44,7 +44,7 @@ Setups 1, 2, and 3 share this procedure. Do not replace `~/.codex/keybindings.js
 
 | command | Written value |
 | --- | --- |
-| Dictate | Not in this file. The app shortcut stays Command+Shift+D. Joy-Con A sends that chord when held for 450 ms. A short press of A sends Command+D. X is unbound. |
+| Dictate | Not in this file. The app shortcut stays Command+Shift+D. Joy-Con A sends that chord when held for 450 ms. A short press of A sends Command+D. X sends Command+R (Refresh) on a short press and has no hold. |
 | `previousThread` | `Alt+Up` |
 | `nextThread` | `Alt+Down` |
 | `composer.steer` | `CmdOrCtrl+Enter` |

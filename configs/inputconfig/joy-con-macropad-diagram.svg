@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1280" font-family="Helvetica, Arial, sans-serif">
   <title>Joy-Con Macropad, held like a Switch</title>
-  <desc>Labeled diagram of the Joy-Con Macropad preset as of 2 December 2026. The pair is held like a Switch, not sideways. A is one dictation key: a short press sends Command+D, and holding A for 450 ms sends Command+Shift+D. X is unbound. Plus short-press is Enter and fires on release. Holding Plus for 3 seconds sends Command+Enter, Codex Steer. Stick-axis deadzone is 0.55. ZL is Cursor Left and ZR is Cursor Right, both with key repeat. Capture sits below the left directional buttons. Home sits below the right stick. Full action names are in the side panels. Unbound controls are gray. This is a diagram, not an InputConfig screenshot.</desc>
+  <desc>Labeled diagram of the Joy-Con Macropad preset as of 3 December 2026, about 08:11 (Asia/Shanghai). The pair is held like a Switch, not sideways. A is one dictation key: a short press sends Command+D, and holding A for 450 ms sends Command+Shift+D. X sends Command+R (Refresh) on a short press only, with no hold. Plus short-press is Enter and fires on release. Holding Plus for 3 seconds sends Command+Enter, Codex Steer. Stick-axis deadzone is 0.55. ZL is Cursor Left and ZR is Cursor Right, both with key repeat. Capture sits below the left directional buttons. Home sits below the right stick. Full action names are in the side panels. Unbound controls are gray. This is a diagram, not an InputConfig screenshot.</desc>
   <rect width="1520" height="1280" fill="#f4f0ea"/>
   <text x="40" y="46" font-size="28" font-weight="700" fill="#1c1917">Joy-Con Macropad</text>
-  <text x="40" y="76" font-size="16" fill="#44403c">Hold the pair like a Switch, not sideways. Live mapping 2 December 2026. InputConfig 1.11.</text>
-  <text x="40" y="100" font-size="14" fill="#57534e">Side panels are the complete labels. Gray means unbound. Plus has a short press and a 3-second hold.</text>
+  <text x="40" y="76" font-size="16" fill="#44403c">Hold the pair like a Switch, not sideways. Live mapping 3 December 2026, about 08:11. InputConfig 1.11.</text>
+  <text x="40" y="100" font-size="14" fill="#57534e">Side panels are the complete labels. Gray means unbound. X is Command+R. Plus has a short press and a 3-second hold.</text>
 
   <!-- Left labels -->
   <rect x="32" y="124" width="448" height="940" rx="16" fill="#fff" stroke="#e4ddd4"/>
@@ -48,8 +48,8 @@
 
   <text x="1060" y="420" font-size="15" font-weight="700" fill="#8a8178">Stick click (R3) — unbound</text>
 
-  <text x="1060" y="458" font-size="15" font-weight="700" fill="#8a8178">X — unbound</text>
-  <text x="1060" y="480" font-size="14" fill="#57534e">No row in this preset.</text>
+  <text x="1060" y="458" font-size="15" font-weight="700" fill="#1c1917">X — Refresh (Command+R)</text>
+  <text x="1060" y="480" font-size="14" fill="#44403c">Short press only. Left Command + R. No hold.</text>
 
   <text x="1060" y="514" font-size="15" font-weight="700" fill="#1c1917">Y — Tab</text>
 
@@ -104,8 +104,9 @@
   <text x="880" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="#1c1917">R</text>
   <circle cx="835" cy="320" r="18" fill="#fff"/>
   <text x="835" y="326" text-anchor="middle" font-size="18" font-weight="700" fill="#1c1917">+</text>
-  <circle cx="880" cy="400" r="18" fill="#d9d3cc"/>
-  <text x="880" y="406" text-anchor="middle" font-size="16" font-weight="700" fill="#5c564f">X</text>
+  <circle cx="880" cy="400" r="18" fill="#fff"/>
+  <text x="880" y="406" text-anchor="middle" font-size="16" font-weight="700" fill="#1c1917">X</text>
+  <text x="948" y="404" text-anchor="middle" font-size="11" font-weight="700" fill="#fff7ed">Cmd+R</text>
   <circle cx="830" cy="450" r="18" fill="#fff"/>
   <text x="830" y="456" text-anchor="middle" font-size="16" font-weight="700" fill="#1c1917">Y</text>
   <circle cx="930" cy="450" r="18" fill="#fff"/>
@@ -130,7 +131,7 @@
   <text x="40" y="1100" font-size="14" fill="#1c1917">Emergency stop: hold Minus and Plus together for 3 seconds (this still works if those buttons are remapped), or choose Deactivate on the menu-bar InputConfig icon.</text>
   <text x="40" y="1126" font-size="14" fill="#9f2d2d">Plus Steer is also 3 seconds. Hold Plus alone. Holding Minus at the same time can deactivate the preset.</text>
   <text x="40" y="1152" font-size="14" fill="#44403c">macOS does not report SL or SR, so they are not in this preset. Joy-Con motion is read when macOS reports it; this preset does not bind motion.</text>
-  <text x="40" y="1178" font-size="14" fill="#44403c">A short press is Command+D. Hold A for 450 ms for Command+Shift+D. X is unbound. Plus short press is Enter. Hold Plus alone for 3 seconds for Steer.</text>
-  <text x="40" y="1204" font-size="14" fill="#44403c">This diagram writes both holds. The written keymap is authoritative. Capture, Home, and X stay unbound. ZL is Cursor Left and ZR is Cursor Right.</text>
-  <text x="40" y="1230" font-size="14" fill="#1c1917">Stick-axis deadzone is 0.55 on all six stick bindings, raised from 0.45 on 1 December 2026. A’s 450 ms hold is the 2 December 2026 mapping.</text>
+  <text x="40" y="1178" font-size="14" fill="#44403c">A short press is Command+D. Hold A for 450 ms for Command+Shift+D. X short press is Command+R (Refresh), no hold. Plus short press is Enter. Hold Plus alone for 3 seconds for Steer.</text>
+  <text x="40" y="1204" font-size="14" fill="#44403c">This diagram writes both holds. The written keymap is authoritative. Capture and Home stay unbound. X is Command+R. ZL is Cursor Left and ZR is Cursor Right.</text>
+  <text x="40" y="1230" font-size="14" fill="#1c1917">Stick-axis deadzone is 0.55 on all six stick bindings, raised from 0.45 on 1 December 2026. A’s 450 ms hold is the 2 December 2026 mapping. X is Command+R as of 3 December 2026.</text>
 </svg>

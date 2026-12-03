@@ -3,12 +3,12 @@
   "id": "876899B1-B8BD-4B66-94ED-8883326EFD52",
   "filename": "78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json",
   "name": "Joy-Con Macropad",
-  "tag": "Two-handed Switch-style mapping for Grok Bot and Codex. A is one dictation key: short Command+D, hold Command+Shift+D. X is unbound.",
-  "notes": "Hold the pair like a Switch, not sideways. Left stick and D-pad: Control+Arrows (Mission Control, Application Windows, Spaces). Right stick up/down: Page Up/Down. Right stick left/right is unbound. L: Option+Up (Prev Session). R: Option+Down (Next Session). Y: Tab. B: Delete (Backspace), repeats while held. A short press: Command+D (Grok Bot Dictate) into the frontmost app; it does not open or switch apps. Hold A for 450 ms: Command+Shift+D (Codex Dictate). X is unbound. Plus: Enter (fires on release); hold Plus for 3 seconds: Command+Enter (Steer). Minus: Escape. ZL: Left Arrow (cursor left), repeats while held. ZR: Right Arrow (cursor right), repeats while held. Capture, Home and stick clicks are unbound. Deactivate from the menu bar InputConfig icon, or hold Minus and Plus for 3 seconds (works even if Minus is remapped).",
+  "tag": "Two-handed Switch-style mapping for Grok Bot and Codex. A is one dictation key: short Command+D, hold Command+Shift+D. X: Command+R (Refresh).",
+  "notes": "Hold the pair like a Switch, not sideways. Left stick and D-pad: Control+Arrows (Mission Control, Application Windows, Spaces). Right stick up/down: Page Up/Down. Right stick left/right is unbound. L: Option+Up (Prev Session). R: Option+Down (Next Session). Y: Tab. B: Delete (Backspace), repeats while held. A short press: Command+D (Grok Bot Dictate) into the frontmost app; it does not open or switch apps. Hold A for 450 ms: Command+Shift+D (Codex Dictate). X: Command+R (Refresh). Plus: Enter (fires on release); hold Plus for 3 seconds: Command+Enter (Steer). Minus: Escape. ZL: Left Arrow (cursor left), repeats while held. ZR: Right Arrow (cursor right), repeats while held. Capture, Home and stick clicks are unbound. Deactivate from the menu bar InputConfig icon, or hold Minus and Plus for 3 seconds (works even if Minus is remapped).",
   "groupID": "065AE52F-1D3C-46D4-9AFF-8409C4838971",
   "sortOrder": 0,
   "createdAt": 817571375.1960709,
-  "modifiedAt": 817894289.042727,
+  "modifiedAt": 817949523.371297,
   "isActive": false,
   "buttonFamily": "nintendo",
   "touchpadRegions": [],
@@ -302,6 +302,27 @@
               "id": "0C9A34E6-C7A5-4EC0-806F-E40348FE790C",
               "type": "key",
               "keyCode": 43
+            }
+          ]
+        },
+        {
+          "id": "BA9FA431-8A2B-4DE6-B36E-296B6B6B6117",
+          "section": "Buttons",
+          "note": "Refresh (Command+R)",
+          "input": {
+            "type": "btn",
+            "index": 3
+          },
+          "outputs": [
+            {
+              "id": "DB9C1B8F-00CC-4DE8-A8BD-387137CC8136",
+              "type": "key",
+              "keyCode": 227
+            },
+            {
+              "id": "7C0CA1B4-B31A-4255-990D-5595E48201A2",
+              "type": "key",
+              "keyCode": 21
             }
           ]
         },

@@ -44,7 +44,7 @@
 
 | command | 写入的值 |
 | --- | --- |
-| Dictate | 不在这个文件里。应用自己的听写快捷键仍是 Command+Shift+D。Joy-Con 的 A 按住 450 ms 发这个和弦。A 短按发 Command+D。X 未绑定。 |
+| Dictate | 不在这个文件里。应用自己的听写快捷键仍是 Command+Shift+D。Joy-Con 的 A 按住 450 ms 发这个和弦。A 短按发 Command+D。X 短按发送 Command+R（Refresh），没有长按。 |
 | `previousThread` | `Alt+Up` |
 | `nextThread` | `Alt+Down` |
 | `composer.steer` | `CmdOrCtrl+Enter` |

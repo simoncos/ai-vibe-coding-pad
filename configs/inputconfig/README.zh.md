@@ -6,24 +6,24 @@
 
 不要用 BetterJoy、AntiMicroX、JoyKeyMapper 或 Karabiner 来映射 Joy-Con。Karabiner 仍属于方案 1，而且只保留 Grok Bot 的键盘规则。它不是 Joy-Con 的映射程序。
 
-这个目录是冻结的预设。它与作者 Mac 上截至 2026-12-02（Asia/Shanghai）的实时 Joy-Con 映射一致。示意图是为本仓库画的，不是 InputConfig 的截图。ZL 和 ZR 是 Cursor Left 和 Cursor Right。Plus 的短按是 Enter (Return)，3 秒长按是 Command+Enter。A 的短按是 Command+D，按住 A 450 ms 是 Command+Shift+D。X 未绑定。InputConfig 的布局视图会截断过长的标签，并且显示短按标签，所以以书面键位为准。
+这个目录是冻结的预设。它与作者 Mac 上截至 2026-12-03 约 08:11（Asia/Shanghai）的实时 Joy-Con 映射一致。示意图是为本仓库画的，不是 InputConfig 的截图。ZL 和 ZR 是 Cursor Left 和 Cursor Right。Plus 的短按是 Enter (Return)，3 秒长按是 Command+Enter。A 的短按是 Command+D，按住 A 450 ms 是 Command+Shift+D。X 短按只发 Command+R（Refresh），没有长按。InputConfig 的布局视图会截断过长的标签，并且显示短按标签，所以以书面键位为准。
 
 | | |
 | --- | --- |
 | 预设名称 | Joy-Con Macropad |
 | 导出文件里的预设 id | `876899B1-B8BD-4B66-94ED-8883326EFD52`。全新导入会另给一个 id，不保留这一个。 |
-| 绑定数 | 19 |
+| 绑定数 | 20 |
 | `buttonFamily` | `nintendo` |
 | 设备 | 合体的 Joy-Con (L/R)。`controllerModel` 为 `joycon-pair`，自定义名称是 `Joy-Con (L/R)`。 |
 | 导出文件里的 `filename` | `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`。这是导出那台 Mac 上的文件名。全新导入不会写成这个名字。 |
 | 导出文件里的 `groupID` | `065AE52F-1D3C-46D4-9AFF-8409C4838971`。这是来源 Mac 上的文件夹 id。这台 Mac 没有同 id 的文件夹时，导入会清掉它，预设显示为未分组。 |
 | 仓库中的文件 | [`joy-con-macropad.json`](joy-con-macropad.json) |
 
-双手拿法与 Switch 相同，不要横过来单手握。键位、注意项和示意图见 [`KEYMAP.zh.md`](KEYMAP.zh.md)。InputConfig 布局视图把标签截断的地方，以及两处长按，以书面键位为准。A 是一个听写键。X 未绑定。Plus 短按是 Enter (Return)。
+双手拿法与 Switch 相同，不要横过来单手握。键位、注意项和示意图见 [`KEYMAP.zh.md`](KEYMAP.zh.md)。InputConfig 布局视图把标签截断的地方，以及两处长按，以书面键位为准。A 是一个听写键。X 短按只发 Command+R（Refresh），没有长按。Plus 短按是 Enter (Return)。
 
 六条摇杆轴绑定的死区都是 0.55。`sensitivityMultiplier` 仍是 1。死区在 0.3 时，轻触就会切换 Space 或滚动。实时预设曾经用 0.45，仍然偏灵敏，所以在 2026-12-01 把死区提到 0.55。如果摇杆还是太灵，可以再调高。方向键是 hat，不是轴，没有改。
 
-L 和 R 发的是 Option+Up 和 Option+Down。ZL（按钮序号 6，分组 Triggers）发 Left Arrow，也就是 Cursor Left。ZR（按钮序号 7，分组 Triggers）发 Right Arrow，也就是 Cursor Right。两个扳机都打开了按键重复，和 B（Delete）同一个标志。InputConfig 也会把 ZL 和 ZR 报成轴 4 和轴 5（0 或 1 的副本）。这份预设绑的是按钮，不是那两条轴。A（按钮序号 1）短按发 Command+D，并且在松开时才发出。按住 A 450 ms（`holdThresholdMs` 为 450）发 Command+Shift+D：Left Command（227）、Left Shift（225）和 D（7）同时发出。450 ms 是 InputConfig 常用的长按窗口，和内置的 Modifier Holds 预设相同。它不是 Plus 的长按。X（按钮序号 3）没有这一行。Plus（按钮序号 9）短按发 Return，并且在松开时才发出。按住 Plus 3 秒（`holdThresholdMs` 为 3000）发 Command+Enter：Left Command（227）和 Return（40）同时发出。两处长按都不是宏。官方长按范围是 50–5000 ms：<https://inputconfig.com/help/hold-and-double-tap>。Capture、Home 和摇杆按下仍未绑定。InputConfig 没有按前台应用拆开的单条绑定，所以这些和弦不随前台应用改变。
+L 和 R 发的是 Option+Up 和 Option+Down。ZL（按钮序号 6，分组 Triggers）发 Left Arrow，也就是 Cursor Left。ZR（按钮序号 7，分组 Triggers）发 Right Arrow，也就是 Cursor Right。两个扳机都打开了按键重复，和 B（Delete）同一个标志。InputConfig 也会把 ZL 和 ZR 报成轴 4 和轴 5（0 或 1 的副本）。这份预设绑的是按钮，不是那两条轴。A（按钮序号 1）短按发 Command+D，并且在松开时才发出。按住 A 450 ms（`holdThresholdMs` 为 450）发 Command+Shift+D：Left Command（227）、Left Shift（225）和 D（7）同时发出。450 ms 是 InputConfig 常用的长按窗口，和内置的 Modifier Holds 预设相同。它不是 Plus 的长按。X（按钮序号 3，分组 Buttons）短按只发 Command+R，没有长按：Left Command（227）和 R（21）同时发出。这是 macOS 的刷新和弦。Plus（按钮序号 9）短按发 Return，并且在松开时才发出。按住 Plus 3 秒（`holdThresholdMs` 为 3000）发 Command+Enter：Left Command（227）和 Return（40）同时发出。两处长按都不是宏。官方长按范围是 50–5000 ms：<https://inputconfig.com/help/hold-and-double-tap>。Capture、Home 和摇杆按下仍未绑定。InputConfig 没有按前台应用拆开的单条绑定，所以这些和弦不随前台应用改变。
 
 Codex 要按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 里那一套共用步骤改过，才会跟上 L、R 和 Plus 长按。那一套步骤会改会话键，把 `composer.steer` 设成 `CmdOrCtrl+Enter`，并把 `composer.submitInBackground` 设成 `null`。不要用仓库里的副本替换 `~/.codex/keybindings.json`。改完后要重启 ChatGPT / Codex。不要为了试一下，往正在进行的对话或一条打开的审批里注入按键。
 
@@ -49,7 +49,7 @@ Page Up 和 Page Down 需要窗口已获得焦点，聊天输入框没有焦点�
 
 1. 从 Mac App Store 安装 InputConfig 1.11（id `6777759147`）。
 2. 导入 [`joy-con-macropad.json`](joy-con-macropad.json)。打开这个预设文件，把它拖到 Dock 图标上，或在任意预设旁边的菜单里选 **Import Preset File**。
-3. 核对页会列出每一个动作。复选框 **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text** 默认是勾上的。这份预设没有那些动作。A 只发按键和弦：短按是 Command+D，按住 450 ms 是 Command+Shift+D。这个框保持勾选也不会去掉它们。X 未绑定，文件里也没有它。如果文件里带有分享者自己的激活快捷键，导入不会带上它。
+3. 核对页会列出每一个动作。复选框 **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text** 默认是勾上的。这份预设没有那些动作。A 只发按键和弦：短按是 Command+D，按住 450 ms 是 Command+Shift+D。这个框保持勾选也不会去掉它们。X 也是按键和弦：短按 Command+R，没有长按。这个框保持勾选也不会去掉它。如果文件里带有分享者自己的激活快捷键，导入不会带上它。
 4. 导入会给预设一个新的 `id` 和新的磁盘文件名（`<新的 uuid>.json`）。它不保留 `876899B1-B8BD-4B66-94ED-8883326EFD52`，也不会写成 `78AB0AF0-319A-4EEB-8BC0-3D59C5C65713.json`。全新导入不会盖掉一台机器上碰巧 id 相同的本地预设。
 5. `groupID` `065AE52F-1D3C-46D4-9AFF-8409C4838971` 是来源 Mac 上的文件夹。这台 Mac 没有同 id 的文件夹时，导入把 `groupID` 设为 null，预设显示为未分组。不要为了凑这个 UUID 去建文件夹，也不要拷贝 `groups.json`。
 6. 导入之后预设是未激活的。第一次启动时，应用会列出它要做的事并请你确认。选中 **Joy-Con Macropad**，点击 **Activate**。InputConfig 每次启动都没有激活的预设。A 和 X 上没有要改的应用路径。先自己把 Grok Bot 或 Codex 调到前台，再用 A。
