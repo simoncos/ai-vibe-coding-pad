@@ -88,7 +88,7 @@ Plus 的 Steer 长按也是这三秒。只按住 Plus。如果同时按住 Minus
 1. A 把和弦发给已经在前台的应用。先自己把 Grok Bot 或 Codex 调到前台，再按 A。
 2. A 的长按是 450 ms。Plus 的 Steer 长按是 3 秒，而且只按住 Plus。同时按住 Minus 时预设可能被停用，因为官方停用仍是同时按住 Minus 和 Plus 3 秒。
 3. Karabiner 看不到 InputConfig 的 Joy-Con 事件（2026-12-02 实测）。Grok Bot（`com.anysphere.sand`）在前台时，Karabiner 仍会把键盘或 Touch Portal 的 Command+Shift+D 改成 Command+D。它不改写 Joy-Con 的 A。因此 A 的短按是 Command+D，A 的长按是 Command+Shift+D。
-4. InputConfig 没有按前台应用拆开的单条绑定，所以同一颗实体键始终发出同一个和弦。WorkBuddy 和 ZCode 靠它们自己的快捷键来用这些和弦。手柄没有为它们改过。这两个应用把上一个任务 / 下一个任务改成 Option+Up 和 Option+Down 之后，L 和 R 才用来切换任务。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。Grok Bot 和 Codex 没有发现同样会在输入框有焦点时忽略会话切换。对这两个应用，更熟悉的焦点限制是窗口不在前台，以及输入框有焦点时的 Page Up / Page Down。
+4. InputConfig 没有按前台应用拆开的单条绑定，所以同一颗实体键始终发出同一个和弦。WorkBuddy 和 ZCode 靠下面[官方默认与当前改键](#official-defaults)里的应用内设置来用这些和弦。手柄没有为它们改过。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。Grok Bot 和 Codex 没有发现同样会在输入框有焦点时忽略会话切换。对这两个应用，更熟悉的焦点限制是窗口不在前台，以及输入框有焦点时的 Page Up / Page Down。
 5. 右摇杆的 Page Up 和 Page Down 需要窗口已获得焦点。Minus 发送的是 Escape，不要拿来失焦。A 的听写不需要先让输入框获得焦点。窗口焦点和输入框焦点是两层。共用的说明和办法在[已知限制](../../README.zh.md#known-limitations)。
 
 ## 和另外两套的差别
@@ -105,25 +105,91 @@ Joy-Con 没有 Command+Tab。它只留在方案 1 的 Free3 上。只有 iPhone 
 
 方案 2 是更完整的一套。ZL 和 ZR 发送光标左、光标右，按住会重复。A 是一个听写键，把和弦发给已经在前台的应用。它不需要 iPhone 和 Mac 在同一个 Wi-Fi。
 
+<a id="official-defaults"></a>
+
 ## 官方默认与当前改键
 
-两列分别是应用的默认快捷键，和本仓库发送的。Touch Portal 页面和 Karabiner 规则都没有因这份 Joy-Con 预设而改动。Codex 示例现在还绑定了 Steer，并解除了后台发送，这是 Plus 长按要用的。同一张表在[根目录 README](../../README.zh.md#official-defaults)。
+同样的两组在[根目录 README](../../README.zh.md#official-defaults)。本页再写一遍，避免 Joy-Con 预设变成另一份不一样的清单。**应用内设置**在 Grok Bot、Codex、WorkBuddy 或 ZCode 里面。**其它工具里的设置**是这份 InputConfig 预设、Karabiner-Elements、Touch Portal 和 Free3。这份 Joy-Con 预设没有为 WorkBuddy 或 ZCode 改过。Touch Portal 页面和 Karabiner 规则也没有因它而改动。Codex 示例绑定了 Steer，并解除了后台发送，这是 Plus 长按要用的。
 
-| | 应用的默认快捷键 | 本仓库发送的 |
+### 一眼看完
+
+| 位置 | 属于 | 要改什么 |
 | --- | --- | --- |
-| Grok Bot Dictate | Command+D。应用内不能改。 | Command+D。Joy-Con 的 A 短按就发给前台应用。iPhone 上的按钮只发 Command+D。 |
-| Grok Bot Focus prompt | Command+I | 不发送。见[已知限制](../../README.zh.md#known-limitations)。 |
-| Grok Bot 上一个 / 下一个会话 | Option+Up / Option+Down | 同一组快捷键。Touch Portal 的 Prev/Next Session 和 Joy-Con 的 L/R 发的就是这组键。 |
-| Codex Dictate | Command+Shift+D | Command+Shift+D。Joy-Con 的 A 按住 450 ms 就发送它。X 短按发送 Command+R（Refresh），没有长按。iPhone 上的按钮只发这个快捷键。Grok Bot（`com.anysphere.sand`）在前台时，Karabiner 会把键盘或 Touch Portal 的 Command+Shift+D 改成 Command+D。它不改写 Joy-Con 的按键。这是 2026-12-02 实测的。 |
-| Codex 上一个会话（`previousThread`） | 本仓库没有核实官方默认。 | Option+Up。按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 把这条命令设成 `Alt+Up` 之后，Edit 页和 Joy-Con 的 L 发 Option+Up。 |
-| Codex 下一个会话（`nextThread`） | 本仓库没有核实官方默认。 | Option+Down。同一步骤把这条命令设成 `Alt+Down` 之后，Edit 页和 Joy-Con 的 R 发 Option+Down。 |
-| Codex Steer（`composer.steer`） | 没有出厂快捷键。 | Command+Enter。同一步骤把 `composer.steer` 设成 `CmdOrCtrl+Enter` 之后，Joy-Con 的 Plus 按住 3 秒就发这个和弦。Plus 短按仍是 Return，并且在松开时发出。 |
-| Codex 后台发送（`composer.submitInBackground`） | Command+Enter（`CmdOrCtrl+Enter`）。 | 解除绑定（`null`）。出厂快捷键正是 Command+Enter，所以以前按住 Plus 会有反应，但并不是 Steer：它把消息发到了后台。 |
-| Karabiner 17.0.0 | 两个应用都不自带这条规则。 | 仅当 Grok Bot（`com.anysphere.sand`）在前台时，把 Command+Shift+D 改写成 Command+D。这覆盖键盘，以及 Edit 页的 Codex Dictate 按钮。它不覆盖 Joy-Con。2026-12-02 实测：Karabiner 看不到 InputConfig 的 Joy-Con 事件，所以 A 是短按加 450 ms 长按，而不是交给 Karabiner 去改写的一个和弦。 |
+| Grok Bot | 应用内设置 | 不用改。听写仍是 Command+D。上一个 / 下一个会话仍是 Option+Up / Option+Down。 |
+| Codex | 应用内设置 | `~/.codex/keybindings.json`：`previousThread` 为 `Alt+Up`，`nextThread` 为 `Alt+Down`，`composer.steer` 为 `CmdOrCtrl+Enter`，`composer.submitInBackground` 为 `null`。听写仍是 Command+Shift+D。 |
+| WorkBuddy | 应用内设置 | 设置 → 快捷键。取消「按住左 Option」的语音。上一个 / 下一个任务改成 Option+Up / Option+Down。锁定的 Command+D、发送 Enter、停止 Escape 保持不动。 |
+| ZCode | 应用内设置 | Settings → Keyboard Shortcuts。语音保留 Command+Shift+D，并加上 Command+D。上一个 / 下一个任务改成 Option+Up / Option+Down。发送仍是 Enter。Command+Enter 保持未绑定。 |
+| InputConfig 1.11 | 其它工具 | 本页的 Joy-Con 预设。没有为 WorkBuddy 或 ZCode 改过。 |
+| Karabiner-Elements 17 | 其它工具 | 一条规则：Grok Bot 在前台时，键盘和 Touch Portal 上的 Command+Shift+D 变成 Command+D。 |
+| Touch Portal | 其它工具 | 本仓库里的免费页面（方案 1 和方案 3）。 |
+| Free3 | 其它工具 | 不用改。本仓库不改它的键。 |
+
+### 应用内设置
+
+这些是每个应用自己的快捷键设置。手柄发出的和弦不变。应用要么本来就对得上，要么在这里改成对得上。
+
+#### Grok Bot
+
+应用内不用改。
+
+| 动作 | 官方默认 | 当前 |
+| --- | --- | --- |
+| 听写 | Command+D。应用内不能改。 | 不改。Joy-Con 的 A 短按向已经在前台的应用发 Command+D。iPhone 上的 Grok Dictate 只发 Command+D。 |
+| 上一个 / 下一个会话 | Option+Up / Option+Down | 不改。手柄发的就是这一对。Touch Portal 的 Prev/Next Session 和 Joy-Con 的 L/R 发的就是这组键。 |
+| Focus prompt | Command+I | 不发送。见[已知限制](../../README.zh.md#known-limitations)。 |
+
+#### Codex
+
+应用内设置，写在 `~/.codex/keybindings.json`。步骤在 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap)。
+
+| 动作 | 官方默认 | 当前 |
+| --- | --- | --- |
+| 听写 | Command+Shift+D | 应用内不改。Joy-Con 的 A 按住 450 ms 发送它。X 短按发送 Command+R（Refresh），没有长按。iPhone 上的按钮只发 Command+Shift+D。Grok Bot 在前台时，下面「其它工具里的设置」中的 Karabiner 那一行会改写键盘或 Touch Portal 的 Command+Shift+D。 |
+| 上一个会话（`previousThread`） | 本仓库没有核实官方默认。 | `Alt+Up`。Edit 页和 Joy-Con 的 L 发 Option+Up。 |
+| 下一个会话（`nextThread`） | 本仓库没有核实官方默认。 | `Alt+Down`。Edit 页和 Joy-Con 的 R 发 Option+Down。 |
+| Steer（`composer.steer`） | 没有出厂快捷键。 | `CmdOrCtrl+Enter`。Joy-Con 的 Plus 按住 3 秒发 Command+Enter。Plus 短按仍是 Return，并且在松开时发出。 |
+| 后台发送（`composer.submitInBackground`） | Command+Enter（`CmdOrCtrl+Enter`）。 | 解除绑定（`null`）。出厂快捷键正是 Command+Enter，所以以前按住 Plus 会有反应，但并不是 Steer：它把消息发到了后台。 |
 
 写在 Codex 文件里的记号是 `Alt` 而不是 `Option`，是 `Up` / `Down` 而不是 `ArrowUp` / `ArrowDown`。Steer 写成 `CmdOrCtrl+Enter`。三套方案共用 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap)。不要用本仓库里的副本替换用户自己的 `~/.codex/keybindings.json`。如果那个文件里已经有 `focusMainChat` 为 `Alt+L`，这一条也不能可靠地让 Codex 输入框获得焦点。见[已知限制](../../README.zh.md#known-limitations)。改完键位文件后要重启 ChatGPT / Codex。不要为了试 Steer，往正在进行的对话或一条打开的审批里注入按键。
 
 免费版 Touch Portal 不能可靠地按前台应用，让同一个按钮发两套不同的快捷键。所以先把 Codex 改成和 Grok Bot 一样，Prev Session / Next Session 只发这一对。改完键位文件后要重启 ChatGPT / Codex。
+
+#### WorkBuddy
+
+应用内设置。作者的 Mac，版本 5.11.3，2026-12-02 已改。打开 设置 → 快捷键（头像菜单，或 帮助 → 设置 → 快捷键）。
+
+| 动作 | 官方默认 | 当前 |
+| --- | --- | --- |
+| 语音（按住） | 按住左 Option | 已取消绑定。 |
+| 语音（组合键） | Command+D，这一行是锁定的 | 保持。打开了语音输入时，Command+D 的语音才有效。 |
+| 发送 | Enter | 仍是 Enter。 |
+| 停止 | Escape | 仍是 Escape。 |
+| 上一个 / 下一个任务 | Command+[ / Command+] | Option+Up / Option+Down。 |
+| Plus 长按（Command+Enter） | 这不是 Steer。主输入框里的默认是换行。 | 保持这样。在 Cowriting 的 AI 编辑框里，Plus 长按会发送。 |
+
+快捷键可能会云同步。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。这条限制在[已知限制](../../README.zh.md#known-limitations)。
+
+#### ZCode
+
+应用内设置。作者的 Mac，版本 4.1.2，2026-12-02 已改。打开 Settings → Keyboard Shortcuts。
+
+| 动作 | 官方默认 | 当前 |
+| --- | --- | --- |
+| 语音 | 只有 Command+Shift+D。Command+D 没有绑定。 | 同时有 Command+Shift+D 和 Command+D。如果重置某一行，保留 Command+Shift+D。 |
+| 发送 | Enter | 仍是 Enter。 |
+| 上一个 / 下一个任务 | Command+Shift+[ / Command+Shift+] | Option+Up / Option+Down。 |
+| Steer / Command+Enter | 没有绑定。没有 Steer 快捷键。 | 保持未绑定。Plus 长按不要绑上。 |
+
+### 其它工具里的设置
+
+这些在 InputConfig、Karabiner-Elements、Touch Portal 和 Free3 里。它们不是 Grok Bot、Codex、WorkBuddy、ZCode 里面的快捷键页。
+
+| 工具 | 原本 | 本仓库里的设置 |
+| --- | --- | --- |
+| InputConfig 1.11 的 Joy-Con 预设 | InputConfig 不自带这份宏键盘预设。 | A 短按是 Command+D。按住 A 450 ms 是 Command+Shift+D。X 短按是 Command+R，没有长按。L / R 是 Option+Up / Option+Down。Plus 短按是 Enter（Return，在松开时发出）。按住 Plus 3 秒是 Command+Enter。这份 Joy-Con 预设没有为 WorkBuddy 或 ZCode 改过。 |
+| Karabiner-Elements 17.0.0 | 两个应用都不自带这条规则。 | 仅当 Grok Bot（`com.anysphere.sand`）在前台时，把 Command+Shift+D 改写成 Command+D。这覆盖键盘，以及 Edit 页的 Codex Dictate 按钮。它不覆盖 Joy-Con。2026-12-02 实测：Karabiner 看不到 InputConfig 的 Joy-Con 事件，所以 A 是短按加 450 ms 长按，而不是交给 Karabiner 去改写的一个和弦。 |
+| Touch Portal 免费页面 | 不是应用自带的默认键。 | 本仓库里的两页免费页面，方案 1 和方案 3 使用。 |
+| Free3 | 在作者的设备上，三个键是 Command+Tab、Dictate 和 Enter。 | 本仓库不改它的键。 |
 
 ## 与导出文件对照
 

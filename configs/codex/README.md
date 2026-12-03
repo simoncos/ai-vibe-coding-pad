@@ -52,7 +52,7 @@ Setups 1, 2, and 3 share this procedure. Do not replace `~/.codex/keybindings.js
 
 The file uses `Alt`, not `Option`, and `Up` / `Down`, not `ArrowUp` / `ArrowDown`. Steer uses `CmdOrCtrl+Enter`.
 
-Grok Bot’s own session keys are already Option+Up / Option+Down, so Grok Bot is not edited. The Edit page’s Prev Session / Next Session buttons, and Joy-Con L / R, send only Option+Up / Option+Down. The comparison of app defaults and what this repository sends is in the [root README](../../README.md#official-defaults).
+Grok Bot’s own session keys are already Option+Up / Option+Down, so Grok Bot is not edited. The Edit page’s Prev Session / Next Session buttons, and Joy-Con L / R, send only Option+Up / Option+Down. The in-app and other-tool inventory, including these Codex rows, is in the [root README](../../README.md#official-defaults).
 
 ## Earlier drafts
 

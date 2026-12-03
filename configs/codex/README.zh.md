@@ -52,7 +52,7 @@
 
 这个文件用 `Alt` 而不是 `Option`，用 `Up` / `Down` 而不是 `ArrowUp` / `ArrowDown`。Steer 用 `CmdOrCtrl+Enter`。
 
-Grok Bot 自己的会话键已经是 Option+Up / Option+Down，所以不用改 Grok Bot。Edit 页的 Prev Session / Next Session，以及 Joy-Con 的 L / R，只发 Option+Up / Option+Down。应用默认快捷键和本仓库实际发送的对照在[根目录 README](../../README.zh.md#official-defaults)。
+Grok Bot 自己的会话键已经是 Option+Up / Option+Down，所以不用改 Grok Bot。Edit 页的 Prev Session / Next Session，以及 Joy-Con 的 L / R，只发 Option+Up / Option+Down。应用内设置和其它工具的清单，包括这里的 Codex 几行，在[根目录 README](../../README.zh.md#official-defaults)。
 
 ## 更早的草稿
 

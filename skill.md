@@ -53,24 +53,91 @@ Setups 1 and 3 share `(main).tml` and `Edit.tml`. Setup 1 also keeps Free3.
 | Command+Tab | Free3 only | Not on the Joy-Con | Not on the pad. Use Mission Control |
 | What has to be running | iPhone, Touch Portal desktop, Services helper, and Free3 | InputConfig and the fused Joy-Con. No phone and no Touch Portal | iPhone, Touch Portal desktop, and the Services helper. No Free3 |
 
-Joy-Con A sends its chord into whichever app is already frontmost. Bring that app forward yourself, then press A. Holding A is 450 ms, InputConfig’s usual hold window, not the 3-second Plus Steer hold. Karabiner does not see InputConfig Joy-Con events (live-tested 2026-12-02), so A is not one Command+Shift+D for Karabiner to rewrite while Grok Bot is frontmost. InputConfig has no per-binding front-app condition. The same physical keys always emit the same chords. WorkBuddy and ZCode were not given a different pad map. L and R switch tasks there only after those apps remap previous task and next task to Option+Up and Option+Down. WorkBuddy ignores that switch while focus is in the composer, a search field, or an overlay; click a sidebar task first. Do not edit the frozen preset to special-case an app unless the user asks.
+Joy-Con A sends its chord into whichever app is already frontmost. Bring that app forward yourself, then press A. Holding A is 450 ms, InputConfig’s usual hold window, not the 3-second Plus Steer hold. Karabiner does not see InputConfig Joy-Con events (live-tested 2026-12-02), so A is not one Command+Shift+D for Karabiner to rewrite while Grok Bot is frontmost. InputConfig has no per-binding front-app condition. The same physical keys always emit the same chords. WorkBuddy and ZCode were not given a different pad map. They match L / R through the in-app previous / next task rows in [Official defaults and current remaps](#official-defaults). WorkBuddy ignores that switch while focus is in the composer, a search field, or an overlay; click a sidebar task first. Do not edit the frozen preset to special-case an app unless the user asks.
+
+<a id="official-defaults"></a>
 
 ## Official defaults and current remaps
 
-| | Official default | Current in this stack |
+The same split is in [README.md](README.md#official-defaults). **In-app settings** are inside Grok Bot, Codex, WorkBuddy, or ZCode. **Other-tool settings** are InputConfig, Karabiner-Elements, Touch Portal, and Free3. Keep this list the same as the README.
+
+### At a glance
+
+| Where | Kind | What must change |
 | --- | --- | --- |
-| Grok Bot Dictate | Command+D. It cannot be changed in the app. | Still Command+D. Joy-Con A sends it on a short press, into the frontmost app. |
-| Grok Bot Focus prompt | Command+I | Still Command+I. Not placed on any of the three setups. |
-| Grok Bot session switch | Option+Up / Option+Down | Unchanged. Touch Portal and Joy-Con L/R send these. |
-| Codex Dictate | Command+Shift+D | Still Command+Shift+D. The Edit page sends it into the frontmost app. Joy-Con A sends it when held for 450 ms. X sends Command+R (Refresh) on a short press and has no hold. |
-| Codex `previousThread` | Not in `configs/codex/keybindings.json`. That file only stores `Alt+Up` for this command. An earlier Touch Portal page in this project sent Command+Option+Left (previous-page example). Command+Option+[ was a draft example in an older `configs/codex/README.md`, not an official app default. | `Alt+Up`. The Edit page and Joy-Con L send Option+Up. |
-| Codex `nextThread` | Not in `configs/codex/keybindings.json`. The same earlier page sent Command+Option+Right (previous-page example). | `Alt+Down`. The Edit page and Joy-Con R send Option+Down. |
-| Codex `composer.steer` | No factory default shortcut. | `CmdOrCtrl+Enter`. Joy-Con Plus sends Command+Enter when held for 3 seconds. A short press of Plus stays Return and fires on release. |
-| Codex `composer.submitInBackground` | Factory default `CmdOrCtrl+Enter`. | `null`. Leaving the factory shortcut in place makes a Plus hold send in the background instead of Steering. |
-| Karabiner 17.0.0 | Neither app ships this rule. | Unchanged: only while `com.anysphere.sand` is frontmost, Command+Shift+D → Command+D. That hits the keyboard and the Edit page’s Codex Dictate button. It does not see Joy-Con presses (live-tested 2026-12-02). |
-| Touch Portal pages | Not an application default. | Two free 4×2 pages: Main (desktop) and Edit. |
+| Grok Bot | In-app setting | Nothing. Dictate stays Command+D. Previous / next session stay Option+Up / Option+Down. |
+| Codex | In-app setting | `~/.codex/keybindings.json`: `previousThread` `Alt+Up`, `nextThread` `Alt+Down`, `composer.steer` `CmdOrCtrl+Enter`, `composer.submitInBackground` `null`. Dictate stays Command+Shift+D. |
+| WorkBuddy | In-app setting | Settings → 快捷键. Unassign hold-left-Option voice. Previous / next task become Option+Up / Option+Down. Keep locked Command+D, send Enter, and stop Escape. |
+| ZCode | In-app setting | Settings → Keyboard Shortcuts. Voice keeps Command+Shift+D and also uses Command+D. Previous / next task become Option+Up / Option+Down. Send stays Enter. Leave Command+Enter unbound. |
+| InputConfig 1.11 | Other tool | This repository’s Joy-Con preset. It was not changed for WorkBuddy or ZCode. |
+| Karabiner-Elements 17 | Other tool | One rule: while Grok Bot is frontmost, Command+Shift+D becomes Command+D on the keyboard and in Touch Portal. |
+| Touch Portal | Other tool | The free pages in this repository (Setups 1 and 3). |
+| Free3 | Other tool | Nothing. This repository does not reprogram it. |
+
+### In-app settings
+
+These are each app’s own shortcut settings. The pad’s chords stay the same. An app either already matches them, or is set here so that it does.
+
+#### Grok Bot
+
+No in-app change.
+
+| Action | Official default | Current |
+| --- | --- | --- |
+| Dictate | Command+D. It cannot be changed in the app. | No change. Joy-Con A sends Command+D on a short press, into the frontmost app. The iPhone Grok Dictate button sends Command+D only. |
+| Previous / next session | Option+Up / Option+Down | No change. That pair is what the pad sends. Touch Portal Prev/Next Session and Joy-Con L/R send it. |
+| Focus prompt | Command+I | Still Command+I. Not placed on any of the three setups. |
+
+#### Codex
+
+In-app, through `~/.codex/keybindings.json`. The steps are in [`configs/codex/README.md`](configs/codex/README.md#install-this-remap).
+
+| Action | Official default | Current |
+| --- | --- | --- |
+| Dictate | Command+Shift+D | No in-app change. The Edit page sends it into the frontmost app. Joy-Con A sends it when held for 450 ms. X sends Command+R (Refresh) on a short press and has no hold. While Grok Bot is frontmost, the Karabiner row under Other-tool settings rewrites a keyboard or Touch Portal Command+Shift+D. |
+| Previous session (`previousThread`) | Not verified in this repository. The repo example stores only `Alt+Up` for this command. | `Alt+Up`. The Edit page and Joy-Con L send Option+Up. |
+| Next session (`nextThread`) | Not verified in this repository. The repo example stores only `Alt+Down` for this command. | `Alt+Down`. The Edit page and Joy-Con R send Option+Down. |
+| Steer (`composer.steer`) | No factory default shortcut. | `CmdOrCtrl+Enter`. Joy-Con Plus sends Command+Enter when held for 3 seconds. A short press of Plus stays Return and fires on release. |
+| Send in the background (`composer.submitInBackground`) | Command+Enter (`CmdOrCtrl+Enter`). | Unbound (`null`). Leaving the factory shortcut in place makes a Plus hold send in the background instead of Steering. |
 
 `configs/codex/keybindings.json` records `Alt+Up` and `Alt+Down` for the session command ids, `CmdOrCtrl+Enter` for `composer.steer`, and `null` for `composer.submitInBackground`. Command+Option+Left / Right are a previous-page example. Command+Option+[ is a draft example, not an official app default. Older wording that cites `Command+Alt+Left` was showing token style (`Alt`, not `Option`), not a stored binding. The file uses `Up` / `Down`, not `ArrowUp`. `focusMainChat` may remain `Alt+L`; it does not reliably focus Codex. Dictate does not need the composer focused first. Command+I is only Grok Bot’s Focus prompt and is not on the pads. Do not add a Focus or Blur button. All three setups use [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Do not replace the user’s keybindings file with the repo copy. Restart ChatGPT / Codex after the edit. Do not inject keys into a live chat or an open approval just to try Steer.
+
+#### WorkBuddy
+
+In-app on the author’s Mac, version 5.11.3, applied 2026-12-02. Open Settings → 快捷键 (the avatar menu, or Help → 设置 → 快捷键).
+
+| Action | Official default | Current |
+| --- | --- | --- |
+| Voice (hold) | Hold left Option | Unassigned. |
+| Voice (combo) | Command+D, and the row is locked | Kept. Command+D voice works only when voice input is enabled. |
+| Send | Enter | Still Enter. |
+| Stop | Escape | Still Escape. |
+| Previous / next task | Command+[ / Command+] | Option+Up / Option+Down. |
+| Plus hold (Command+Enter) | This is not Steer. In the main composer the default is a newline. | Left that way. In the Cowriting AI-edit box, Plus hold sends. |
+
+Shortcuts may cloud-sync. WorkBuddy ignores previous task and next task while focus is in the composer, a search field, or an overlay. Click a sidebar task first, with the WorkBuddy window already frontmost.
+
+#### ZCode
+
+In-app on the author’s Mac, version 4.1.2, applied 2026-12-02. Open Settings → Keyboard Shortcuts.
+
+| Action | Official default | Current |
+| --- | --- | --- |
+| Voice | Command+Shift+D only. Command+D is not bound. | Both Command+Shift+D and Command+D. If a row is reset, keep Command+Shift+D. |
+| Send | Enter | Still Enter. |
+| Previous / next task | Command+Shift+[ / Command+Shift+] | Option+Up / Option+Down. |
+| Steer / Command+Enter | Not bound. There is no Steer shortcut. | Left unbound. Leave the Plus hold unbound. |
+
+### Other-tool settings
+
+These live in InputConfig, Karabiner-Elements, Touch Portal, and Free3. They are not the shortcut pages inside Grok Bot, Codex, WorkBuddy, or ZCode.
+
+| Tool | Stock | What this repository sets |
+| --- | --- | --- |
+| InputConfig 1.11 Joy-Con preset | InputConfig does not ship this pad preset. | A short press is Command+D. Holding A for 450 ms is Command+Shift+D. X is Command+R on a short press, with no hold. L / R are Option+Up / Option+Down. A short press of Plus is Enter (Return, on release). Holding Plus for 3 seconds is Command+Enter. The written map is [`configs/inputconfig/KEYMAP.md`](configs/inputconfig/KEYMAP.md). The Joy-Con preset was not changed for WorkBuddy or ZCode. |
+| Karabiner-Elements 17.0.0 | Neither app ships this rule. | Only while Grok Bot (`com.anysphere.sand`) is frontmost, Command+Shift+D is rewritten to Command+D. That covers the keyboard and the Edit page’s Codex Dictate button. It does not see Joy-Con presses (live-tested 2026-12-02). A is a short press and a 450 ms hold rather than one chord for Karabiner to rewrite. |
+| Touch Portal free pages | Not an application default. | Two free 4×2 pages: Main (desktop) and Edit. Setups 1 and 3 use them. |
+| Free3 | On the author’s device the three keys are Command+Tab, Dictate, and Enter. | Not reprogrammed by this repository. |
 
 ## Setup 1 — Free3 + iPhone
 
