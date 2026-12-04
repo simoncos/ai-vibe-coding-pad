@@ -2,7 +2,7 @@
 
 # mac-control-pad
 
-This repository is reproducible setup documentation and presets for a Mac macropad: three ways to send the same chords into the app that is already in front. The front apps documented here are Grok Bot, Codex, WorkBuddy, and ZCode. Which of those need an in-app change, and which tools this repository configures, is in [Official defaults and current remaps](#official-defaults).
+This repository is reproducible setup documentation and presets for a Mac macropad: three ways to send the same chords into the app that is already in front. The front apps documented here are Grok Bot, Codex, WorkBuddy, ZCode, and Antigravity App. Which of those need an in-app change, and which tools this repository configures, is in [Official defaults and current remaps](#official-defaults).
 
 The human documentation starts here. [`skill.md`](skill.md) is an optional agent skill. [`skill.zh.md`](skill.zh.md) is its Chinese version.
 
@@ -34,7 +34,7 @@ This repository documents those three setups. It uses only the official free Tou
 - [Official defaults and current remaps](#official-defaults)
   - [At a glance](#remap-at-a-glance)
   - [In-app settings](#in-app-settings)
-  - [When WorkBuddy or ZCode is in front](#front-apps)
+  - [When WorkBuddy, ZCode, or Antigravity App is in front](#front-apps)
   - [Other-tool settings](#other-tool-settings)
 - [Setup 1 — Free3 + iPhone](#setup-1)
 - [Setup 2 — Joy-Con + InputConfig](#setup-2)
@@ -83,7 +83,7 @@ Setups 1 and 3 share the same two Touch Portal pages. Setup 1 also keeps HanLinY
 | Page switch | Gray Edit at the bottom-right of Main. Gray Main at the bottom-right of Edit | No pages | Same two pages |
 | What has to be running | iPhone on the same Wi-Fi, Touch Portal desktop, Services helper, and Free3 | InputConfig and the fused Joy-Con. No iPhone and no Touch Portal | iPhone on the same Wi-Fi, Touch Portal desktop, and the Services helper. No Free3 |
 
-Prev Session, Next Session, and Joy-Con L / R send Option+Up / Option+Down into the front app. Grok Bot already uses that pair. Codex, WorkBuddy, and ZCode use it after the in-app rows in [Official defaults and current remaps](#official-defaults). WorkBuddy and ZCode call those chords previous task and next task. Joy-Con Plus hold sends Command+Enter. Codex treats that hold as Steer only after its in-app remap.
+Prev Session, Next Session, and Joy-Con L / R send Option+Up / Option+Down into the front app. Grok Bot already uses that pair. Codex, WorkBuddy, ZCode, and Antigravity App use it after the in-app rows in [Official defaults and current remaps](#official-defaults). WorkBuddy and ZCode call those chords previous task and next task. Antigravity App calls them previous session and next session. Joy-Con Plus hold sends Command+Enter. Codex treats that hold as Steer only after its in-app remap.
 
 <a id="known-limitations"></a>
 
@@ -97,7 +97,7 @@ Escape must not be used as a blur. It closes Grok Bot menus and can decline a Co
 
 Dictate does not need the composer focused first. On the Joy-Con, that dictate key is A: a short press is Command+D, and holding A for 450 ms is Command+Shift+D. The frontmost app receives the chord.
 
-InputConfig has no per-binding condition for which app is in front, so the same physical keys always emit the same chords. Another app matches the pad through its own shortcuts. Which rows are in-app settings, and which are other tools, is the inventory in [Official defaults and current remaps](#official-defaults). The Joy-Con preset was not changed for WorkBuddy or ZCode. Karabiner does not see InputConfig Joy-Con events (live-tested 2026-12-02). WorkBuddy ignores previous task and next task while focus is in the composer, a search field, or an overlay. Click a task in the sidebar first, with the WorkBuddy window already frontmost. Grok Bot and Codex were not found to ignore session switch in that same way while the composer is focused. For those two, the better-known focus limits are a window that is not frontmost, and Page Up / Page Down while the composer is focused.
+InputConfig has no per-binding condition for which app is in front, so the same physical keys always emit the same chords. Another app matches the pad through its own shortcuts. Which rows are in-app settings, and which are other tools, is the inventory in [Official defaults and current remaps](#official-defaults). The Joy-Con preset was not changed for WorkBuddy, ZCode, or Antigravity App. Karabiner does not see InputConfig Joy-Con events (live-tested 2026-12-02). WorkBuddy ignores previous task and next task while focus is in the composer, a search field, or an overlay. Click a task in the sidebar first, with the WorkBuddy window already frontmost. Grok Bot and Codex were not found to ignore session switch in that same way while the composer is focused. For those two, the better-known focus limits are a window that is not frontmost, and Page Up / Page Down while the composer is focused.
 
 This repository does not include a Focus or Blur button, and it does not recommend adding one, because there is no safe automatic blur. Command+I is only Grok Bot’s Focus prompt and is not on any pad. Codex `focusMainChat` does not reliably focus the composer.
 
@@ -119,7 +119,8 @@ Everything this macropad setup changes is in the two groups below. **In-app sett
 | Codex | In-app setting | `~/.codex/keybindings.json`: `previousThread` `Alt+Up`, `nextThread` `Alt+Down`, `composer.steer` `CmdOrCtrl+Enter`, `composer.submitInBackground` `null`. Dictate stays Command+Shift+D. |
 | WorkBuddy | In-app setting | Settings → 快捷键. Unassign hold-left-Option voice. Previous / next task become Option+Up / Option+Down. Keep locked Command+D, send Enter, and stop Escape. |
 | ZCode | In-app setting | Settings → Keyboard Shortcuts. Voice keeps Command+Shift+D and also uses Command+D. Previous / next task become Option+Up / Option+Down. Send stays Enter. Leave Command+Enter unbound. |
-| InputConfig 1.11 | Other tool | This repository’s Joy-Con preset. It was not changed for WorkBuddy or ZCode. |
+| Antigravity App | In-app setting | Settings → Shortcuts and Settings → General → Input Box. Dictate becomes Command+D and Command+Shift+D (was Control+M). Unbind Split Right and Split Down (were Command+D and Command+Shift+D). Send stays Enter. L / R stay Option+Up / Option+Down. |
+| InputConfig 1.11 | Other tool | This repository’s Joy-Con preset. It was not changed for WorkBuddy, ZCode, or Antigravity App. |
 | Karabiner-Elements 17 | Other tool | One rule: while Grok Bot is frontmost, Command+Shift+D becomes Command+D on the keyboard and in Touch Portal. |
 | Touch Portal | Other tool | The free pages in this repository (Setups 1 and 3). |
 | Free3 | Other tool | Nothing. This repository does not reprogram it. |
@@ -182,16 +183,31 @@ In-app on the author’s Mac, version 4.1.2, applied 2026-12-02. Open Settings �
 | Previous / next task | Command+Shift+[ / Command+Shift+] | Option+Up / Option+Down. |
 | Steer / Command+Enter | Not bound. There is no Steer shortcut. | Left unbound. Leave the Plus hold unbound. |
 
+#### Antigravity App
+
+In-app on the author's Mac, version 2.37.0, applied 2026-12-03 23:16 Asia/Shanghai. Bundle identifier `com.google.antigravity`. Open Settings → Shortcuts and Settings → General → Input Box.
+
+| Action | Official default | Current |
+| --- | --- | --- |
+| Dictate (toggleVoiceRecording) | Control+M | Command+D and Command+Shift+D. Short press A and hold A. |
+| Send (sendMessageShortcut) | Enter (factory default). The Input Box setting was unset, so the app default applies. | Still Enter. Plus hold (Command+Enter) sends from the pad, but Antigravity has no Steer equivalent and Command+Enter was not bound as an alternate send. |
+| Previous / next session (conversation.selectPrevious / conversation.selectNext) | Option+Up / Option+Down | No change. L / R and the Edit page already send that pair. |
+| Split Right (splitConvoHorizontal) | Command+D | Unbound. That chord is now dictate. |
+| Split Down (splitConvoVertical) | Command+Shift+D | Unbound. That chord is now dictate. |
+
+Settings are saved in `userSettings.customKeybindings` within `~/.gemini/config/config.json`. A local backup was taken before these changes at `~/Documents/antigravity-shortcut-backups/20261203-231620-before-pad-remap`. Antigravity's voice mode is a separate feature; it is not related to this dictate remap. Remote Control was not enabled and is not part of this setup.
+
 <a id="front-apps"></a>
 
-### When WorkBuddy or ZCode is in front
+### When WorkBuddy, ZCode, or Antigravity App is in front
 
-WorkBuddy and ZCode are not another hardware setup. Setups 1, 2, and 3 keep sending the same chords. The Joy-Con preset, the Karabiner rule, the Touch Portal pages, and Free3 were not changed for these two apps.
+WorkBuddy, ZCode, and Antigravity App are not another hardware setup. Setups 1, 2, and 3 keep sending the same chords. The Joy-Con preset, the Karabiner rule, the Touch Portal pages, and Free3 were not changed for these three apps.
 
-Set the rows in the WorkBuddy and ZCode tables above, inside the app:
+Set the rows in the WorkBuddy, ZCode, and Antigravity App tables above, inside the app:
 
 - WorkBuddy, on the author’s Mac, version 5.11.3, applied 2026-12-02. Open Settings → 快捷键 (the avatar menu, or Help → 设置 → 快捷键).
 - ZCode, on the author’s Mac, version 4.1.2, applied 2026-12-02. Open Settings → Keyboard Shortcuts. If a voice row is reset, keep Command+Shift+D.
+- Antigravity App, on the author's Mac, version 2.37.0, applied 2026-12-03 23:16 Asia/Shanghai. Open Settings → Shortcuts and Settings → General → Input Box.
 
 Do not edit InputConfig, Karabiner, or Touch Portal to special-case either app. What Plus hold does in each app is in those tables. Focus behavior stays in [Known limitations](#known-limitations).
 
@@ -203,7 +219,7 @@ These live in InputConfig, Karabiner-Elements, Touch Portal, and Free3. They are
 
 | Tool | Stock | What this repository sets |
 | --- | --- | --- |
-| InputConfig 1.11 Joy-Con preset | InputConfig does not ship this pad preset. | A short press is Command+D. Holding A for 450 ms is Command+Shift+D. X is Command+R on a short press, with no hold. L / R are Option+Up / Option+Down. A short press of Plus is Enter (Return, on release). Holding Plus for 3 seconds is Command+Enter. The written map is [`configs/inputconfig/KEYMAP.md`](configs/inputconfig/KEYMAP.md). The Joy-Con preset was not changed for WorkBuddy or ZCode. |
+| InputConfig 1.11 Joy-Con preset | InputConfig does not ship this pad preset. | A short press is Command+D. Holding A for 450 ms is Command+Shift+D. X is Command+R on a short press, with no hold. L / R are Option+Up / Option+Down. A short press of Plus is Enter (Return, on release). Holding Plus for 3 seconds is Command+Enter. The written map is [`configs/inputconfig/KEYMAP.md`](configs/inputconfig/KEYMAP.md). The Joy-Con preset was not changed for WorkBuddy, ZCode, or Antigravity App. |
 | Karabiner-Elements 17.0.0 | Neither app ships this rule. | Only while Grok Bot (`com.anysphere.sand`) is frontmost, Command+Shift+D is rewritten to Command+D. That covers the keyboard and the Edit page’s Codex Dictate button. It does not cover Joy-Con presses. Live-tested on 2026-12-02: Karabiner does not see InputConfig Joy-Con events, so A is a short press and a 450 ms hold rather than one chord for Karabiner to rewrite. |
 | Touch Portal free pages | Not an application default. | The two free pages in this repository, used by Setups 1 and 3. |
 | Free3 | On the author’s device the three keys are Command+Tab, Dictate, and Enter. | Not reprogrammed by this repository. |
@@ -226,7 +242,7 @@ The documented desktop installer is the official Intel DMG. Do not use the Homeb
 | HanLinYue Free3 | On the author’s device: Command+Tab, Dictate, Enter. This repository does not reprogram it. |
 | ChatGPT / Codex desktop (`com.openai.codex`) | In-app, through `~/.codex/keybindings.json`. The four entries and the install rules are in [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Grok Bot is not edited. |
 | Grok Bot | No in-app change. Dictate stays Command+D. Previous / next session stay Option+Up / Option+Down. |
-| WorkBuddy and ZCode | Optional front apps. In-app settings only, in [When WorkBuddy or ZCode is in front](#front-apps). This repository does not ship a config file for them. |
+| WorkBuddy, ZCode, and Antigravity App | Optional front apps. In-app settings only, in [When WorkBuddy, ZCode, or Antigravity App is in front](#front-apps). This repository does not ship a config file for them. |
 | macOS Mission Control | Control+Up / Control+Down / Control+Left / Control+Right are used as shipped. System shortcuts are not edited. |
 
 - iPhone client: <https://apps.apple.com/us/app/touch-portal/id1410172542>
@@ -269,7 +285,7 @@ Button names and the shortcuts they send are below. Export fields and editor pit
 
 The phone’s dictate buttons do not bring an app forward. While Grok Bot is frontmost, Karabiner still rewrites Codex Dictate (Command+Shift+D) to Command+D. Scroll needs the window focused: see [Known limitations](#known-limitations).
 
-Details: [`configs/touch-portal/README.md`](configs/touch-portal/README.md), [`configs/karabiner/README.md`](configs/karabiner/README.md), [`configs/codex/README.md`](configs/codex/README.md). WorkBuddy and ZCode, when either is the front app: [When WorkBuddy or ZCode is in front](#front-apps).
+Details: [`configs/touch-portal/README.md`](configs/touch-portal/README.md), [`configs/karabiner/README.md`](configs/karabiner/README.md), [`configs/codex/README.md`](configs/codex/README.md). WorkBuddy, ZCode, or Antigravity App, when any is the front app: [When WorkBuddy, ZCode, or Antigravity App is in front](#front-apps).
 
 <a id="setup-1-in-short"></a>
 
@@ -284,7 +300,7 @@ Details: [`configs/touch-portal/README.md`](configs/touch-portal/README.md), [`c
    After Input Monitoring is granted, macOS may show **Quit & Reopen / Later**. The permission applies only after a real quit and reopen. Leave the Services window open; minimizing is fine.
 5. Restore the two pages with the procedure in [`configs/touch-portal/README.md`](configs/touch-portal/README.md#restore-pages). Quit the desktop app and back up the pages folder first. Move `Input.tml` aside only if you recognize it as the obsolete page from this setup.
 6. Codex: follow [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Do not replace the user’s `~/.codex/keybindings.json` with the repo copy. Restart ChatGPT / Codex after the edit. Do not inject keys into a live chat or an open approval just to try it.
-7. If WorkBuddy or ZCode will be the front app, set that app’s rows in [When WorkBuddy or ZCode is in front](#front-apps). Do not reprogram the phone pages or Free3 for them.
+7. If WorkBuddy, ZCode, or Antigravity App will be the front app, set that app’s rows in [When WorkBuddy, ZCode, or Antigravity App is in front](#front-apps). Do not reprogram the phone pages or Free3 for them.
 8. Leave the desktop app and the Services window running. Open the iPhone client on the same network.
 
 Leave Free3 alone. This repository does not reprogram it.
@@ -318,14 +334,14 @@ Emergency stop: hold Minus and Plus together for 3 seconds (this works even if t
 
 A fresh import assigns a new preset id. The export’s filename and `groupID` are values from the machine that exported the file, and they are not kept. Full import notes: [`configs/inputconfig/README.md`](configs/inputconfig/README.md).
 
-A short press sends Command+D into the app that is already frontmost. Holding A for 450 ms sends Command+Shift+D. X sends Command+R (Refresh) on a short press only, with no hold. L and R send Option+Up / Option+Down. A 3-second hold of Plus sends Command+Enter. Codex treats that hold as Steer only after its in-app remap. WorkBuddy and ZCode do not. See [When WorkBuddy or ZCode is in front](#front-apps). Codex still needs [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). InputConfig always starts with no preset active.
+A short press sends Command+D into the app that is already frontmost. Holding A for 450 ms sends Command+Shift+D. X sends Command+R (Refresh) on a short press only, with no hold. L and R send Option+Up / Option+Down. A 3-second hold of Plus sends Command+Enter. Codex treats that hold as Steer only after its in-app remap. WorkBuddy, ZCode, and Antigravity App do not. See [When WorkBuddy, ZCode, or Antigravity App is in front](#front-apps). Codex still needs [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). InputConfig always starts with no preset active.
 
 Joy-Con notes:
 
 - A sends its chord into whichever app is already frontmost. Bring that app forward yourself, then press A. That includes Grok Bot, Codex, WorkBuddy, and ZCode.
 - Hold A for 450 ms for Codex Dictate. That window is InputConfig’s usual hold, not the 3-second Plus Steer hold.
 - Karabiner does not see InputConfig Joy-Con events (live-tested 2026-12-02). The Karabiner rule still rewrites a keyboard or Touch Portal Command+Shift+D to Command+D while Grok Bot (`com.anysphere.sand`) is frontmost. It cannot rewrite a Joy-Con chord. A’s short press and 450 ms hold are the two dictate chords.
-- InputConfig has no per-binding front-app condition. The same physical keys always emit the same chords. WorkBuddy and ZCode match L / R through the in-app previous / next task rows in [Official defaults and current remaps](#official-defaults). WorkBuddy still ignores that switch while focus is in the composer, a search field, or an overlay. See [Known limitations](#known-limitations).
+- InputConfig has no per-binding front-app condition. The same physical keys always emit the same chords. WorkBuddy, ZCode, and Antigravity App match L / R through the in-app previous / next task rows in [Official defaults and current remaps](#official-defaults). WorkBuddy still ignores that switch while focus is in the composer, a search field, or an overlay. See [Known limitations](#known-limitations).
 
 Scroll needs the window focused. See [Known limitations](#known-limitations).
 
@@ -338,7 +354,7 @@ Scroll needs the window focused. See [Known limitations](#known-limitations).
 3. Import [`configs/inputconfig/joy-con-macropad.json`](configs/inputconfig/joy-con-macropad.json). The review sheet’s checkbox **Remove the actions that open apps, websites, Shortcuts, Spotlight, or Launchpad, or type text** can stay on. This preset has none of those actions. A is key chords only: a short press is Command+D, and a 450 ms hold is Command+Shift+D. X is a key chord too: Command+R on a short press, with no hold. Leaving the box checked does not remove it.
 4. Select **Joy-Con Macropad** and click **Activate**. InputConfig always starts with no preset active.
 5. Codex: follow [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Do not replace the user’s `~/.codex/keybindings.json`. Restart ChatGPT / Codex after the edit. Do not inject keys into a live chat or an open approval just to try Steer.
-6. If WorkBuddy or ZCode will be the front app, set that app’s rows in [When WorkBuddy or ZCode is in front](#front-apps). Do not edit the Joy-Con preset for them.
+6. If WorkBuddy, ZCode, or Antigravity App will be the front app, set that app’s rows in [When WorkBuddy, ZCode, or Antigravity App is in front](#front-apps). Do not edit the Joy-Con preset for them.
 
 <a id="setup-3"></a>
 
@@ -364,7 +380,7 @@ Scroll needs the window focused. See [Known limitations](#known-limitations).
 4. Enable both apps in **Accessibility** and **Input Monitoring**, then honor **Quit & Reopen**. The paths are the same as [Setup 1](#setup-1-in-short). Leave the Services window open; minimizing is fine.
 5. Restore the two pages with [`configs/touch-portal/README.md`](configs/touch-portal/README.md#restore-pages). Quit the desktop app and back up the pages folder first. Move `Input.tml` aside only if you recognize it as the obsolete page from this setup.
 6. Codex: follow [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Do not replace the user’s `~/.codex/keybindings.json` with the repo copy. Restart ChatGPT / Codex after the edit. Do not inject keys into a live chat or an open approval just to try it.
-7. If WorkBuddy or ZCode will be the front app, set that app’s rows in [When WorkBuddy or ZCode is in front](#front-apps). Do not reprogram the phone pages for them.
+7. If WorkBuddy, ZCode, or Antigravity App will be the front app, set that app’s rows in [When WorkBuddy, ZCode, or Antigravity App is in front](#front-apps). Do not reprogram the phone pages for them.
 8. Leave the desktop app and the Services window running. Open the iPhone client on the same network. Do not add Free3 for this setup.
 
 The install pitfalls match [Setup 1](#setup-1-pitfalls): a missing helper means dead keys, the phone usually needs a refresh after a page edit, and page files should be edited only after reading [`configs/touch-portal/README.md`](configs/touch-portal/README.md).
@@ -388,7 +404,7 @@ Only restore the setup you chose.
 3. **Helper,** if it is missing. Download the official zip, check sha256 `d5833412a551c8e65615b86082110120214be1fa3d725fa18f5f5e1d5693527f`, extract it, and move `Touch Portal Services BG.app` into `~/Documents/TouchPortal/exec/`, creating that folder if needed. The desktop DMG sha256 is `8cb20a9068fe01682b7717cf11270fc1901b930ce6e0969497c4caa392467766`. The documented desktop installer is that official Intel DMG. Do not commit the `.app`.
 4. **Permissions.** Both apps in Accessibility and Input Monitoring. Honor Quit & Reopen.
 5. **Codex.** [`configs/codex/README.md`](configs/codex/README.md#install-this-remap): back up `~/.codex/keybindings.json`, set `previousThread` to `Alt+Up`, `nextThread` to `Alt+Down`, `composer.steer` to `CmdOrCtrl+Enter`, and `composer.submitInBackground` to `null`. Keep every other entry, including `null` unbindings, then restart ChatGPT / Codex. Do not inject keys into a live chat or an open approval just to try it. Do not replace the user’s file with the repo copy.
-6. **WorkBuddy or ZCode,** if that app will be in front. Set the in-app rows in [When WorkBuddy or ZCode is in front](#front-apps). This repository has no config file to copy for them.
+6. **WorkBuddy, ZCode, or Antigravity App,** if that app will be in front. Set the in-app rows in [When WorkBuddy, ZCode, or Antigravity App is in front](#front-apps). This repository has no config file to copy for them.
 7. Do not restore `config.properties` or logs (they can contain a network interface and an IP). Do not change Free3’s three buttons. This repository does not include Free3 programming instructions.
 
 <a id="restore-setup-2"></a>
@@ -397,7 +413,7 @@ Only restore the setup you chose.
 
 1. **Joy-Con.** Follow [`configs/inputconfig/README.md`](configs/inputconfig/README.md): pair both controllers, confirm Joy-Con (L/R) on macOS 13 or later, and import on InputConfig 1.11. A is key chords only, so the review-sheet checkbox that removes actions that open apps or type text does not remove them. There is no app path on A or X to retarget. X sends Command+R (Refresh) on a short press only, with no hold. Then Activate.
 2. **Codex.** The same remap as [Setup 1](#restore-setup-1): [`configs/codex/README.md`](configs/codex/README.md#install-this-remap). Do not replace the user’s file with the repo copy. Restart ChatGPT / Codex after the edit. Do not inject keys into a live chat or an open approval just to try Steer.
-3. **WorkBuddy or ZCode,** if that app will be in front. The same in-app rows as [When WorkBuddy or ZCode is in front](#front-apps). Do not edit the Joy-Con preset for them.
+3. **WorkBuddy, ZCode, or Antigravity App,** if that app will be in front. The same in-app rows as [When WorkBuddy, ZCode, or Antigravity App is in front](#front-apps). Do not edit the Joy-Con preset for them.
 
 This setup does not use Touch Portal, the Services helper, or Free3.
 

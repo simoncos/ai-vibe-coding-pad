@@ -2,7 +2,7 @@
 
 # mac-control-pad
 
-本仓库是一套可复现的 Mac 宏键盘安装说明和预设：用三种方式，把同一组和弦发给已经在前台的应用。这里写到的前台应用是 Grok Bot、Codex、WorkBuddy 和 ZCode。哪些要改应用内设置、哪些是本仓库配置的工具，见[官方默认与当前改键](#official-defaults)。
+本仓库是一套可复现的 Mac 宏键盘安装说明和预设：用三种方式，把同一组和弦发给已经在前台的应用。这里写到的前台应用是 Grok Bot、Codex、WorkBuddy、ZCode 和 Antigravity App。哪些要改应用内设置、哪些是本仓库配置的工具，见[官方默认与当前改键](#official-defaults)。
 
 给人读的说明从这里开始。[`skill.zh.md`](skill.zh.md) 是可选的 agent skill，英文版是 [`skill.md`](skill.md)。
 
@@ -34,7 +34,7 @@
 - [官方默认与当前改键](#official-defaults)
   - [一眼看完](#remap-at-a-glance)
   - [应用内设置](#in-app-settings)
-  - [WorkBuddy 或 ZCode 在前台时](#front-apps)
+  - [WorkBuddy、ZCode 或 Antigravity App 在前台时](#front-apps)
   - [其它工具里的设置](#other-tool-settings)
 - [方案 1 — Free3 + iPhone](#setup-1)
 - [方案 2 — Joy-Con + InputConfig](#setup-2)
@@ -83,7 +83,7 @@ InputConfig 的应用界面、Touch Portal 界面，以及 Nintendo / Joy-Con �
 | 翻页 | Main 右下角灰色 Edit。Edit 右下角灰色 Main | 没有分页 | 同样两页 |
 | 需要什么在运行 | iPhone 在同一 Wi-Fi，Touch Portal 桌面端，Services helper，以及 Free3 | InputConfig 和合体 Joy-Con。不需要 iPhone，也不需要 Touch Portal | iPhone 在同一 Wi-Fi，Touch Portal 桌面端，以及 Services helper。不用 Free3 |
 
-Prev Session、Next Session 和 Joy-Con 的 L / R 向前台应用发 Option+Up / Option+Down。Grok Bot 已经使用这一对。Codex、WorkBuddy、ZCode 要等[官方默认与当前改键](#official-defaults)里的应用内设置改完，才使用这一对。WorkBuddy 和 ZCode 把这组和弦叫做上一个任务 / 下一个任务。Joy-Con 的 Plus 长按发 Command+Enter。Codex 只在应用内改键之后，才把这次长按当作 Steer。
+Prev Session、Next Session 和 Joy-Con 的 L / R 向前台应用发 Option+Up / Option+Down。Grok Bot 已经使用这一对。Codex、WorkBuddy、ZCode、Antigravity App 要等[官方默认与当前改键](#official-defaults)里的应用内设置改完，才使用这一对。WorkBuddy 和 ZCode 把这组和弦叫做上一个任务 / 下一个任务。Antigravity App 把它们叫做上一个会话 / 下一个会话。Joy-Con 的 Plus 长按发 Command+Enter。Codex 只在应用内改键之后，才把这次长按当作 Steer。
 
 <a id="known-limitations"></a>
 
@@ -97,7 +97,7 @@ Scroll Up 和 Scroll Down 作用在已获得焦点的窗口上。窗口没有焦
 
 听写不需要先让输入框获得焦点。在 Joy-Con 上，这个听写键是 A：短按是 Command+D，按住 A 450 ms 是 Command+Shift+D。前台应用收到这个和弦。
 
-InputConfig 没有按「当前前台应用」拆开的单条绑定条件，所以同一颗实体键始终发出同一个和弦。别的应用要跟上这只手柄，靠的是那个应用自己的快捷键。哪些是应用内设置、哪些是其它工具，列在[官方默认与当前改键](#official-defaults)。Joy-Con 预设没有为 WorkBuddy 或 ZCode 改过。Karabiner 看不到 InputConfig 的 Joy-Con 事件（2026-12-02 实测）。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。Grok Bot 和 Codex 没有发现同样会在输入框有焦点时忽略会话切换。对这两个应用，更熟悉的焦点限制是窗口不在前台，以及输入框有焦点时的 Page Up / Page Down。
+InputConfig 没有按「当前前台应用」拆开的单条绑定条件，所以同一颗实体键始终发出同一个和弦。别的应用要跟上这只手柄，靠的是那个应用自己的快捷键。哪些是应用内设置、哪些是其它工具，列在[官方默认与当前改键](#official-defaults)。Joy-Con 预设没有为 WorkBuddy、ZCode 或 Antigravity App 改过。Karabiner 看不到 InputConfig 的 Joy-Con 事件（2026-12-02 实测）。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。Grok Bot 和 Codex 没有发现同样会在输入框有焦点时忽略会话切换。对这两个应用，更熟悉的焦点限制是窗口不在前台，以及输入框有焦点时的 Page Up / Page Down。
 
 本仓库没有 Focus 或 Blur 按钮，也不建议加一个，因为没有既安全又自动的失焦办法。Command+I 只是 Grok Bot 的 Focus prompt，三套面板上都没有。Codex 的 `focusMainChat` 不能可靠地让输入框获得焦点。
 
@@ -107,7 +107,7 @@ Joy-Con 的 Plus 长按发 Command+Enter。Codex 的应用内改键完成之后�
 
 ## 官方默认与当前改键
 
-这套宏键盘要改的地方全部列在下面两组里。**应用内设置**在 Grok Bot、Codex、WorkBuddy 或 ZCode 里面。**其它工具里的设置**是 InputConfig、Karabiner-Elements、Touch Portal 和 Free3。行为上的限制仍在[已知限制](#known-limitations)。
+这套宏键盘要改的地方全部列在下面两组里。**应用内设置**在 Grok Bot、Codex、WorkBuddy、ZCode 或 Antigravity App 里面。**其它工具里的设置**是 InputConfig、Karabiner-Elements、Touch Portal 和 Free3。行为上的限制仍在[已知限制](#known-limitations)。
 
 <a id="remap-at-a-glance"></a>
 
@@ -119,7 +119,8 @@ Joy-Con 的 Plus 长按发 Command+Enter。Codex 的应用内改键完成之后�
 | Codex | 应用内设置 | `~/.codex/keybindings.json`：`previousThread` 为 `Alt+Up`，`nextThread` 为 `Alt+Down`，`composer.steer` 为 `CmdOrCtrl+Enter`，`composer.submitInBackground` 为 `null`。听写仍是 Command+Shift+D。 |
 | WorkBuddy | 应用内设置 | 设置 → 快捷键。取消「按住左 Option」的语音。上一个 / 下一个任务改成 Option+Up / Option+Down。锁定的 Command+D、发送 Enter、停止 Escape 保持不动。 |
 | ZCode | 应用内设置 | Settings → Keyboard Shortcuts。语音保留 Command+Shift+D，并加上 Command+D。上一个 / 下一个任务改成 Option+Up / Option+Down。发送仍是 Enter。Command+Enter 保持未绑定。 |
-| InputConfig 1.11 | 其它工具 | 本仓库的 Joy-Con 预设。没有为 WorkBuddy 或 ZCode 改过。 |
+| Antigravity App | 应用内设置 | Settings → Shortcuts 和 Settings → General → Input Box。听写改成 Command+D 和 Command+Shift+D（原为 Control+M）。解除绑定 Split Right 和 Split Down（原为 Command+D 和 Command+Shift+D）。发送仍是 Enter。L / R 保持 Option+Up / Option+Down。 |
+| InputConfig 1.11 | 其它工具 | 本仓库的 Joy-Con 预设。没有为 WorkBuddy、ZCode 或 Antigravity App 改过。 |
 | Karabiner-Elements 17 | 其它工具 | 一条规则：Grok Bot 在前台时，键盘和 Touch Portal 上的 Command+Shift+D 变成 Command+D。 |
 | Touch Portal | 其它工具 | 本仓库里的免费页面（方案 1 和方案 3）。 |
 | Free3 | 其它工具 | 不用改。本仓库不改它的键。 |
@@ -182,15 +183,30 @@ Joy-Con 的 Plus 长按发 Command+Enter。Codex 的应用内改键完成之后�
 | 上一个 / 下一个任务 | Command+Shift+[ / Command+Shift+] | Option+Up / Option+Down。 |
 | Steer / Command+Enter | 没有绑定。没有 Steer 快捷键。 | 保持未绑定。Plus 长按不要绑上。 |
 
+#### Antigravity App
+
+应用内设置。作者的 Mac，版本 2.37.0，2026-12-03 23:16 亚洲/上海 已改。Bundle identifier `com.google.antigravity`。打开 Settings → Shortcuts 和 Settings → General → Input Box。
+
+| 动作 | 官方默认 | 当前 |
+| --- | --- | --- |
+| 听写（toggleVoiceRecording） | Control+M | Command+D 和 Command+Shift+D。短按 A 和按住 A。 |
+| 发送（sendMessageShortcut） | Enter（工厂默认）。Input Box 设置未设置，所以应用默认生效。 | 仍是 Enter。从手柄发 Plus 长按（Command+Enter）会发送，但 Antigravity 没有等同于 Steer 的功能，Command+Enter 也没有被绑定为备用的发送方式。 |
+| 上一个 / 下一个会话（conversation.selectPrevious / conversation.selectNext） | Option+Up / Option+Down | 不改。L / R 和 Edit 页已经发送这一对。 |
+| Split Right（splitConvoHorizontal） | Command+D | 已解除绑定。这个和弦现在是听写。 |
+| Split Down（splitConvoVertical） | Command+Shift+D | 已解除绑定。这个和弦现在是听写。 |
+
+设置保存在 `~/.gemini/config/config.json` 的 `userSettings.customKeybindings` 中。这些改动前在 `~/Documents/antigravity-shortcut-backups/20261203-231620-before-pad-remap` 做了本地备份。Antigravity 的 voice mode 是独立的功能；它与这次听写改键无关。Remote Control 没有启用，也不属于这套方案。
+
 <a id="front-apps"></a>
 
-### WorkBuddy 或 ZCode 在前台时
+### WorkBuddy、ZCode 或 Antigravity App 在前台时
 
-WorkBuddy 和 ZCode 不是另一套硬件方案。方案 1、2、3 仍发送同一组和弦。Joy-Con 预设、Karabiner 规则、Touch Portal 页面和 Free3 都没有为这两个应用改过。
+WorkBuddy、ZCode 和 Antigravity App 不是另一套硬件方案。方案 1、2、3 仍发送同一组和弦。Joy-Con 预设、Karabiner 规则、Touch Portal 页面和 Free3 都没有为这三个应用改过。
 
-在应用里面设置上面 WorkBuddy 和 ZCode 表中的那些行：
+在应用里面设置上面 WorkBuddy、ZCode 和 Antigravity App 表中的那些行：
 
 - WorkBuddy，作者的 Mac，版本 5.11.3，2026-12-02 已改。打开 设置 → 快捷键（头像菜单，或 帮助 → 设置 → 快捷键）。
+- Antigravity App，作者的 Mac，版本 2.37.0，2026-12-03 23:16 亚洲/上海 已改。打开 Settings → Shortcuts 和 Settings → General → Input Box。
 - ZCode，作者的 Mac，版本 4.1.2，2026-12-02 已改。打开 Settings → Keyboard Shortcuts。如果重置语音那一行，保留 Command+Shift+D。
 
 不要为了给其中一个应用开特例，去改 InputConfig、Karabiner 或 Touch Portal。Plus 长按在每个应用里做什么，写在那两张表里。焦点上的行为仍在[已知限制](#known-limitations)。
@@ -199,7 +215,7 @@ WorkBuddy 和 ZCode 不是另一套硬件方案。方案 1、2、3 仍发送同�
 
 ### 其它工具里的设置
 
-这些在 InputConfig、Karabiner-Elements、Touch Portal 和 Free3 里。它们不是 Grok Bot、Codex、WorkBuddy、ZCode 里面的快捷键页。
+这些在 InputConfig、Karabiner-Elements、Touch Portal 和 Free3 里。它们不是 Grok Bot、Codex、WorkBuddy、ZCode、Antigravity App 里面的快捷键页。
 
 | 工具 | 原本 | 本仓库里的设置 |
 | --- | --- | --- |
