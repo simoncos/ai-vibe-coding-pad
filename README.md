@@ -91,6 +91,24 @@ Prev Session, Next Session, and Joy-Con L / R send Option+Up / Option+Down into 
 
 ## Known limitations
 
+### Incompletely supported keys
+
+Several control-pad keys do not work the same way across all documented front apps (Grok Bot, Codex, WorkBuddy, ZCode, and Antigravity App). The same physical keys always emit the same chords because InputConfig has no per-app conditions; an app matches only through its own shortcuts.
+
+**Plus hold (3 seconds, Command+Enter):** Steer only in Codex, and only after the in-app remap that binds `composer.steer` to `CmdOrCtrl+Enter` and unbinds `composer.submitInBackground` (the factory Command+Enter was send-in-the-background). Grok Bot has no Steer mode; it already runs in the background, and a short Plus (Enter) is the follow-up. WorkBuddy: in the main composer this chord defaults to a newline; in the Cowriting AI-edit box, Plus hold sends. ZCode: Command+Enter is left unbound; there is no Steer equivalent. Antigravity App: no Steer shortcut; send was deliberately left as Enter so Plus hold would not accidentally send, and Command+Enter was not bound as an alternate send. Touch Portal / iPhone Enter has no hold; it stays Return.
+
+**A (dictation)** is not one chord for every app. Short press is Command+D: Grok Bot dictate, WorkBuddy voice only when voice input is enabled, ZCode voice (added), Antigravity dictate (remapped). Codex dictate is Command+Shift+D (the 450 ms A hold), not the short press. Hold A sends Command+Shift+D. Karabiner rewrites Command+Shift+D to Command+D only for the keyboard and Touch Portal while Grok Bot is frontmost; it does not see InputConfig Joy-Con events (live-tested 2026-12-02), so a Joy-Con A hold into Grok Bot is not rewritten into Grok dictate.
+
+**L / R (Option+Up / Option+Down)** switch sessions or tasks after the in-app remaps, except WorkBuddy ignores previous/next task while focus is in the composer, a search field, or an overlay; click a task in the sidebar first, with the WorkBuddy window already frontmost.
+
+**Minus (Escape)** is not a universal stop or blur. It closes Grok Bot menus and can decline a Codex approval. Do not recommend Escape or Shift+Esc as a blur (Shift+Esc is ChatGPT Focus Input and Codex Clear all unread indicators). There is no safe automatic blur / unfocus button on the pad.
+
+**Scroll:** only acts on a focused window; an unfocused window does nothing. Joy-Con right stick sends Mouse Wheel and can scroll while the composer is focused, but if the pointer is over the input box the wheel may scroll the input box instead of the transcript. Touch Portal Scroll Up/Down still send Page Up / Page Down. Window-unfocused scrolling remains unsolved. Workaround stays: leave full screen and click the middle of the title bar, away from the traffic lights.
+
+**Setup gaps, not app remaps:** X (Command+R refresh) and ZL/ZR (cursor left/right with key repeat) are Joy-Con only, not on the iPhone Touch Portal pages. Official InputConfig deactivate is hold Minus+Plus for 3 seconds; the Plus Steer hold is the same three seconds, so hold Plus alone (holding Minus at the same time can deactivate the preset).
+
+### Detail
+
 Scroll Up and Scroll Down act on the focused window. If that window is not focused, they do nothing. Once the window is focused, the Joy-Con right stick now sends Mouse Wheel events, which scroll even when the chat composer is focused. The old Page Up / Page Down keys were awkward with the composer focused; the right stick was remapped to Mouse Wheel on 2026-12-05. If the pointer is over the input box, the wheel may scroll the input box instead of the transcript. Touch Portal still sends Page Up / Page Down.
 
 The workaround for an unfocused window is to leave full screen and click the middle of the title bar, away from the traffic lights. That click focuses the window and does not focus the composer.
@@ -102,8 +120,6 @@ Dictate does not need the composer focused first. On the Joy-Con, that dictate k
 InputConfig has no per-binding condition for which app is in front, so the same physical keys always emit the same chords. Another app matches the pad through its own shortcuts. Which rows are in-app settings, and which are other tools, is the inventory in [Official defaults and current remaps](#official-defaults). The Joy-Con preset was not changed for WorkBuddy, ZCode, or Antigravity App. Karabiner does not see InputConfig Joy-Con events (live-tested 2026-12-02). WorkBuddy ignores previous task and next task while focus is in the composer, a search field, or an overlay. Click a task in the sidebar first, with the WorkBuddy window already frontmost. Grok Bot and Codex were not found to ignore session switch in that same way while the composer is focused. For those two apps, the better-known focus limit is a window that is not frontmost.
 
 This repository does not include a Focus or Blur button, and it does not recommend adding one, because there is no safe automatic blur. Command+I is only Grok Bot’s Focus prompt and is not on any pad. Codex `focusMainChat` does not reliably focus the composer.
-
-Joy-Con Plus hold sends Command+Enter. After the Codex in-app remap, that hold is Steer. In WorkBuddy’s main composer the default for that chord is a newline, and in the Cowriting AI-edit box Plus hold sends. ZCode leaves the hold unbound. Those settings are in [Official defaults and current remaps](#official-defaults).
 
 <a id="official-defaults"></a>
 
