@@ -2,7 +2,9 @@
 
 # mac-control-pad
 
-本仓库是一套可复现的 Mac 宏键盘安装说明和预设：用三种方式，把同一组和弦发给已经在前台的应用。这里写到的前台应用是 Grok Bot、Codex、WorkBuddy、ZCode 和 Antigravity App。哪些要改应用内设置、哪些是本仓库配置的工具，见[官方默认与当前改键](#official-defaults)。
+**本控制面板是为基于听写的 AI vibe coding 而构建的** —— 在双手离开键盘的情况下，通过语音与编程 agent 对话。它不是通用的游戏手柄或宏键盘。
+
+本仓库是一套可复现的三种 Mac 控制面板安装说明和预设，把同一组和弦发给已经在前台的应用。这里写到的前台应用是 Grok Bot、Codex、WorkBuddy、ZCode 和 Antigravity App。听写是核心功能：面板发送 Command+D 和 Command+Shift+D，在审阅和引导 agent 会话时实现免手动语音输入。哪些要改应用内设置、哪些是本仓库配置的工具，见[官方默认与当前改键](#official-defaults)。
 
 给人读的说明从这里开始。[`skill.zh.md`](skill.zh.md) 是可选的 agent skill，英文版是 [`skill.md`](skill.md)。
 

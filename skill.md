@@ -1,7 +1,8 @@
 ---
 name: mac-control-pad
 description: >
-  Optional agent skill for three documented Mac control-pad setups:
+  Optional agent skill for three documented Mac control-pad setups built for
+  dictation-based AI vibe coding (hands-off voice input to coding agents):
   HanLinYue Free3 plus the official free two-page Touch Portal keypad,
   that same keypad with no Free3, and a two-handed Joy-Con macropad
   on official InputConfig 1.11. Use when restoring any setup, the
@@ -16,6 +17,8 @@ description: >
 # Mac control pad (optional agent skill)
 
 This file is an optional agent skill. It is separate from the human README. People should start at [README.md](README.md) or [README.zh.md](README.zh.md).
+
+**This control pad was built for dictation-based AI vibe coding** — speaking to coding agents with hands off the keyboard. It is not a general-purpose gamepad or macropad.
 
 The configs, the setup process, and this skill are under the MIT License. Copyright (c) 2026 Che Zhao. The legal text is [LICENSE](LICENSE). InputConfig screenshots, Touch Portal UI, and Nintendo / Joy-Con hardware photos are third-party and are not licensed as original MIT-licensed material of this repository. The README identifies that third-party material separately from this license.
 
