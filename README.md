@@ -58,7 +58,7 @@ Setups 1 and 3 share the same two Touch Portal pages. Setup 1 also keeps HanLinY
 - **Enter and Dictate** exist both on Free3 and on the Edit page. In Setup 1 that overlap is redundant and fine.
 - **Delete** on the Edit page is one tap per press (Backspace). Touch Portal is not set up for key repeat. Joy-Con B repeats, following the system key-repeat delay and interval.
 - **Cursor Left and Cursor Right** are on the Joy-Con only. ZL sends Left Arrow and ZR sends Right Arrow, both with key repeat. The iPhone pages do not have these two keys.
-- **Scroll** depends on which window is focused, and then on whether the chat composer is focused. See [Known limitations](#known-limitations).
+- **Scroll** depends on which window is focused. Joy-Con right stick sends Mouse Wheel, which works even with the composer focused. Touch Portal sends Page Up / Page Down. See [Known limitations](#known-limitations).
 
 | | Free3 + iPhone | Joy-Con + InputConfig | iPhone only (no Free3) |
 | --- | --- | --- | --- |
@@ -66,8 +66,8 @@ Setups 1 and 3 share the same two Touch Portal pages. Setup 1 also keeps HanLinY
 | Application Windows | Main: Control+Down | Left stick down and D-pad down: Control+Down | Same Main page |
 | Space Left | Main: Control+Left | Left stick left and D-pad left: Control+Left | Same Main page |
 | Space Right | Main: Control+Right | Left stick right and D-pad right: Control+Right | Same Main page |
-| Scroll Up | Main: Page Up | Right stick up: Page Up | Same Main page |
-| Scroll Down | Main: Page Down | Right stick down: Page Down. Left and right unbound | Same Main page |
+| Scroll Up | Main: Page Up | Right stick up: Mouse Wheel up | Same Main page |
+| Scroll Down | Main: Page Down | Right stick down: Mouse Wheel down. Left and right unbound | Same Main page |
 | Tab | Main: Tab | Y: Tab | Same Main page |
 | Prev Session | Edit: Option+Up | L: Option+Up | Same Edit page |
 | Next Session | Edit: Option+Down | R: Option+Down | Same Edit page |
@@ -89,15 +89,15 @@ Prev Session, Next Session, and Joy-Con L / R send Option+Up / Option+Down into 
 
 ## Known limitations
 
-Scroll Up and Scroll Down act on the focused window. If that window is not focused, they do nothing. Once the window is focused, scrolling still works better when the chat composer is not focused. Those are two layers.
+Scroll Up and Scroll Down act on the focused window. If that window is not focused, they do nothing. Once the window is focused, the Joy-Con right stick now sends Mouse Wheel events, which scroll even when the chat composer is focused. The old Page Up / Page Down keys were awkward with the composer focused; the right stick was remapped to Mouse Wheel on 2026-12-05. If the pointer is over the input box, the wheel may scroll the input box instead of the transcript. Touch Portal still sends Page Up / Page Down.
 
-The workaround for both is to leave full screen and click the middle of the title bar, away from the traffic lights. That click focuses the window and does not focus the composer.
+The workaround for an unfocused window is to leave full screen and click the middle of the title bar, away from the traffic lights. That click focuses the window and does not focus the composer.
 
 Escape must not be used as a blur. It closes Grok Bot menus and can decline a Codex approval. Shift+Esc must not be used either: in ChatGPT it is “Focus Input”, and in Codex it is “Clear all unread indicators”. A computed title-bar click is unsafe when the window is fullscreen-sized, and Control+F5 often does nothing in these apps.
 
 Dictate does not need the composer focused first. On the Joy-Con, that dictate key is A: a short press is Command+D, and holding A for 450 ms is Command+Shift+D. The frontmost app receives the chord.
 
-InputConfig has no per-binding condition for which app is in front, so the same physical keys always emit the same chords. Another app matches the pad through its own shortcuts. Which rows are in-app settings, and which are other tools, is the inventory in [Official defaults and current remaps](#official-defaults). The Joy-Con preset was not changed for WorkBuddy, ZCode, or Antigravity App. Karabiner does not see InputConfig Joy-Con events (live-tested 2026-12-02). WorkBuddy ignores previous task and next task while focus is in the composer, a search field, or an overlay. Click a task in the sidebar first, with the WorkBuddy window already frontmost. Grok Bot and Codex were not found to ignore session switch in that same way while the composer is focused. For those two, the better-known focus limits are a window that is not frontmost, and Page Up / Page Down while the composer is focused.
+InputConfig has no per-binding condition for which app is in front, so the same physical keys always emit the same chords. Another app matches the pad through its own shortcuts. Which rows are in-app settings, and which are other tools, is the inventory in [Official defaults and current remaps](#official-defaults). The Joy-Con preset was not changed for WorkBuddy, ZCode, or Antigravity App. Karabiner does not see InputConfig Joy-Con events (live-tested 2026-12-02). WorkBuddy ignores previous task and next task while focus is in the composer, a search field, or an overlay. Click a task in the sidebar first, with the WorkBuddy window already frontmost. Grok Bot and Codex were not found to ignore session switch in that same way while the composer is focused. For those two apps, the better-known focus limit is a window that is not frontmost.
 
 This repository does not include a Focus or Blur button, and it does not recommend adding one, because there is no safe automatic blur. Command+I is only Grok Bot’s Focus prompt and is not on any pad. Codex `focusMainChat` does not reliably focus the composer.
 
@@ -324,7 +324,7 @@ Self-contained macropad. Hold the fused pair like a Switch, not sideways. Mapper
 
 Combined Joy-Con pairing needs macOS 13 or later. With both controllers connected, that system can show a combined Joy-Con Pair. This preset is pinned to that device: `controllerModel` `joycon-pair`, custom name `Joy-Con (L/R)`.
 
-Preset **Joy-Con Macropad**, id `876899B1-B8BD-4B66-94ED-8883326EFD52`, 20 bindings, `buttonFamily` `nintendo`. The file matches the live mapping as of 3 December 2026, about 08:11 (Asia/Shanghai): stick-axis deadzone 0.55, ZL / ZR send Left Arrow / Right Arrow with key repeat, Plus sends Return on a short press (on release) or Command+Enter when held for 3 seconds (Codex Steer), and A is one dictation key. A short press sends Command+D. Holding A for 450 ms sends Command+Shift+D. 450 ms is InputConfig’s usual hold window, the same window as the built-in Modifier Holds preset. It is not the 3-second Plus Steer hold. X sends Command+R (Refresh) on a short press only, with no hold. That is the macOS refresh chord: Left Command + R. `sensitivityMultiplier` stays 1. D-pad bindings are unchanged. The deadzone was 0.45. That still felt too sensitive, so on 1 December 2026 it was raised to 0.55. Raise it further if the sticks are still too lively.
+Preset **Joy-Con Macropad**, id `876899B1-B8BD-4B66-94ED-8883326EFD52`, 20 bindings, `buttonFamily` `nintendo`. The file matches the live mapping as of 3 December 2026, about 08:11 (Asia/Shanghai): stick-axis deadzone 0.55, ZL / ZR send Left Arrow / Right Arrow with key repeat, Plus sends Return on a short press (on release) or Command+Enter when held for 3 seconds (Codex Steer), and A is one dictation key. A short press sends Command+D. Holding A for 450 ms sends Command+Shift+D. 450 ms is InputConfig’s usual hold window, the same window as the built-in Modifier Holds preset. It is not the 3-second Plus Steer hold. X sends Command+R (Refresh) on a short press only, with no hold. That is the macOS refresh chord: Left Command + R. Right stick up/down sends Mouse Wheel (continuous, vertical scroll, speed 6, inverted direction), which scrolls even with the composer focused. The old Page Up / Page Down keys were awkward in that case; the right stick was remapped to Mouse Wheel on 2026-12-05. `sensitivityMultiplier` stays 1. D-pad bindings are unchanged. The deadzone was 0.45. That still felt too sensitive, so on 1 December 2026 it was raised to 0.55. Raise it further if the sticks are still too lively.
 
 The written table in [`configs/inputconfig/KEYMAP.md`](configs/inputconfig/KEYMAP.md) is authoritative where InputConfig’s layout view clips a label, and for both holds. That view shows a row’s short-press label. Plus appears as Enter (Return). A’s 450 ms hold and Plus’s 3-second hold are not a second control on that view. This folder does not include an in-app screenshot of this export. The diagram below writes the full labels, including A’s short press, A’s 450 ms hold, X’s short-press Command+R, the Plus short press, the Command+Enter hold, and the 0.55 deadzone. The diagram is drawn for this repository.
 
@@ -343,7 +343,7 @@ Joy-Con notes:
 - Karabiner does not see InputConfig Joy-Con events (live-tested 2026-12-02). The Karabiner rule still rewrites a keyboard or Touch Portal Command+Shift+D to Command+D while Grok Bot (`com.anysphere.sand`) is frontmost. It cannot rewrite a Joy-Con chord. A’s short press and 450 ms hold are the two dictate chords.
 - InputConfig has no per-binding front-app condition. The same physical keys always emit the same chords. WorkBuddy, ZCode, and Antigravity App match L / R through the in-app previous / next task rows in [Official defaults and current remaps](#official-defaults). WorkBuddy still ignores that switch while focus is in the composer, a search field, or an overlay. See [Known limitations](#known-limitations).
 
-Scroll needs the window focused. See [Known limitations](#known-limitations).
+Joy-Con right stick sends Mouse Wheel, which scrolls even with the composer focused. See [Known limitations](#known-limitations).
 
 <a id="setup-2-in-short"></a>
 
