@@ -91,6 +91,24 @@ Prev Session、Next Session 和 Joy-Con 的 L / R 向前台应用发 Option+Up /
 
 ## 已知限制
 
+### 未完全支持的按键
+
+部分控制面板按键在所有已记录的前台应用（Grok Bot、Codex、WorkBuddy、ZCode 和 Antigravity App）中的工作方式不完全相同。InputConfig 没有按应用拆分的条件，所以同一颗实体键始终发出同一个和弦；应用只能通过自己的快捷键来匹配。
+
+**Plus 长按（3 秒，Command+Enter）：** 只在 Codex 中是 Steer，并且只有在应用内改键之后才生效（将 `composer.steer` 绑定到 `CmdOrCtrl+Enter`，并解除绑定 `composer.submitInBackground`，出厂的 Command+Enter 是后台发送）。Grok Bot 没有 Steer 模式；它本身就在后台运行，短按 Plus（Enter）是 follow-up。WorkBuddy：在主输入框里这个和弦默认是换行；在 Cowriting 的 AI 编辑框里，Plus 长按会发送。ZCode：Command+Enter 保持未绑定；没有等同于 Steer 的功能。Antigravity App：没有 Steer 快捷键；发送被故意保留为 Enter，所以 Plus 长按不会意外发送，Command+Enter 也没有被绑定为备用的发送方式。Touch Portal / iPhone 的 Enter 没有长按；仍是 Return。
+
+**A（听写）** 不是对每个应用都是一个和弦。短按是 Command+D：Grok Bot 听写、WorkBuddy 语音（仅在启用语音输入时）、ZCode 语音（已添加）、Antigravity 听写（已改键）。Codex 听写是 Command+Shift+D（450 ms 的 A 长按），不是短按。按住 A 发送 Command+Shift+D。Karabiner 只在 Grok Bot 位于前台时，把键盘和 Touch Portal 的 Command+Shift+D 改写成 Command+D；它看不到 InputConfig 的 Joy-Con 事件（2026-12-02 实测），所以 Joy-Con 的 A 长按进 Grok Bot 时不会被改写成 Grok 听写。
+
+**L / R（Option+Up / Option+Down）** 在应用内改键后切换会话或任务，但 WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时会忽略上一个/下一个任务；先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。
+
+**Minus（Escape）** 不是通用的停止或失焦。它会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批。不要推荐用 Escape 或 Shift+Esc 来失焦（Shift+Esc 在 ChatGPT 是 Focus Input，在 Codex 是 Clear all unread indicators）。面板上没有既安全又自动的失焦 / unfocus 按钮。
+
+**滚动：** 只作用在已获得焦点的窗口上；窗口没有焦点时没有反应。Joy-Con 右摇杆发送鼠标滚轮，可以在输入框有焦点时滚动，但如果指针在输入框上方，滚轮可能会滚动输入框而不是对话记录。Touch Portal 的 Scroll Up/Down 仍然发送 Page Up / Page Down。窗口没有焦点时的滚动仍未解决。解决办法不变：退出全屏，点标题栏中间，避开红绿灯。
+
+**设置上的缺口，不是应用改键：** X（Command+R 刷新）和 ZL/ZR（光标左/右，按键重复）只在 Joy-Con 上，不在 iPhone Touch Portal 页面上。官方 InputConfig 停用是按住 Minus+Plus 3 秒；Plus 的 Steer 长按也是这三秒，所以只按住 Plus（同时按住 Minus 时预设可能会被停用）。
+
+### 细节
+
 Scroll Up 和 Scroll Down 作用在已获得焦点的窗口上。窗口没有焦点时，这两个键没有反应。窗口已经有焦点之后，Joy-Con 右摇杆现在发送鼠标滚轮事件，即使聊天输入框有焦点也能滚动。旧的 Page Up / Page Down 键在输入框有焦点时用起来很别扭；右摇杆在 2026-12-05 重新映射为鼠标滚轮。如果指针在输入框上方，滚轮可能会滚动输入框而不是对话记录。Touch Portal 仍然发送 Page Up / Page Down。
 
 窗口没有焦点时的解决办法是：退出全屏，点标题栏中间，避开红绿灯。这一下让窗口得到焦点，又不把焦点放进输入框。
@@ -102,8 +120,6 @@ Scroll Up 和 Scroll Down 作用在已获得焦点的窗口上。窗口没有焦
 InputConfig 没有按「当前前台应用」拆开的单条绑定条件，所以同一颗实体键始终发出同一个和弦。别的应用要跟上这只手柄，靠的是那个应用自己的快捷键。哪些是应用内设置、哪些是其它工具，列在[官方默认与当前改键](#official-defaults)。Joy-Con 预设没有为 WorkBuddy、ZCode 或 Antigravity App 改过。Karabiner 看不到 InputConfig 的 Joy-Con 事件（2026-12-02 实测）。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。Grok Bot 和 Codex 没有发现同样会在输入框有焦点时忽略会话切换。对这两个应用，更熟悉的焦点限制是窗口不在前台。
 
 本仓库没有 Focus 或 Blur 按钮，也不建议加一个，因为没有既安全又自动的失焦办法。Command+I 只是 Grok Bot 的 Focus prompt，三套面板上都没有。Codex 的 `focusMainChat` 不能可靠地让输入框获得焦点。
-
-Joy-Con 的 Plus 长按发 Command+Enter。Codex 的应用内改键完成之后，这次长按是 Steer。WorkBuddy 主输入框里，这个和弦的默认是换行；在 Cowriting 的 AI 编辑框里，Plus 长按会发送。ZCode 让这次长按保持未绑定。这些设置在[官方默认与当前改键](#official-defaults)。
 
 <a id="official-defaults"></a>
 
