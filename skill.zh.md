@@ -1,7 +1,8 @@
 ---
 name: mac-control-pad
 description: >
-  可选的 agent skill。覆盖三套已落地的 Mac 控制面板：翰林阅 Free3
+  可选的 agent skill。覆盖三套为基于听写的 AI vibe coding（双手离键盘、
+  对编程 agent 语音输入）而构建的 Mac 控制面板：翰林阅 Free3
   加官方免费两页 Touch Portal 键盘、同一套键盘但不使用 Free3，以及
   官方 InputConfig 1.11 上的双手 Joy-Con 宏键盘。用于还原其中一套、
   Karabiner 的 Grok Bot 听写规则、Codex 的会话键和 Steer，或 README 里
@@ -14,6 +15,8 @@ description: >
 # Mac 控制面板（可选的 agent skill）
 
 本文件是可选的 agent skill，和给人读的 README 分开。人应该从 [README.zh.md](README.zh.md) 或 [README.md](README.md) 读起。
+
+**本控制面板是为基于听写的 AI vibe coding 而构建的** —— 在双手离开键盘的情况下，通过语音与编程 agent 对话。它不是通用的游戏手柄或宏键盘。
 
 配置、安装流程和这份 skill 使用 MIT 许可。版权所有 (c) 2026 Che Zhao。法律文本是 [LICENSE](LICENSE)。InputConfig 截图、Touch Portal 界面，以及 Nintendo / Joy-Con 硬件照片属于第三方，并不作为本仓库原创的 MIT 许可材料进行许可。README 把这些第三方内容和这份许可分开说明。
 

@@ -2,7 +2,9 @@
 
 # mac-control-pad
 
-This repository is reproducible setup documentation and presets for a Mac macropad: three ways to send the same chords into the app that is already in front. The front apps documented here are Grok Bot, Codex, WorkBuddy, ZCode, and Antigravity App. Which of those need an in-app change, and which tools this repository configures, is in [Official defaults and current remaps](#official-defaults).
+**This control pad was built for dictation-based AI vibe coding** — speaking to coding agents with hands off the keyboard. It is not a general-purpose gamepad or macropad.
+
+This repository is reproducible setup documentation and presets for three Mac control-pad setups that send the same chords into the app that is already in front. The front apps documented here are Grok Bot, Codex, WorkBuddy, ZCode, and Antigravity App. Dictation is central: the pads send Command+D and Command+Shift+D for hands-free voice input while reviewing and steering agent sessions. Which apps need an in-app change, and which tools this repository configures, is in [Official defaults and current remaps](#official-defaults).
 
 The human documentation starts here. [`skill.md`](skill.md) is an optional agent skill. [`skill.zh.md`](skill.zh.md) is its Chinese version.
 
