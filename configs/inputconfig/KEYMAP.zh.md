@@ -26,8 +26,8 @@ A 是一个听写键。短按向已经在前台的应用发送 Command+D（Grok 
 | 左摇杆下、方向键下 | Control+Down — Application Windows |
 | 左摇杆左、方向键左 | Control+Left — Space Left |
 | 左摇杆右、方向键右 | Control+Right — Space Right |
-| 右摇杆上 | Page Up |
-| 右摇杆下 | Page Down |
+| 右摇杆上 | 鼠标滚轮向上 — 垂直滚动，反向（摇杆上滚动向上） |
+| 右摇杆下 | 鼠标滚轮向下 — 垂直滚动，反向（摇杆下滚动向下） |
 | 右摇杆左、右摇杆右 | 未绑定 |
 | L | Option+Up — Prev Session |
 | R | Option+Down — Next Session |
@@ -73,7 +73,11 @@ Plus 是一行（按钮序号 9，分组 Menu buttons），不是第二条绑定
 
 ZL 和 ZR 是数字扳机。InputConfig 也会把它们报成轴 4 和轴 5，各是扳机的 0 或 1 副本。实时预设把它们绑成按钮，而不是那两条轴：按钮序号 6（ZL）和按钮序号 7（ZR），分组是 `Triggers`。两条都打开了 `keyRepeat`，和 B（Delete）同一个标志。
 
-导出文件里的摇杆轴：左摇杆 X 是轴 0，左摇杆 Y 是轴 1，右摇杆 Y 是轴 3。方向 `-` 是上或左，`+` 是下或右。六条摇杆轴绑定的死区都是 0.55。`sensitivityMultiplier` 仍是 1。死区在 0.3 时，轻触就会切换 Space 或滚动。实时预设曾经用 0.45，仍然偏灵敏，所以在 2026-12-01 把死区提到 0.55。如果摇杆还是太灵，可以再调高。方向键是 hat，不是轴，没有改：它们没有死区。右摇杆 X（轴 2）没有绑定。这些动作旁边存的 USB HID usage id 列在文末，用来对照 JSON。
+导出文件里的摇杆轴：左摇杆 X 是轴 0，左摇杆 Y 是轴 1，右摇杆 Y 是轴 3。方向 `-` 是上或左，`+` 是下或右。摇杆轴绑定的死区都是 0.55。`sensitivityMultiplier` 仍是 1。死区在 0.3 时，轻触就会切换 Space 或滚动。实时预设曾经用 0.45，仍然偏灵敏，所以在 2026-12-01 把死区提到 0.55。
+
+右摇杆 Y（轴 3）是鼠标滚轮，连续（`whe`），垂直（mouseAxis 1），variableSensitivity true，死区 0.55，scrollMultiplier 1，速度 6，反向方向：摇杆上（`-`）→ mouseDirection `+`，摇杆下（`+`）→ mouseDirection `-`。这不是真的双指触控板手势；它发出鼠标滚轮 CGEvent，是最接近的官方输出。即使输入框有焦点它也能滚动。旧的 Page Up / Page Down 键在那种情况下用起来很别扭；右摇杆在 2026-12-05 重新映射为鼠标滚轮。如果指针在输入框上方，滚轮可能会滚动输入框而不是对话记录。
+
+方向键是 hat，不是轴，没有改：它们没有死区。右摇杆 X（轴 2）没有绑定。这些动作旁边存的 USB HID usage id 列在文末，用来对照 JSON。
 
 ## 紧急停止
 
@@ -88,8 +92,8 @@ Plus 的 Steer 长按也是这三秒。只按住 Plus。如果同时按住 Minus
 1. A 把和弦发给已经在前台的应用。先自己把那个应用调到前台，再按 A。这包括 Grok Bot、Codex、WorkBuddy 和 ZCode。
 2. A 的长按是 450 ms。Plus 的 Steer 长按是 3 秒，而且只按住 Plus。同时按住 Minus 时预设可能被停用，因为官方停用仍是同时按住 Minus 和 Plus 3 秒。
 3. Karabiner 看不到 InputConfig 的 Joy-Con 事件（2026-12-02 实测）。Grok Bot（`com.anysphere.sand`）在前台时，Karabiner 仍会把键盘或 Touch Portal 的 Command+Shift+D 改成 Command+D。它不改写 Joy-Con 的 A。因此 A 的短按是 Command+D，A 的长按是 Command+Shift+D。
-4. InputConfig 没有按前台应用拆开的单条绑定，所以同一颗实体键始终发出同一个和弦。WorkBuddy 和 ZCode 靠[根目录 README](../../README.zh.md#official-defaults)里的应用内设置来用这些和弦。手柄没有为它们改过。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。Grok Bot 和 Codex 没有发现同样会在输入框有焦点时忽略会话切换。对这两个应用，更熟悉的焦点限制是窗口不在前台，以及输入框有焦点时的 Page Up / Page Down。
-5. 右摇杆的 Page Up 和 Page Down 需要窗口已获得焦点。Minus 发送的是 Escape，不要拿来失焦。A 的听写不需要先让输入框获得焦点。窗口焦点和输入框焦点是两层。共用的说明和办法在[已知限制](../../README.zh.md#known-limitations)。
+4. InputConfig 没有按前台应用拆开的单条绑定，所以同一颗实体键始终发出同一个和弦。WorkBuddy 和 ZCode 靠[根目录 README](../../README.zh.md#official-defaults)里的应用内设置来用这些和弦。手柄没有为它们改过。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。Grok Bot 和 Codex 没有发现同样会在输入框有焦点时忽略会话切换。对这两个应用，更熟悉的焦点限制是窗口不在前台。
+5. 右摇杆的鼠标滚轮即使输入框有焦点也能滚动。旧的 Page Up / Page Down 键在那种情况下用起来很别扭；右摇杆在 2026-12-05 重新映射为鼠标滚轮。如果指针在输入框上方，滚轮可能会滚动输入框而不是对话记录。Minus 发送的是 Escape，不要拿来失焦。A 的听写不需要先让输入框获得焦点。窗口焦点和输入框焦点是两层。共用的说明和办法在[已知限制](../../README.zh.md#known-limitations)。
 
 ## 和另外两套的差别
 
@@ -138,8 +142,6 @@ Plus 长按发送 Command+Enter。Codex 只在按 [`../codex/README.zh.md`](../c
 | 81 | Down |
 | 80 | Left |
 | 79 | Right |
-| 75 | Page Up |
-| 78 | Page Down |
 | 43 | Tab |
 | 40 | Return |
 | 42 | Delete / Backspace |

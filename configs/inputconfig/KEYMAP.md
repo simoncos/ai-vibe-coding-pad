@@ -26,8 +26,8 @@ A is one dictation key. A short press sends Command+D (Grok Bot Dictate) into th
 | Left stick down, D-pad down | Control+Down — Application Windows |
 | Left stick left, D-pad left | Control+Left — Space Left |
 | Left stick right, D-pad right | Control+Right — Space Right |
-| Right stick up | Page Up |
-| Right stick down | Page Down |
+| Right stick up | Mouse Wheel up — vertical scroll, inverted (stick up scrolls up) |
+| Right stick down | Mouse Wheel down — vertical scroll, inverted (stick down scrolls down) |
 | Right stick left, right stick right | Unbound |
 | L | Option+Up — Prev Session |
 | R | Option+Down — Next Session |
@@ -73,7 +73,11 @@ Plus is one row (button index 9, section Menu buttons), not a second binding and
 
 ZL and ZR are digital triggers. InputConfig also reports them as axes 4 and 5, each a 0-or-1 copy of the trigger. The live preset binds them as buttons, not as those axes: button index 6 (ZL) and button index 7 (ZR), section `Triggers`. Both use `keyRepeat`, the same flag as B Delete.
 
-Stick axes in the export: left stick X is axis 0, left stick Y is axis 1, right stick Y is axis 3. Direction `-` is up or left, `+` is down or right. Deadzone on all six stick-axis bindings is 0.55. `sensitivityMultiplier` stays 1. At 0.3 a light touch could switch Spaces or scroll. The live preset used 0.45, and that still felt too sensitive, so on 1 December 2026 the deadzone was raised to 0.55. Raise it further if the sticks are still too lively. D-pad bindings are hats, not axes, and they are unchanged: they have no deadzone. Right stick X (axis 2) has no binding. USB HID usage ids stored next to those actions are listed at the end of this page, so the JSON can be checked against the table.
+Stick axes in the export: left stick X is axis 0, left stick Y is axis 1, right stick Y is axis 3. Direction `-` is up or left, `+` is down or right. Deadzone on all stick-axis bindings is 0.55. `sensitivityMultiplier` stays 1. At 0.3 a light touch could switch Spaces or scroll. The live preset used 0.45, and that still felt too sensitive, so on 1 December 2026 the deadzone was raised to 0.55.
+
+Right stick Y (axis 3) is Mouse Wheel, continuous (`whe`), vertical (mouseAxis 1), variableSensitivity true, deadzone 0.55, scrollMultiplier 1, speed 6, inverted direction: stick up (`-`) → mouseDirection `+`, stick down (`+`) → mouseDirection `-`. This is not a real two-finger trackpad gesture; it emits mouse-wheel CGEvents, the closest official output. It scrolls even with the composer focused. The old Page Up / Page Down keys were awkward in that case; the right stick was remapped to Mouse Wheel on 2026-12-05. If the pointer is over the input box, the wheel may scroll the input box instead of the transcript.
+
+D-pad bindings are hats, not axes, and they are unchanged: they have no deadzone. Right stick X (axis 2) has no binding. USB HID usage ids stored next to those actions are listed at the end of this page, so the JSON can be checked against the table.
 
 ## Emergency stop
 
@@ -88,8 +92,8 @@ These are recorded on purpose. Do not “fix” them by editing this frozen pres
 1. A sends its chord into the app that is already frontmost. Bring that app forward yourself, then press A. That includes Grok Bot, Codex, WorkBuddy, and ZCode.
 2. The A hold is 450 ms. The Plus Steer hold is 3 seconds, and it is Plus alone. Holding Minus at the same time can deactivate the preset, because official deactivate is still Minus and Plus together for 3 seconds.
 3. Karabiner does not see InputConfig Joy-Con events (live-tested 2026-12-02). While Grok Bot (`com.anysphere.sand`) is frontmost, Karabiner still rewrites a keyboard or Touch Portal Command+Shift+D to Command+D. It does not rewrite Joy-Con A. A’s short press is Command+D and A’s hold is Command+Shift+D for that reason.
-4. InputConfig has no per-binding front-app condition, so the same physical keys always emit the same chords. WorkBuddy and ZCode match those chords through the in-app rows in the [root README](../../README.md#official-defaults). The pad was not changed for them. WorkBuddy ignores previous task and next task while focus is in the composer, a search field, or an overlay. Click a task in the sidebar first, with the WorkBuddy window already frontmost. Grok Bot and Codex were not found to ignore session switch in that same way while the composer is focused. For those two, the better-known focus limits are a window that is not frontmost, and Page Up / Page Down while the composer is focused.
-5. Right-stick Page Up and Page Down need the window focused. Minus sends Escape and must not be used as a blur. Dictate on A does not need the composer focused. Window focus and composer focus are two layers. The shared explanation and the workaround are in [Known limitations](../../README.md#known-limitations).
+4. InputConfig has no per-binding front-app condition, so the same physical keys always emit the same chords. WorkBuddy and ZCode match those chords through the in-app rows in the [root README](../../README.md#official-defaults). The pad was not changed for them. WorkBuddy ignores previous task and next task while focus is in the composer, a search field, or an overlay. Click a task in the sidebar first, with the WorkBuddy window already frontmost. Grok Bot and Codex were not found to ignore session switch in that same way while the composer is focused. For those two apps, the better-known focus limit is a window that is not frontmost.
+5. Right-stick Mouse Wheel scrolls even with the composer focused. The old Page Up / Page Down keys were awkward in that case; the right stick was remapped to Mouse Wheel on 2026-12-05. If the pointer is over the input box, the wheel may scroll the input box instead of the transcript. Minus sends Escape and must not be used as a blur. Dictate on A does not need the composer focused. Window focus and composer focus are two layers. The shared explanation and the workaround are in [Known limitations](../../README.md#known-limitations).
 
 ## Compared with the other two setups
 
@@ -138,8 +142,6 @@ Button indexes and HID usage ids below are the values stored in [`joy-con-macrop
 | 81 | Down |
 | 80 | Left |
 | 79 | Right |
-| 75 | Page Up |
-| 78 | Page Down |
 | 43 | Tab |
 | 40 | Return |
 | 42 | Delete / Backspace |

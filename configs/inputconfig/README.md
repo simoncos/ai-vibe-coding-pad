@@ -27,7 +27,7 @@ L and R send Option+Up and Option+Down. ZL (button index 6, section Triggers) se
 
 Grok Bot already uses Option+Up / Option+Down for previous / next session. Codex matches L, R, and the Plus hold only after the shared remap in [`../codex/README.md`](../codex/README.md#install-this-remap). That remap sets the session keys, sets `composer.steer` to `CmdOrCtrl+Enter`, and sets `composer.submitInBackground` to `null`. Do not replace `~/.codex/keybindings.json` with the repo copy. Restart ChatGPT / Codex after the edit. Do not inject keys into a live chat or an open approval just to try it. WorkBuddy and ZCode match the same chords through their own in-app settings. Those rows, and what Plus hold does in each app, are in the [root README](../../README.md#official-defaults). Do not edit this preset to special-case an app.
 
-Page Up and Page Down need the window focused, and they work better when the chat composer is not focused. See [Known limitations](../../README.md#known-limitations) in the root README. Joy-Con notes for this preset are in [`KEYMAP.md`](KEYMAP.md).
+Right stick sends Mouse Wheel (vertical scroll), which works even when the chat composer is focused. The old Page Up / Page Down keys were awkward in that case; the right stick was remapped to Mouse Wheel on 2026-12-05. See [Known limitations](../../README.md#known-limitations) in the root README. Joy-Con notes for this preset are in [`KEYMAP.md`](KEYMAP.md).
 
 ## Pair both controllers
 

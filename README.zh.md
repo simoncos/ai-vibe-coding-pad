@@ -58,7 +58,7 @@ InputConfig 的应用界面、Touch Portal 界面，以及 Nintendo / Joy-Con �
 - **Enter 和 Dictate** 在 Free3 和 Edit 页上都有。方案 1 里这是重复的，这样就可以。
 - **Delete**：Edit 页每次只发一下（Backspace）。Touch Portal 没有设按键重复。Joy-Con 的 B 会重复，并跟随系统的重复延迟和间隔。
 - **Cursor Left 和 Cursor Right** 只在 Joy-Con 上。ZL 发 Left Arrow，ZR 发 Right Arrow，按住都会重复。iPhone 页面上没有这两个键。
-- **滚动**先看窗口有没有焦点，再看聊天输入框有没有焦点。见[已知限制](#known-limitations)。
+- **滚动**先看窗口有没有焦点。Joy-Con 右摇杆发送鼠标滚轮，即使输入框有焦点也能滚动。Touch Portal 发送 Page Up / Page Down。见[已知限制](#known-limitations)。
 
 | | Free3 + iPhone | Joy-Con + InputConfig | 只有 iPhone（不用 Free3） |
 | --- | --- | --- | --- |
@@ -66,8 +66,8 @@ InputConfig 的应用界面、Touch Portal 界面，以及 Nintendo / Joy-Con �
 | Application Windows | Main：Control+Down | 左摇杆下、方向键下：Control+Down | 同一个 Main 页 |
 | Space Left | Main：Control+Left | 左摇杆左、方向键左：Control+Left | 同一个 Main 页 |
 | Space Right | Main：Control+Right | 左摇杆右、方向键右：Control+Right | 同一个 Main 页 |
-| Scroll Up | Main：Page Up | 右摇杆上：Page Up | 同一个 Main 页 |
-| Scroll Down | Main：Page Down | 右摇杆下：Page Down。左右未绑定 | 同一个 Main 页 |
+| Scroll Up | Main：Page Up | 右摇杆上：鼠标滚轮向上 | 同一个 Main 页 |
+| Scroll Down | Main：Page Down | 右摇杆下：鼠标滚轮向下。左右未绑定 | 同一个 Main 页 |
 | Tab | Main：Tab | Y：Tab | 同一个 Main 页 |
 | Prev Session | Edit：Option+Up | L：Option+Up | 同一个 Edit 页 |
 | Next Session | Edit：Option+Down | R：Option+Down | 同一个 Edit 页 |
@@ -89,15 +89,15 @@ Prev Session、Next Session 和 Joy-Con 的 L / R 向前台应用发 Option+Up /
 
 ## 已知限制
 
-Scroll Up 和 Scroll Down 作用在已获得焦点的窗口上。窗口没有焦点时，这两个键没有反应。窗口已经有焦点之后，聊天输入框没有焦点时，滚动更好用。这是两层。
+Scroll Up 和 Scroll Down 作用在已获得焦点的窗口上。窗口没有焦点时，这两个键没有反应。窗口已经有焦点之后，Joy-Con 右摇杆现在发送鼠标滚轮事件，即使聊天输入框有焦点也能滚动。旧的 Page Up / Page Down 键在输入框有焦点时用起来很别扭；右摇杆在 2026-12-05 重新映射为鼠标滚轮。如果指针在输入框上方，滚轮可能会滚动输入框而不是对话记录。Touch Portal 仍然发送 Page Up / Page Down。
 
-两层都管用的办法是：退出全屏，点标题栏中间，避开红绿灯。这一下让窗口得到焦点，又不把焦点放进输入框。
+窗口没有焦点时的解决办法是：退出全屏，点标题栏中间，避开红绿灯。这一下让窗口得到焦点，又不把焦点放进输入框。
 
 不要用 Escape 来失焦。它会关掉 Grok Bot 的菜单，也可能拒绝一条 Codex 审批。也不要用 Shift+Esc：在 ChatGPT 里它是 “Focus Input”，在 Codex 里它是 “Clear all unread indicators”。窗口是全屏大小时，按算出来的坐标去点标题栏不安全。Control+F5 在这些应用里经常没有反应。
 
 听写不需要先让输入框获得焦点。在 Joy-Con 上，这个听写键是 A：短按是 Command+D，按住 A 450 ms 是 Command+Shift+D。前台应用收到这个和弦。
 
-InputConfig 没有按「当前前台应用」拆开的单条绑定条件，所以同一颗实体键始终发出同一个和弦。别的应用要跟上这只手柄，靠的是那个应用自己的快捷键。哪些是应用内设置、哪些是其它工具，列在[官方默认与当前改键](#official-defaults)。Joy-Con 预设没有为 WorkBuddy、ZCode 或 Antigravity App 改过。Karabiner 看不到 InputConfig 的 Joy-Con 事件（2026-12-02 实测）。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。Grok Bot 和 Codex 没有发现同样会在输入框有焦点时忽略会话切换。对这两个应用，更熟悉的焦点限制是窗口不在前台，以及输入框有焦点时的 Page Up / Page Down。
+InputConfig 没有按「当前前台应用」拆开的单条绑定条件，所以同一颗实体键始终发出同一个和弦。别的应用要跟上这只手柄，靠的是那个应用自己的快捷键。哪些是应用内设置、哪些是其它工具，列在[官方默认与当前改键](#official-defaults)。Joy-Con 预设没有为 WorkBuddy、ZCode 或 Antigravity App 改过。Karabiner 看不到 InputConfig 的 Joy-Con 事件（2026-12-02 实测）。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，会忽略上一个任务 / 下一个任务。先点侧栏里的一条任务，并且 WorkBuddy 窗口已经在前台。Grok Bot 和 Codex 没有发现同样会在输入框有焦点时忽略会话切换。对这两个应用，更熟悉的焦点限制是窗口不在前台。
 
 本仓库没有 Focus 或 Blur 按钮，也不建议加一个，因为没有既安全又自动的失焦办法。Command+I 只是 Grok Bot 的 Focus prompt，三套面板上都没有。Codex 的 `focusMainChat` 不能可靠地让输入框获得焦点。
 
@@ -283,7 +283,7 @@ WorkBuddy、ZCode 和 Antigravity App 不是另一套硬件方案。方案 1、2
 | Enter | Return |
 | Main | 切到 Main 页。灰色 |
 
-手机上的听写按钮不会把应用调到前台。Grok Bot 在前台时，Karabiner 仍会把 Codex Dictate 的 Command+Shift+D 改成 Command+D。滚动需要窗口已获得焦点：见[已知限制](#known-limitations)。
+手机上的听写按钮不会把应用调到前台。Grok Bot 在前台时，Karabiner 仍会把 Codex Dictate 的 Command+Shift+D 改成 Command+D。Touch Portal 的滚动（Page Up / Page Down）需要窗口已获得焦点：见[已知限制](#known-limitations)。
 
 细节：[`configs/touch-portal/README.zh.md`](configs/touch-portal/README.zh.md)、[`configs/karabiner/README.zh.md`](configs/karabiner/README.zh.md)、[`configs/codex/README.zh.md`](configs/codex/README.zh.md)。WorkBuddy 或 ZCode 在前台时：见[WorkBuddy 或 ZCode 在前台时](#front-apps)。
 
@@ -324,7 +324,7 @@ WorkBuddy、ZCode 和 Antigravity App 不是另一套硬件方案。方案 1、2
 
 合体 Joy-Con 配对需要 macOS 13 或更新版本。两只都连上之后，这个系统可以出现合体的 Joy-Con Pair。本预设钉在那个设备上：`controllerModel` 为 `joycon-pair`，自定义名称 `Joy-Con (L/R)`。
 
-预设名 **Joy-Con Macropad**，id `876899B1-B8BD-4B66-94ED-8883326EFD52`，20 条绑定，`buttonFamily` 为 `nintendo`。文件与截至 2026-12-03 约 08:11（Asia/Shanghai）的实时映射一致：摇杆轴死区 0.55，ZL / ZR 发 Left Arrow / Right Arrow，按住重复；Plus 短按发 Return（在松开时发出），按住 3 秒发 Command+Enter（Codex Steer）；A 是一个听写键。A 短按发 Command+D。按住 A 450 ms 发 Command+Shift+D。450 ms 是 InputConfig 常用的长按窗口，和内置的 Modifier Holds 预设相同。它不是 Plus 的 3 秒 Steer 长按。X 短按只发 Command+R（Refresh），没有长按。这是 macOS 的刷新和弦：Left Command + R。`sensitivityMultiplier` 仍是 1。方向键绑定没有改。死区原来是 0.45，仍然偏灵敏，所以在 2026-12-01 提到 0.55。如果摇杆还是太灵，可以再调高。
+预设名 **Joy-Con Macropad**，id `876899B1-B8BD-4B66-94ED-8883326EFD52`，20 条绑定，`buttonFamily` 为 `nintendo`。文件与截至 2026-12-03 约 08:11（Asia/Shanghai）的实时映射一致：摇杆轴死区 0.55，ZL / ZR 发 Left Arrow / Right Arrow，按住重复；Plus 短按发 Return（在松开时发出），按住 3 秒发 Command+Enter（Codex Steer）；A 是一个听写键。A 短按发 Command+D。按住 A 450 ms 发 Command+Shift+D。450 ms 是 InputConfig 常用的长按窗口，和内置的 Modifier Holds 预设相同。它不是 Plus 的 3 秒 Steer 长按。X 短按只发 Command+R（Refresh），没有长按。这是 macOS 的刷新和弦：Left Command + R。右摇杆上/下发送鼠标滚轮（连续、垂直滚动、速度 6、反向方向），即使输入框有焦点也能滚动。旧的 Page Up / Page Down 键在那种情况下用起来很别扭；右摇杆在 2026-12-05 重新映射为鼠标滚轮。`sensitivityMultiplier` 仍是 1。方向键绑定没有改。死区原来是 0.45，仍然偏灵敏，所以在 2026-12-01 提到 0.55。如果摇杆还是太灵，可以再调高。
 
 InputConfig 布局视图把标签截断的地方，以及两处长按，以 [`configs/inputconfig/KEYMAP.zh.md`](configs/inputconfig/KEYMAP.zh.md) 里的表为准。那个视图显示一行的短按标签。Plus 显示为 Enter (Return)。A 的 450 ms 长按和 Plus 的 3 秒长按在那个视图里不是第二个控件。这个目录没有这份导出的应用内截图。下面的示意图写出完整标签，包括 A 的短按、A 的 450 ms 长按、X 的短按 Command+R、Plus 的短按、Command+Enter 长按，以及 0.55 的死区。示意图是为本仓库画的。
 
@@ -343,7 +343,7 @@ Joy-Con 的注意项：
 - Karabiner 看不到 InputConfig 的 Joy-Con 事件（2026-12-02 实测）。Grok Bot（`com.anysphere.sand`）在前台时，Karabiner 仍会把键盘或 Touch Portal 的 Command+Shift+D 改成 Command+D。它改写不了 Joy-Con 的和弦。A 的短按和 450 ms 长按就是这两个听写和弦。
 - InputConfig 没有按前台应用拆开的单条绑定。同一颗实体键始终发出同一个和弦。WorkBuddy 和 ZCode 的 L / R 对上的是[官方默认与当前改键](#official-defaults)里应用内的上一个 / 下一个任务。WorkBuddy 在焦点位于输入框、搜索框或一层遮罩上时，仍会忽略这次切换。见[已知限制](#known-limitations)。
 
-滚动需要窗口已获得焦点。见[已知限制](#known-limitations)。
+Joy-Con 右摇杆发送鼠标滚轮，即使输入框有焦点也能滚动。见[已知限制](#known-limitations)。
 
 <a id="setup-2-in-short"></a>
 
@@ -368,7 +368,7 @@ Karabiner-Elements 可选，建议安装，原因和方案 1 相同。如果手�
 
 需要运行的是：iPhone 在同一 Wi-Fi、Touch Portal 桌面端，以及 Services helper。文档里的桌面端安装包与方案 1 相同，是官方 Intel DMG。不要用 Homebrew cask。
 
-滚动需要窗口已获得焦点。见[已知限制](#known-limitations)。
+Touch Portal 的滚动（Page Up / Page Down）需要窗口已获得焦点。见[已知限制](#known-limitations)。
 
 <a id="setup-3-in-short"></a>
 

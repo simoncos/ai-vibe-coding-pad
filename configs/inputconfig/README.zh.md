@@ -27,7 +27,7 @@ L 和 R 发的是 Option+Up 和 Option+Down。ZL（按钮序号 6，分组 Trigg
 
 Grok Bot 的上一个 / 下一个会话已经是 Option+Up / Option+Down。Codex 要按 [`../codex/README.zh.md`](../codex/README.zh.md#install-this-remap) 里那一套共用步骤改过，才会跟上 L、R 和 Plus 长按。那一套步骤会改会话键，把 `composer.steer` 设成 `CmdOrCtrl+Enter`，并把 `composer.submitInBackground` 设成 `null`。不要用仓库里的副本替换 `~/.codex/keybindings.json`。改完后要重启 ChatGPT / Codex。不要为了试一下，往正在进行的对话或一条打开的审批里注入按键。WorkBuddy 和 ZCode 靠它们自己的应用内设置来跟上同一组和弦。那些行，以及 Plus 长按在每个应用里做什么，在[根目录 README](../../README.zh.md#official-defaults)。不要为了给某个应用开特例去改这份预设。
 
-Page Up 和 Page Down 需要窗口已获得焦点，聊天输入框没有焦点时更好用。见根目录 README 的[已知限制](../../README.zh.md#known-limitations)。这份预设的 Joy-Con 注意项在 [`KEYMAP.zh.md`](KEYMAP.zh.md)。
+右摇杆发送鼠标滚轮（垂直滚动），即使聊天输入框有焦点也能用。旧的 Page Up / Page Down 键在那种情况下用起来很别扭；右摇杆在 2026-12-05 重新映射为鼠标滚轮。见根目录 README 的[已知限制](../../README.zh.md#known-limitations)。这份预设的 Joy-Con 注意项在 [`KEYMAP.zh.md`](KEYMAP.zh.md)。
 
 ## 配对两只手柄
 
